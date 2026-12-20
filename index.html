@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f3">
+<title>Dagritme</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header><div class="wrap row">
+<button class="brand plain" onclick="go(0)"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#194d40"/><path fill="#caf0a7" d="M8 13Q21 13 20 30Q8 30 8 13M21 25Q17 9 32 8Q33 22 21 25"/></svg>Dagritme</button>
+<nav aria-label="Onderdelen"></nav>
+<button id="backup" onclick="settings()" aria-label="Instellingen en back-up"></button>
+</div></header>
+<main class="wrap"></main>
+<dialog><div class="row modalHead"><h2 id="title"></h2><button class="plain" onclick="closeBox()" aria-label="Sluiten">✕</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div><div id="clocks"></div>
+<script src="bibliotheek.js"></script>
+<script src="recepten.js"></script>
+<script src="wereldkeuken.js"></script>
+<script src="variatie.js"></script>
+<script src="illustraties.js"></script>
+<script src="basis.js"></script>
+<script src="keuken.js"></script>
+<script src="houdingen.js"></script>
+<script src="beweging.js"></script>
+<script src="sport.js"></script>
+<script src="geld.js"></script>
+<script src="overdracht.js"></script>
+
+<script src="dag.js"></script>
+<script src="agenda.js"></script>
+<script>init()</script>
+</body></html>
