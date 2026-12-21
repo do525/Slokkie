@@ -1,0 +1,13 @@
+{
+  "name": "slokkie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nederlands partyspel voor 2 tot 12 volwassenen",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/game.test.js test/party.test.js test/cards.test.js"
+  }
+}

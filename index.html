@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl" data-static>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110d1f">
+  <title>Slokkie – Het partyspel voor je vrienden</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="party.css">
+  <script defer src="assets/three.js"></script>
+  <script defer src="blub.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="assets/qrcode.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="party.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <button class="logo display" data-do="home" aria-label="Slokkie, naar start"><img src="assets/logo.svg" alt="" width="50" height="50">Slokkie<span>!</span></button>
+    <div class="tools">
+      <button class="tool" data-do="rules" id="rules"></button>
+      <button class="tool circle" data-do="sound" id="sound"></button>
+    </div>
+  </header>
+  <div id="network" role="status" hidden>Verbinding weg. We proberen het opnieuw…</div>
+  <main class="wrap" id="app"></main>
+  <footer class="wrap"><b>18+</b> Speel op je eigen tempo. Alcoholvrij kan ook.</footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Zet JavaScript aan om Slokkie te spelen.</noscript>
+</body>
+</html>
