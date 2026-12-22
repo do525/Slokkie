@@ -87,16 +87,51 @@ test('Truth or Dare wisselt spelers, beloont één keer en ondersteunt passen',(
   assert.equal(g.match.player,'p3');
   assert.deepEqual(g.players.map(p=>p.score),[1,0,0]);
 });
-test('Bij 18 rondes zijn er genoeg unieke kaarten, zelfs met zo veel mogelijk wissels',()=>{
+const decks=require('../docs/questions');
+test('Truth en dare schudden apart door, ook bij elke beurt wisselen',()=>{
   for(const side of ['truth','dare']){
     const g=make('truth',18),seen=new Set();
-    while(g.phase!=='end'){
+    let previous;
+    function checkCard(){
+      const current=g.match.text;
+      assert(current && !seen.has(current));
+      assert.notEqual(current,previous);
+      previous=current;
+      seen.add(current);
+      if(seen.size===decks[side].length)seen.clear();
+    }
+    for(let n=0;n<decks[side].length*2;n++){
       const id=g.match.player;
       act(g,id,'challenge',side);
-      assert(g.match.text);seen.add(g.match.text);
-      if(g.match.canSwap){act(g,id,'swap-card');seen.add(g.match.text);}
+      checkCard();
+      act(g,id,'swap-card'); checkCard();
       act(g,id,'done');act(g,id,'continue');
     }
-    assert.equal(seen.size,30);
+    assert.equal(g.phase,'special');
+    assert.throws(()=>act(g,'p2','finish'));
+    act(g,g.host,'finish');
+    assert.equal(g.phase,'end');
+  }
+});
+test('Drie vragenspellen gaan onbeperkt door tot de host stopt',()=>{
+  for(const mode of ['dilemma','never','adult']){
+    const g=make(mode),seen=new Set();
+    let previous;
+    for(let n=0;n<decks[mode].length*4;n++){
+      assert.equal(g.phase,'play');
+      const card=mode==='dilemma'?g.round.options.join('|'):g.round.question;
+      assert(card && !seen.has(card));
+      assert.notEqual(card,previous);
+      previous=card;
+      seen.add(card);
+      if(seen.size===decks[mode].length)seen.clear();
+      for (const p of g.players)act(g,p.id,'answer',n%2);
+      act(g,g.host,'next');
+    }
+    assert.throws(()=>act(g,'p2','finish'));
+    act(g,g.host,'finish');
+    assert.equal(g.phase,'end');
+    act(g,g.host,'reset');
+    assert.equal(g.phase,'lobby');
   }
 });

@@ -13,6 +13,7 @@ const Game = (() => {
     quiz: { name: 'Quiztijd', rule: 'Kies het juiste antwoord uit drie opties. Elk goed antwoord is één punt waard.' }
   };
   const types = Object.keys(modes).slice(1);
+  const endless = mode => ['dilemma','adult','truth','never'].includes(mode);
   Object.assign(modes,special.modes);
   modes.truth={name:'Truth or Dare',rule:'Kies om de beurt een eerlijke vraag of een opdracht. Voltooi je kaart voor één punt. Je mag een andere kaart trekken of passen.'};
   const ranks = ['2','3','4','5','6','7','8','9','10','B','V','H','A'];
@@ -26,6 +27,20 @@ const Game = (() => {
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+  // Schud per stapel en voorkom herhaling over de grens van twee stapels.
+  function draw(room,type) {
+    room.lastDrawn ??= {};
+    if(!room.cards[type]?.length){
+      const stack=room.cards[type]=shuffle(decks[type]);
+      if(stack.length>1 && JSON.stringify(stack.at(-1))===room.lastDrawn[type]){
+        const index=rand(stack.length-1);
+        [stack[index],stack[stack.length-1]]=[stack.at(-1),stack[index]];
+      }
+    }
+    const card=room.cards[type].pop();
+    room.lastDrawn[type]=JSON.stringify(card);
+    return card;
   }
   function check(condition, message = 'Deze actie kan nu niet.') {
     if (!condition) throw new Error(message);
@@ -92,7 +107,6 @@ const Game = (() => {
   }
   function beginChallenge(room,player) {
     room.turn++;
-    if (room.number===room.settings.rounds) {room.phase='end';return;}
     room.number++;
     room.phase='special';
     room.match={player,stage:'choice'};
@@ -110,11 +124,11 @@ const Game = (() => {
       check(m.stage==='choice'&&['truth','dare'].includes(value));
       m.stage='card';
       m.side=value;
-      m.text=room.cards[value].pop();
-      m.canSwap=room.cards[value].length>room.settings.rounds-room.number;
+      m.text=draw(room,value);
+      m.canSwap=true;
     }else if(kind==='swap-card'){
       check(m.stage==='card'&&m.canSwap);
-      m.text=room.cards[m.side].pop();
+      m.text=draw(room,m.side);
       m.canSwap=false;
     }else if(kind==='done'){
       check(m.stage==='card');
@@ -131,28 +145,27 @@ const Game = (() => {
     check(room.phase === 'lobby' && room.players.length >= 2, 'Je hebt minstens twee spelers nodig.');
     const {mode, rounds} = room.settings;
     if (Object.hasOwn(special.modes,mode)) return special.start(room);
-    if(mode==='truth'){
-      room.cards={truth:shuffle(decks.truth),dare:shuffle(decks.dare)};
-      room.number=0;
-      return beginChallenge(room,room.players[0].id);
-    }
+    room.cards={};
+    room.lastDrawn={};
+    room.number=0;
+    if(mode==='truth') return beginChallenge(room,room.players[0].id);
     room.order = [];
-    while (room.order.length < rounds) {
+    while (!endless(mode) && room.order.length < rounds) {
       const batch = mode === 'mix' ? shuffle(types) : [mode];
       if (batch.length > 1 && batch[0] === room.order.at(-1)) batch.reverse();
       room.order.push(...batch);
     }
-    room.cards = Object.fromEntries(types.filter(k=>decks[k]).map(k=>[k,shuffle(decks[k])]));
-    room.number = 0;
     next(room);
   }
   const playingCard = value => ({rank: ranks[value], suit: sample(suits)});
   function next(room) {
-    if (room.number === room.settings.rounds) { room.phase = 'end'; return; }
-    const type = room.order[room.number++];
+    const mode=room.settings.mode;
+    if (!endless(mode) && room.number >= room.settings.rounds) { room.phase = 'end'; return; }
+    const type = endless(mode) ? mode : room.order[room.number];
+    room.number++;
     room.turn++;
     room.phase = 'play';
-    const item = room.cards[type]?.pop();
+    const item = decks[type] ? draw(room,type) : null;
     const r = room.round = {type, answers: {}, stakes: {}, dealer: null, target: null};
     switch(type) {
       case 'vote':
@@ -214,6 +227,12 @@ const Game = (() => {
     const r = room.round;
     const host = id === room.host;
     const {kind, value, turn} = action;
+    if(kind==='finish'){
+      check(host && endless(room.settings.mode) && ['play','result','special'].includes(room.phase) && turn===room.turn);
+      room.phase='end';
+      room.turn++;
+      return;
+    }
     if (room.phase==='special' && kind!=='reset') {
       if(room.settings.mode==='truth')return challengeAction(room,id,action);
       return special.act(room,id,action,check);
@@ -258,6 +277,6 @@ const Game = (() => {
     }
     return v;
   }
-  return {modes, types, create, add, leave, act, view};
+  return {modes, types, endless, create, add, leave, act, view};
 })();
 if (typeof module !== 'undefined') module.exports = Game;

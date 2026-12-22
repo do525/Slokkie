@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/game.test.js test/party.test.js test/cards.test.js"
+    "build": "node build-pages.cjs",
+    "test": "node --test test/game.test.js test/party.test.js test/cards.test.js test/pages.test.js"
   }
 }

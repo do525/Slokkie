@@ -1,4 +1,7 @@
 'use strict';
+// Gebruik dezelfde tekening uit de koptekst voor het bord en de animaties.
+const beerMug=document.querySelector('header .logo .mug').outerHTML;
+document.querySelector('link[rel="icon"]').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(beerMug);
 const examples=[
   ['Wie van ons?', 'Wie zegt “ik ben er bijna” en staat nog <em>onder de douche?</em>'],
   ['Blub Bijt','Tien tanden. Eén foute. <em>Welke durf jij?</em>'],
@@ -93,8 +96,7 @@ function drawFish(m,board){
 }
 const symbols={start:'▶',finish:'★',left:'←',right:'→',spicy:'?',buddy:'♡',raadje:'✳'};
 function cheers(count){
-  const mug='<img src="assets/logo.svg" alt="" width="56" height="56">';
-  return `<div class="cheers ${count===2?'clink':'raise'}" aria-hidden="true">${mug.repeat(count)}<svg width="32" height="19" viewBox="0 0 32 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M16 10V2M7 14 2 9m23 5 5-5"/></svg></div>`;
+  return `<div class="cheers ${count===2?'clink':'raise'}" aria-hidden="true">${beerMug.repeat(count)}<svg class="spark" width="32" height="19" viewBox="0 0 32 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M16 10V2M7 14 2 9m23 5 5-5"/></svg></div>`;
 }
 function tileLabel(type){
   if(!state.settings.sips && ['sips1','sips2'].includes(type))return 'Kies een toastpartner';
@@ -102,20 +104,22 @@ function tileLabel(type){
 }
 function tileIcon(type) {
   if(type==='blub') return printArt('blub');
-  if(type==='proost')return '<img class="toast-mug" src="assets/logo.svg" alt="">';
+  if(type==='proost')return beerMug;
   if(type==='prison')return '<svg class="bars" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 3v18M12 3v18M19 3v18M2 6h20M2 18h20"/></svg>';
   if(type==='sips1'||type==='sips2')return state.settings.sips?`<span class="deal">${type==='sips1'?1:2}<span>UIT</span></span>`:'<b>!</b>';
   return `<b>${symbols[type]}</b>`;
 }
 function mapHtml(m) {
-  return `<div class="track" aria-label="Speelbord met 49 vakjes">${Board.track.map(({row,col,type},i)=>{
+  const roll=m.stage==='roll'&&canPlay(m.player);
+  const tag=roll?'button':'div';
+  return `<${tag} class="track" ${roll?'type="button" data-do="roll-board" aria-label="Tik op het bord om te gooien"':'aria-label="Speelbord met 49 vakjes"'}>${Board.track.map(({row,col,type},i)=>{
     const here=state.players.filter(p=>p.score===i);
     const active=here.some(p=>p.id===m.player);
-    return `<div class="square t-${type} ${active?'here':''}" style="grid-area:${row+1}/${col+1}" aria-label="Vak ${i} · ${tileLabel(type)}${here.map(p=>', '+esc(p.name)).join('')}" title="${i} · ${tileLabel(type)}">
+    return `<span class="square t-${type} ${active?'here':''}" style="grid-area:${row+1}/${col+1}" aria-label="Vak ${i} · ${tileLabel(type)}${here.map(p=>', '+esc(p.name)).join('')}" title="${i} · ${tileLabel(type)}">
        <small>${i}</small>${tileIcon(type)}
        ${here.length?`<span class="pawns">${playerChip(active?me(m.player):here[0])}${here.length>1?`<sup>+${here.length-1}</sup>`:''}</span>`:''}
-    </div>`;
-  }).join('')}</div>`;
+    </span>`;
+  }).join('')}</${tag}>`;
 }
 function boardKey(){
   const rules={
@@ -132,39 +136,61 @@ function boardKey(){
 function wheelHtml(m) {
   return `<div class="wheel-box"><div class="spinner" style="--spin:${m.selected===null?0:1440-45*m.selected}deg">${Board.wheel.map(([label],i)=>`<b style="--slice:${45*i}deg">${label}</b>`).join('')}</div></div>`;
 }
-function boardActions(m) {
-  const p=me(m.player), active=canPlay(m.player), done=['question','outcome','wheel-bite'].includes(m.stage);
-  if(m.stage==='roll')return `${m.skipped?.length?`<p class="skipped" role="status">${m.skipped.map(esc).join(', ')} ${m.skipped.length===1?'slaat':'slaan'} één beurt over.</p>`:''}
-    <p class="hint">${p.score===0?'Land precies op 48 om te winnen.':'Nog '+(48-p.score)+' vakjes tot de finish.'}</p>
-    ${active?actionButton('roll',icon('shuffle')+' Gooi de dobbelsteen'):pending(p.id)}${skipControl(p.id)}`;
-  let content=`<div class="roll-line">${boardDie(m.roll)} <strong>Vak ${m.from+m.roll>48?96-m.from-m.roll:m.from+m.roll} · ${tileLabel(m.tile)}</strong></div>`;
-  if(m.tile==='raadje')content+=wheelHtml(m);
-  if(m.stage==='spin')content+=active?actionButton('spin','Draai het rad'):pending(p.id);
+function sticker(content) {
+  return `<div class="sticker" aria-hidden="true">
+    <svg viewBox="0 0 164 152" class="sunburst">
+      <path fill="#ffe458" stroke="#1b1326" stroke-width="2.4" stroke-linejoin="round" d="M80 20 99 4 104 30 134 14 129 40 158 41 140 68 159 84 135 92 143 122 113 114 108 146 87 125 64 148 55 121 24 134 32 107 3 98 21 78 3 58 31 53 24 24 52 33 60 7Z"/>
+      <path fill="#1b1326" d="M17 16q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10m125-14 2 6 6 2-6 2-2 7-2-7-6-2 6-2zm7 119q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/>
+    </svg>${content}</div>`;
+}
+function ticketBody(m,p,active) {
+  const title=(line,accent)=>`<div class="print-title">${esc(line)}<br><em>${esc(accent)}</em></div>`;
+  if(m.stage==='roll'){
+    return `${title(p.name,'is aan zet!')}${sticker('<div class="big-die">'+boardDie(5)+'</div>')}`;
+  }
+  if(m.tile==='raadje') return `<div class="spin-task">${wheelHtml(m)}${m.message?'<p>'+esc(m.message)+'</p>':''}</div>`;
   if(m.stage==='pick'){
     const buddy=m.tile==='buddy';
-    content+=`<p>${buddy?'Wie wordt je buddy?':!state.settings.sips?'Met wie wil je proosten?':m.tile==='sips1'?'Aan wie geef je één slok?':'Aan wie geef je twee slokken?'}</p>`;
-    content+=active?`<div class="recipients">${state.players.filter(o=>o!==p).map(o=>`<button class="name-tag" data-do="pick" data-value="${o.id}">${playerChip(o)}${esc(o.name)}</button>`).join('')}</div>`:pending(p.id);
+    const prompt=buddy?'Wie wordt je buddy?':!state.settings.sips?'Met wie wil je proosten?':m.tile==='sips1'?'Aan wie geef je één slok?':'Aan wie geef je twee slokken?';
+    return `<div class="pick-task"><p>${prompt}</p>${active?`<div class="recipients">${state.players.filter(o=>o!==p).map(o=>`<button class="name-tag" data-do="pick" data-value="${o.id}">${playerChip(o)}${esc(o.name)}</button>`).join('')}</div>`:''}</div>`;
   }
-  if(m.stage==='question')content+=`<p class="prompt">${esc(m.question)}</p>${active?'<button class="link center" data-do="draw">Andere vraag</button>':''}`;
-  if(done){
-    const showMugs=m.tile==='proost'||(state.settings.sips&&['sips1','sips2','left','right'].includes(m.tile));
-    content+=`<div class="task-outcome">${showMugs?cheers(m.tile==='sips1'?1:2):''}${m.message?'<p>'+esc(m.message)+'</p>':''}${active||isHost()?actionButton('continue',m.stage==='wheel-bite'?'Speel Blub Bijt':'Volgende beurt '+icon('arrow')):pending(p.id)}</div>`;
-  } else content+=skipControl(p.id);
-  return content;
+  if(m.stage==='question')return `<div><p class="prompt">${esc(m.question)}</p>${active?'<button class="link center" data-do="draw">Andere vraag</button>':''}</div>`;
+  const sip=m.message.match(/^(.+) krijgt (één slok|twee slokken)\.(.*)$/u);
+  if(sip) return `<div>${title(sip[1]+' krijgt',sip[2]==='één slok'?'1 slok!':'2 slokken!')}${sip[3]?'<p class="distance">'+esc(sip[3])+'</p>':''}</div>${sticker(cheers(sip[2]==='één slok'?1:2))}`;
+  const art=['prison','buddy'].includes(m.tile)?'<div class="ticket-icon">'+tileIcon(m.tile)+'</div>':cheers(2);
+  return `<p class="card-message">${esc(m.message)}</p>${sticker(art)}`;
 }
 function boardPane(m){
-  const player=me(m.player);
+  const player=me(m.player), active=canPlay(m.player);
+  const done=['question','outcome','wheel-bite'].includes(m.stage);
+  const position=m.from+m.roll;
+  const heading=m.stage==='roll' ? playerChip(player)+'<strong>Vak '+player.score+'</strong><i></i>'+(active?'Tik op het bord om te gooien':'Land precies op 48') :
+    boardDie(m.roll)+'<strong>'+esc(player.name)+' gooide '+m.roll+'</strong><i></i>Vak '+(position>48?96-position:position)+' · '+tileLabel(m.tile);
+  let control='';
+  if(done)control=active||isHost()?actionButton('continue',m.stage==='wheel-bite'?'Speel Blub Bijt':'Volgende beurt '+icon('arrow')):pending(player.id);
+  else if(!active)control=pending(player.id);
+  else if(m.stage==='roll')control=actionButton('roll',icon('shuffle')+' Gooi de dobbelsteen');
+  else if(m.stage==='spin')control=actionButton('spin','Draai het rad');
   return `<div class="board-panes">
-    <div class="panel board-panel">
-      <div class="space"><b>Beurt ${state.number}</b><button class="link" data-do="board-key">${icon('help',17)} De vakjes</button></div>
-      ${mapHtml(m)}
-      <div class="board-roster">${state.players.map(p=>`<span class="${p.id===m.player?'active':''}">${playerChip(p)}${esc(p.name)} <b>${p.score}</b>${m.jailed?.includes(p.id)?'<small class="jailed">1 beurt vast</small>':''}</span>`).join('')}</div>
+    <div class="task-panel">
+      <div class="ticket ${m.stage==='spin'||m.tile==='raadje'&&m.stage!=='roll'?'with-wheel':''}">
+        <div class="ticket-top">${heading}</div>
+        <div class="ticket-body" aria-live="polite">${ticketBody(m,player,active)}</div>
+      </div>
+      ${m.stage==='roll'&&m.skipped?.length?`<p class="skipped" role="status">${m.skipped.map(esc).join(', ')} ${m.skipped.length===1?'slaat':'slaan'} één beurt over.</p>`:''}
     </div>
-    <div class="panel task-panel">
-      <h2>${playerChip(player)}${nameOf(player.id)}</h2>
-      ${boardActions(m)}
+    <div class="board-panel">
+      <div class="turn-info"><b class="display">Beurt ${state.number}</b>
+        <div class="board-roster">${state.players.map(p=>`<span class="${p.id===m.player?'active':''}">${playerChip(p)}<span>${esc(p.name)}</span><b>${p.score}</b>${m.jailed?.includes(p.id)?'<small class="jailed">1 beurt vast</small>':''}</span>`).join('')}</div>
+      </div>
+      ${mapHtml(m)}
+      <div class="underboard">
+        <button class="logo display" data-do="home" aria-label="Slokkie, naar start">${beerMug}Slokkie<span>!</span></button>
+        <div class="tools">${iconButton('scores','trophy','Tussenstand')}<button class="link" data-do="board-key">${icon('help',17)} De vakjes</button></div>
+      </div>
       ${Object.keys(m.links).length?`<div class="buddy-list">${Object.entries(m.links).map(([a,b])=>`<p>${nameOf(a)} ♡ ${nameOf(b)}</p>`).join('')}</div>`:''}
     </div>
+    <div class="board-controls ${done?'task-outcome':''}">${control}${!done&&(active||isHost())?'<button class="pass" data-do="skip" aria-label="Beurt overslaan">Pas</button>':''}</div>
   </div>`;
 }
 function challengePane(m){
@@ -186,11 +212,10 @@ function challengePane(m){
       if(m.recipient)content+=`${cheers(1)}<p>${esc(m.recipient)} krijgt één slok. Passen mag altijd.</p>`;
       else if(active)content+=`<p>Je mag één slok uitdelen.</p><div class="recipients">${state.players.filter(p=>p.id!==m.player).map(p=>`<button class="name-tag" data-do="reward" data-value="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
     }
-    if(active||isHost())content+=actionButton('continue',state.number===state.settings.rounds?'Eindstand':'Volgende beurt '+icon('arrow'));
+    if(active||isHost())content+=actionButton('continue','Volgende speler '+icon('arrow'));
   }
   return `<div class="panel round challenge">
-    <div class="space round-label"><span>Ronde ${state.number} / ${state.settings.rounds}</span><span>${player.score} pt</span></div>
-    <div class="meter"><div style="width:${state.number/state.settings.rounds*100}%"></div></div>
+    ${endlessHeader(player.score+' pt')}
     <div class="challenge-player">${playerChip(player)}${nameOf(m.player)}</div>
     ${content}
     ${!active&&!(m.stage==='done'&&isHost())?pending(m.player):''}
@@ -205,12 +230,16 @@ function renderParty(previous){
   const rolling=last?.stage==='roll'&&m.roll;
   const spinning=last?.stage==='spin'&&m.selected!==null;
   if (!!last?.fish!==blub) window.scrollTo(0,0);
-  app.innerHTML=`<section class="room party-room ${board&&!blub?'board-room':''} ${spinning?'spinning':''} ${rolling?'rolling':''}">
+  const ticket=board&&!blub;
+  document.body.classList.toggle('on-board',ticket);
+  app.innerHTML=`<section class="room party-room ${ticket?'board-room':''} ${spinning?'spinning':''} ${rolling?'rolling':''}">
+    ${ticket?`<div class="space room-head">${iconButton('exit','left','Kamer verlaten')}<h1 class="display">Bord van Issues</h1>${iconButton('sound','sound','Geluid')}</div>`:`
     <div class="space room-head"><h1 class="display">${blub?'Blub Bijt':modes[state.settings.mode].name}</h1>
       <div class="tools">${iconButton('scores','trophy','Tussenstand')}${iconButton('exit','out','Kamer verlaten')}</div>
-    </div>
+    </div>`}
     ${challenge?challengePane(m):blub?blubPane(m,board):boardPane(m)}
   </section>`;
+  if(ticket) soundButton();
   if (blub) drawFish(m,board);
   if(m.stage==='bite'&&last?.stage!=='bite')ping([392,220,110]);
   else if(rolling||spinning)ping([310,410,510]);

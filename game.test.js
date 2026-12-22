@@ -11,10 +11,11 @@ function game(mode, n=3, settings={}) {
   act(g,g.host,'start');
   return g;
 }
-test('Alle zeven stapels hebben elk 30 unieke kaarten',()=>{
+test('Alle zeven stapels hebben unieke kaarten',()=>{
   assert.equal(Object.keys(Questions).length,7);
   for (const deck of Object.values(Questions)) {
-    assert.equal(new Set(deck.map(v=>JSON.stringify(v))).size,30);
+    assert(deck.length>=30);
+    assert.equal(new Set(deck.map(v=>JSON.stringify(v))).size,deck.length);
   }
   for(const [, ...choices] of Questions.quiz) assert.equal(new Set(choices).size,3);
 });
@@ -34,7 +35,7 @@ test('Elke spelvorm werkt voor 12 spelers en 18 rondes, ook als iedereen past',(
       assert.equal(g.round.dealer,null);
       act(g,g.host,'next');
     }
-    assert.equal(g.phase,'end');
+    assert.equal(g.phase,Game.endless(mode)?'play':'end');
     assert(g.players.every(p=>p.score===0));
   }
 });

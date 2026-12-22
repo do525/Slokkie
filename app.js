@@ -6,6 +6,10 @@ const {modes, types:games} = Game;
 const library=['blub','board','adult','truth',...games.filter(k=>k!=='adult')];
 const colors = ['#b589ff','#ff80ac','#62ddfa','#ffe14f','#94e892','#fc986b','#e6aefb','#72fac5','#ff97e0','#91aaff','#fbca9f','#d9fa68'];
 const isStatic = location.protocol==='file:' || location.hostname.endsWith('.github.io') || document.documentElement.hasAttribute('data-static');
+const useFirebase = isStatic && location.protocol!=='file:' && window.isSecureContext;
+const offlineFile = isStatic && !useFirebase;
+const codeLength = useFirebase ? 6 : 4;
+let cloudRoom;
 let remote, local, state, timer, toastTimer, audio, busy = false, pickedMode = 'mix', activeLocal, handover;
 let muted = localStorage.getItem('muted') === 'yes';
 let lastName = localStorage.getItem('name') || '';
@@ -16,9 +20,11 @@ const nameOf = id => esc(me(id)?.name || 'Vertrokken speler');
 const lengthText = n => n + (n === 1 ? ' speler' : ' spelers');
 const iconButton = (action, symbol, label, extra='') => `<button class="circle tool" data-do="${action}" aria-label="${label}" ${extra}>${icon(symbol)}</button>`;
 function soundButton() {
-  $('#sound').innerHTML = icon(muted ? 'muted' : 'sound');
-  $('#sound').setAttribute('aria-label', muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
-  $('#sound').title = $('#sound').ariaLabel;
+  for (const button of document.querySelectorAll('[data-do=sound]')) {
+    button.innerHTML = icon(muted ? 'muted' : 'sound');
+    button.setAttribute('aria-label', muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
+    button.title = button.ariaLabel;
+  }
 }
 function ping(notes=[490]) {
   if (muted) return;
@@ -64,21 +70,24 @@ modal.addEventListener('click', e => {
 });
 function help() {
   show('Spelregels', `<div class="rules">
-    <p>${icon('people')} <strong>2–12 spelers</strong> ${icon('clock')} <strong>6–18 rondes</strong></p>
+    <p>${icon('people')} <strong>2–12 spelers</strong> ${icon('clock')} <strong>Eigen tempo</strong></p>
     <h3>1. Verzamel je vrienden</h3>
-    <p>Maak een kamer en scan de QR-code met de andere telefoons op dezelfde wifi. Of open op elk toestel de spelsite en kies ‘Meedoen’. Je kunt ook één telefoon doorgeven.</p>
+    <p>Maak een kamer en scan de QR-code met de andere telefoons${useFirebase ? '. Laat de host het spel openhouden' : ' op dezelfde wifi'}. Of open op elk toestel de spelsite en kies ‘Meedoen’. Je kunt ook één telefoon doorgeven.</p>
     <h3>2. Kies je spel</h3>
     <p>Bij Blub Bijt, Bord van Issues en Truth or Dare spelen jullie om de beurt. In de zes spellen van Partymix kiest iedereen in het geheim. Je kunt altijd passen.</p>
     <p>Bij Hoger of lager en Quiztijd kun je voor dubbele punten gaan. Met een goed antwoord verdubbel je de winst van die ronde. Fout kost één punt.</p>
     <h3>3. Deel een slok uit</h3>
     <p>Bij de meeste spellen mag één willekeurige winnaar één slok weggeven. Dat mag ook fris of water zijn. Overslaan kan altijd. Speel je alleen om punten? Zet dan de slokken uit in de kamer.</p>
     <h3>4. Pak de winst</h3>
+    <p>Dilemma’s, 18+ vragen, Truth or Dare en Nooit heb ik gaan door totdat de host op Stoppen tikt. Elke stapel wordt na de laatste kaart opnieuw geschud.</p>
     <p>De meeste punten winnen. Op het bord wint de eerste speler die precies op de finish landt. De volgorde in de kamer bepaalt wie links en rechts zit. Slokken zijn altijd vrijblijvend.</p>
     ${library.map(k=>`<details><summary>${modes[k].name}</summary><p>${modes[k].rule}</p></details>`).join('')}
     </div><button class="btn lime full" data-do="close">Begrepen ${icon('check')}</button>`, true);
 }
 function home() {
   releaseBlub();
+  cloudRoom?.stop();
+  cloudRoom = null;
   state = local = remote = null;
   clearTimeout(timer);
   sessionStorage.removeItem('slokkie');
@@ -89,8 +98,8 @@ function home() {
       <div class="intro">
         <h1 class="display">Wie deelt<br><span>slokken uit?</span></h1>
         <p>${icon('people',20)} 2–12 spelers <i></i> ${icon('phone',18)} Eén of meer telefoons</p>
-        ${isStatic?`<div class="actions"><button class="btn lime" data-do="local">${icon('phone')}Speel op één telefoon</button></div>
-        <button class="link single" data-do="create">${icon('people',20)} Samen op wifi ${icon('arrow',18)}</button>`:`<div class="actions">
+        ${offlineFile?`<div class="actions"><button class="btn lime" data-do="local">${icon('phone')}Speel op één telefoon</button></div>
+        <button class="link single" data-do="create">${icon('people',20)} Samen spelen ${icon('arrow',18)}</button>`:`<div class="actions">
           <button class="btn lime" data-do="create">${icon('plus',25)}Kamer maken</button>
           <button class="btn purple" data-do="join">${icon('join',24)}Meedoen</button>
         </div>
@@ -123,8 +132,8 @@ function home() {
 function gameInfo(k) {
   show(modes[k].name, `
     <div class="feature game-tile ${k}">${printArt(k)}</div>
-    <p>${modes[k].rule}</p>
-    ${isStatic?`<button class="btn lime full" data-do="local" data-value="${k}">${icon('phone')}Speel op één telefoon</button>`:`
+    <p>${modes[k].rule}${Game.endless(k)?' Jullie spelen door tot je zelf stopt.':''}</p>
+    ${offlineFile?`<button class="btn lime full" data-do="local" data-value="${k}">${icon('phone')}Speel op één telefoon</button>`:`
     <button class="btn lime full" data-do="create" data-value="${k}">${icon('plus')}Kamer maken</button>
     <button class="link center" data-do="join">${icon('join',18)}Meedoen met code</button>
     <button class="link center" data-do="local" data-value="${k}">${icon('phone',18)}Speel op één telefoon</button>`}`);
@@ -132,8 +141,8 @@ function gameInfo(k) {
 function setup(kind, mode, code='') {
   pickedMode = mode || 'mix';
   const single = kind === 'local', join = kind === 'join';
-  if (!single && isStatic) {
-    show('Samen op wifi', `<p>Open <strong>Start Slokkie.cmd</strong> in de spelmap op je computer. Laat dat venster open en gebruik de spelsite om een kamer te maken.</p><p>Heeft een vriend al een kamer? Scan de QR-code in die kamer.</p><button class="btn lime full" data-do="local" data-value="${pickedMode}">Speel op één telefoon</button>`);
+  if (!single && offlineFile) {
+    show('Samen spelen', `<p>Open de gepubliceerde HTTPS-link van Slokkie op je telefoon om online een kamer te maken. Heeft een vriend al een kamer? Scan dan de QR-code.</p><p>Thuis kun je ook <strong>Start Slokkie.cmd</strong> gebruiken voor een kamer op je eigen wifi.</p><button class="btn lime full" data-do="local" data-value="${pickedMode}">Speel op één telefoon</button>`);
     return;
   }
   names = [];
@@ -141,7 +150,7 @@ function setup(kind, mode, code='') {
   show(label, `
     <p>${single ? 'Voeg 2 tot 12 spelers toe. Geef de telefoon na elke keuze door.' : join ? 'Vul de code uit de kamer en je naam in.' : 'Kies je naam. Daarna nodig je je vrienden uit met een QR-code of kamercode.'}</p>
     <form id="setup" data-kind="${kind}">
-      ${join ? `<label for="code">Kamercode</label><input id="code" class="code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" value="${esc(code)}" autocomplete="off" required ${code?'':'autofocus'}>` : ''}
+      ${join ? `<label for="code">Kamercode</label><input id="code" class="code" type="text" inputmode="numeric" pattern="[0-9]{${codeLength}}" maxlength="${codeLength}" placeholder="${'0'.repeat(codeLength)}" value="${esc(code)}" autocomplete="off" required ${code?'':'autofocus'}>` : ''}
       <label for="name">${single ? 'Naam van de speler' : 'Jouw naam'}</label>
       <div class="field"><input id="name" autocomplete="off" placeholder="Bijv. Sam" value="${single?'':esc(lastName)}" maxlength="18" required ${join && !code ? '':'autofocus'}>${single?`<button class="btn purple add" aria-label="Speler toevoegen">${icon('plus')}</button>`:''}</div>
       <div id="error" role="alert"></div>
@@ -181,19 +190,50 @@ modal.addEventListener('submit',async e=>{
   const name = $('#name').value.trim();
   const button = e.target.querySelector('button');
   busy = button.disabled = true;
+  const label = button.innerHTML;
+  if(useFirebase) button.textContent = kind==='join'?'Kamer openen…':'Kamer maken…';
   try {
     const data = await request(kind,{name, code:$('#code')?.value, settings:{mode:pickedMode}});
     if (!modal.open || !e.target.isConnected) {request('leave', {token:data.token,code:data.code}).catch(()=>{}); return;}
     localStorage.setItem('name',lastName = name);
-    remote = {code:data.code,token:data.token,base:data.base || location.origin,version:0};
+    remote = useFirebase ? onlineSession(data) : {code:data.code,token:data.token,base:data.base || location.origin,version:0};
     close();
     if (location.search) history.replaceState(null,'', location.pathname);
     applyRemote(data); schedule();
     ping([400,650]);
   } catch(err) { if ($('#error')) $('#error').textContent = err.message; }
-  finally {busy = button.disabled = false;}
+  finally {busy = button.disabled = false; button.innerHTML=label;}
 });
+function onlineSession({code,id,uid,owner}) {
+  const page = new URL(location.pathname, location.origin);
+  return {code,id,uid,owner,base:page.href,version:0};
+}
+async function openOnline(kind,data) {
+  let room;
+  room=await OnlineRooms.open(kind,data,{
+    update(next){ if(room && cloudRoom===room && remote) applyRemote(next); },
+    network(connected){
+      if(!room || cloudRoom!==room) return;
+      $('#network').textContent=room.connected && !room.online ? 'De host is offline. Laat de host Slokkie weer openen.' : 'Verbinding weg. We proberen het opnieuw…';
+      $('#network').hidden=connected;
+    },
+    closed(message){ if(room && cloudRoom===room){close(); home(); toast(message);} }
+  });
+  cloudRoom=room;
+  $('#network').hidden=room.connected && room.online;
+  return room.snapshot();
+}
 async function request(path,data) {
+  if(useFirebase){
+    if(path==='create'||path==='join') return openOnline(path,data);
+    if(path==='leave') return cloudRoom?.leave();
+    if(path==='action'){
+      const current=cloudRoom;
+      await current.action(data.action);
+      return current.snapshot();
+    }
+    throw new Error('Onbekend verzoek.');
+  }
   const controller = new AbortController();
   const limit = setTimeout(()=>controller.abort(),6000);
   try {
@@ -212,13 +252,13 @@ async function request(path,data) {
   throw new Error('Geen verbinding met het spel. Controleer je wifi en de spelserver.');
 }
 function applyRemote(data) {
-  if (data.version < remote.version || !data.state) return;
+  if (data.version <= remote.version || !data.state) return;
   remote.version = data.version;
   update(data.state);
 }
 function schedule(delay=900) {
   clearTimeout(timer);
-  if (remote) timer = setTimeout(poll,delay);
+  if (remote && !useFirebase) timer = setTimeout(poll,delay);
 }
 async function poll() {
   const current = remote;
@@ -246,7 +286,7 @@ async function act(kind,value) {
       if (kind === 'remove') Game.leave(local,value);
       else {
         const specialPlayer = state.match?.stage==='teeth'?state.match.fish.active:state.match?.player;
-        const actor = kind==='answer'?activeLocal:kind==='give'?state.round.dealer:kind==='reset'?local.host:specialPlayer||local.host;
+        const actor = kind==='answer'?activeLocal:kind==='give'?state.round.dealer:['reset','finish'].includes(kind)?local.host:specialPlayer||local.host;
         Game.act(local,actor,action);
       }
       localView();
@@ -280,7 +320,11 @@ function update(next) {
   if(keepDouble && $('#double')) $('#double').checked=true;
   if (change && next.phase === 'result') $('.round').classList.add('reveal');
 }
-function inviteURL() { return remote.base+'/?kamer='+remote.code; }
+function inviteURL() {
+  const url = new URL(remote.base);
+  url.searchParams.set('kamer',remote.code);
+  return url.href;
+}
 function qr() {
   const q = qrcode(0,'M');
   q.addData(inviteURL());
@@ -297,24 +341,25 @@ function options(key,items) {
 }
 function settings() {
   const s = state.settings;
+  const open=Game.endless(s.mode);
   return `<h3>Spelinstellingen</h3>${isHost()?`
     <label for="mode">Spel</label>
     <select id="mode">${['mix',...library].map(k=>`<option value="${k}" ${k===s.mode?'selected':''}>${modes[k].name}</option>`).join('')}</select>
     <p class="hint">${modes[s.mode].rule}</p>
-    ${s.mode==='board'?'':'<label>Rondes</label>'+options('rounds',[[6,'6'],[12,'12'],[18,'18']])}
+    ${open?'<p class="endless-note">'+icon('infinity',21)+' Speel door tot je zelf stopt.</p>':s.mode==='board'?'':'<label>Rondes</label>'+options('rounds',[[6,'6'],[12,'12'],[18,'18']])}
     <label>Speelwijze</label>${options('sips',[[true,'Met slokken'],[false,s.mode==='board'?'Zonder slokken':'Alleen punten']])}
     <button class="btn lime full" data-do="start" ${state.players.length<2?'disabled':''}>${state.players.length<2?'Wacht op een speler…':'Start het spel '+icon('arrow')}</button>
-    `: `<p>${modes[s.mode].name} · ${s.mode==='board'?'49 vakjes':s.rounds+' rondes'} · ${s.sips?'Met slokken':'Zonder slokken'}</p><p>${modes[s.mode].rule}</p><div class="wait">Wachten tot ${nameOf(state.host)} start…</div>`}`;
+    `: `<p>${modes[s.mode].name} · ${open?'Onbeperkt':s.mode==='board'?'49 vakjes':s.rounds+' rondes'} · ${s.sips?'Met slokken':'Zonder slokken'}</p><p>${modes[s.mode].rule}</p><div class="wait">Wachten tot ${nameOf(state.host)} start…</div>`}`;
 }
 function lobby() {
   return `<div class="lobby">
     <div class="panel">
-      ${remote ? `<div class="share">
+      ${remote ? `<div class="share${useFirebase?' online':''}">
         <button class="qr" data-do="qr" aria-label="QR-code vergroten">${qr()}</button>
         <div><label>Kamercode</label><strong class="display roomcode">${remote.code}</strong>
           <button class="link" data-do="copy">${icon('copy',17)} Kopieer link</button></div>
         </div>
-        <p class="hint">Scan op dezelfde wifi of ga naar <strong>${esc(remote.base.replace(/^https?:\/\//,''))}</strong> en kies ‘Meedoen’.</p>`
+        <p class="hint">${useFirebase?'Scan de QR-code of kies ‘Meedoen’ op de spelsite. Laat de host dit scherm openhouden. Iedereen kan via wifi of mobiele data spelen.':'Scan op dezelfde wifi of ga naar <strong>'+esc(remote.base.replace(/^https?:\/\//,''))+'</strong> en kies ‘Meedoen’.'}</p>`
        : `<p>Geef de telefoon na elk antwoord door. Bij de uitslag kijkt iedereen mee.</p>`}
       <div class="space"><h3>Spelers</h3><span class="count">${state.players.length} / 12</span></div>
       ${roster(isHost() && !local)}
@@ -329,7 +374,7 @@ function boardDie(value) {
   return `<div class="cube" aria-label="Worp ${value}">${positions[value].map(pip).join('')}</div>`;
 }
 function card(c) {
-  return c ? `<div class="playing-card ${'♥♦'.includes(c.suit)?'red':''}"><small>${c.rank}</small>${c.suit}<small>${c.rank}</small></div>` : '<div class="playing-card back">?</div>';
+  return c ? `<div class="playing-card ${'♥♦'.includes(c.suit)?'red':''}"><small>${esc(c.rank)}</small>${esc(c.suit)}<small>${esc(c.rank)}</small></div>` : '<div class="playing-card back">?</div>';
 }
 function visual(r) {
   if (r.type === 'higher') return `<div class="visual">${card(r.card)}${card(r.result?.hidden)}</div>`;
@@ -363,7 +408,7 @@ function result() {
   const dealer = me(r.dealer);
   const mayGive = local || r.dealer === state.me;
   const target = me(r.target);
-  const last = state.number===state.settings.rounds;
+  const label=Game.endless(state.settings.mode)?(r.type==='dilemma'?'Volgend dilemma':'Volgende vraag'):state.number===state.settings.rounds?'Naar de eindstand':'Volgende ronde';
   return `<h2 class="display result-title">${headline}</h2><p>${esc(r.question)}</p>${visual(r)}
     <div class="results">
       ${r.options.map((o,i)=>`<div class="bar ${good[i]&&!personal?'correct':''}" style="--pct:${100*counts[i]/(total||1)}%">
@@ -376,7 +421,10 @@ function result() {
         `<strong>${nameOf(dealer.id)} mag één slok uitdelen.</strong>
         ${mayGive?`<div class="recipients">${state.players.filter(p=>p.id!==r.dealer).map(p=>`<button class="name-tag" data-do="give" data-value="${p.id}">${esc(p.name)}</button>`).join('')}</div><button class="link" data-do="give" data-value="pass">Overslaan</button>`:'<p>Even wachten op de keuze…</p>'}`}
     </div>`:''}
-    ${isHost()?`<button class="btn lime full" data-do="next">${last?'Naar de eindstand':'Volgende ronde'} ${icon('arrow')}</button>`:`<div class="wait">Wachten op ${nameOf(state.host)}…</div>`}`;
+    ${isHost()?`<button class="btn lime full" data-do="next">${label} ${icon('arrow')}</button>`:`<div class="wait">Wachten op ${nameOf(state.host)}…</div>`}`;
+}
+function endlessHeader(detail) {
+  return `<div class="space round-label endless-head"><span>${icon('infinity',24)} ${detail}</span>${isHost()?'<button class="link" data-do="finish">Stoppen</button>':''}</div>`;
 }
 function scoreboard() {
   const sorted = [...state.players].sort((a,b)=>b.score-a.score);
@@ -405,10 +453,10 @@ function render(previous) {
       ${iconButton('exit','out','Kamer verlaten')}</div></div>
     ${phase==='lobby'?lobby():phase==='end'?standings():`
       <div class="panel round ${state.round.type}">
-        <div class="space round-label"><span>Ronde ${state.number} / ${state.settings.rounds}</span>
+        ${Game.endless(state.settings.mode)?endlessHeader(local?'Eén telefoon':nameOf(state.me)+' · '+me(state.me).score+' pt'):`<div class="space round-label"><span>Ronde ${state.number} / ${state.settings.rounds}</span>
           <span>${local?'Eén telefoon':nameOf(state.me)+' · '+me(state.me).score+' pt'}</span>
         </div>
-        <div class="meter"><div style="width:${state.number/state.settings.rounds*100}%"></div></div>
+        <div class="meter"><div style="width:${state.number/state.settings.rounds*100}%"></div></div>`}
         ${phase==='play'?play():result()}
       </div>`}
     </section>`;
@@ -450,6 +498,7 @@ document.addEventListener('click',async e=>{
     }
     case 'example':cycleExample();break;
     case 'info':gameInfo(value);break;
+    case 'roll-board':act('roll');break;
     case 'challenge':case 'done':case 'reward':case 'swap-card':
     case 'roll':case 'spin':case 'pick':case 'draw':case 'continue':act(cmd,value);break;
     case 'skip':confirmAction('Beurt overslaan?','De volgende speler is dan aan de beurt.','Overslaan','pass-turn');break;
@@ -474,6 +523,8 @@ document.addEventListener('click',async e=>{
     case 'answer':act('answer',+value);break;
     case 'give':act('give',value);break;
     case 'start': case 'reset':act(cmd);break;
+    case 'finish':confirmAction('Klaar met spelen?','De punten blijven staan. Iedereen krijgt de eindstand te zien.','Toon eindstand','finish-yes');break;
+    case 'finish-yes':close();act('finish');break;
     case 'next':
       if (state.round.dealer && !state.round.target) confirmAction('Slok overslaan?','Er is nog geen slok uitgedeeld. Wil je direct verder?','Ja, ga verder','confirmed-next');
       else act(cmd);
@@ -489,10 +540,13 @@ document.addEventListener('click',async e=>{
     case 'reveal':close();act('reveal');break;
     case 'home':if (!state) {window.scrollTo(0,0);break;}
     case 'exit':
-      confirmAction('Spel verlaten?',local?'Dit beëindigt het spel op deze telefoon.':(isHost()&&state.players.length>1?'Een andere speler wordt de host. Je verliest je punten.':'Je verlaat de kamer en verliest je punten.'),'Verlaten','leave');break;
+      confirmAction('Spel verlaten?',local?'Dit beëindigt het spel op deze telefoon.':(useFirebase&&isHost()?'Als host sluit je de kamer voor iedereen.':isHost()&&state.players.length>1?'Een andere speler wordt de host. Je verliest je punten.':'Je verlaat de kamer en verliest je punten.'),'Verlaten','leave');break;
     case 'leave':
       close();
-      if (remote) request('leave', remote).catch(()=>{});
+      if (remote && useFirebase && cloudRoom?.connected) {
+        busy=true;
+        try { await request('leave',remote); } catch {toast('Verbinding verbroken.');} finally {busy=false;}
+      } else if (remote && !useFirebase) request('leave', remote).catch(()=>{});
       home();break;
   }
 });
@@ -502,11 +556,21 @@ const linkCode = new URLSearchParams(location.search).get('kamer');
 let saved;
 try { saved = JSON.parse(sessionStorage.getItem('slokkie')); } catch {}
 if (saved?.local && !linkCode) { local = saved.local; localView(); }
-else if (saved?.remote && (!linkCode || linkCode === saved.remote.code)) {
+else if (saved?.remote && !offlineFile && !!saved.remote.uid===useFirebase && (!linkCode || linkCode === saved.remote.code)) {
   remote = {...saved.remote,version:0};
   app.innerHTML = '<div class="turn"><p>Kamer ophalen…</p><button class="link" data-do="leave">Terug naar start</button></div>';
-  poll();
+  if(useFirebase){
+    const current=remote;
+    openOnline('resume',remote).then(data=>{
+      if(remote===current) applyRemote(data); else cloudRoom?.stop();
+    }).catch(err=>{
+      if(remote!==current) return;
+      if(err.status===401){home();toast(err.message);return;}
+      app.innerHTML='<div class="turn"><p>'+esc(err.message)+'</p><button class="btn lime full" data-do="reconnect">Opnieuw verbinden</button><button class="link center" data-do="leave">Terug naar start</button></div>';
+      $('[data-do=reconnect]').onclick=()=>location.reload();
+    });
+  } else poll();
 } else {
   home();
-  if (/^\d{4}$/.test(linkCode)) setup('join','mix',linkCode);
+  if (useFirebase?OnlineRooms.validCode(linkCode):/^\d{4}$/.test(linkCode)) setup('join','mix',linkCode);
 }

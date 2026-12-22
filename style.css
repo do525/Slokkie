@@ -24,7 +24,7 @@ svg{flex-shrink:0;display:block}
 header{display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,3.8vh,44px) 0}
 .display{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;transform:skewX(-7deg);letter-spacing:.005em}
 .logo{font-size:35px;gap:0;letter-spacing:-.025em;transform:rotate(-4deg) skewX(-7deg)}
-.logo img{margin-right:6px;transform:skewX(7deg);filter:drop-shadow(0 2px 0 #090613)}
+.logo .mug{width:50px;height:50px;margin-right:6px;transform:skewX(7deg);filter:drop-shadow(0 2px 0 #090613)}
 .logo span{color:var(--lime);padding-left:2px}
 .tools,.actions,.space,.link,.games h2,.round-label,.rules p:first-child,.field,.share,.player,.name-tag,.recipients,.progress-label,.visual,.segments{display:flex;align-items:center}
 .tools{gap:12px}
@@ -122,6 +122,11 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
 .lobby .panel{min-width:0}
 .lobby .panel>p:first-child{margin-top:0}
 .share{gap:24px}
+.panel .endless-note,.endless-head>span{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:750}
+.endless-head{margin-bottom:18px}
+.endless-head .link{border:1px solid var(--line);border-radius:11px;padding:9px 13px;color:var(--white)}
+.share.online .roomcode{font-size:clamp(30px,9vw,43px);letter-spacing:.045em}
+.online + .hint,.big-qr ~ .hint{overflow-wrap:anywhere}
 .qr svg,.big-qr svg{border-radius:12px;width:100%;height:auto}
 .qr{width:42%;max-width:148px}
 .big-qr{width:min(100%,315px);margin:24px auto}
@@ -212,7 +217,7 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
 @media(max-width:740px){
   header{padding:19px 0}
   .logo{font-size:28px}
-  .logo img{width:40px;height:40px;margin-right:3px}
+  .logo .mug{width:40px;height:40px;margin-right:3px}
   .tool{height:39px;font-size:14px;padding:0 12px;gap:6px}
   .circle{width:39px;padding:0}
   .tools{gap:8px}
@@ -264,7 +269,7 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
   .btn{min-height:52px;font-size:17px}
 }
 @media(max-width:380px){
-  .logo{font-size:25px}.logo img{width:35px;height:35px}
+  .logo{font-size:25px}.logo .mug{width:35px;height:35px}
   #rules{font-size:13px;padding:0 8px}
   .actions{gap:10px}.actions .btn{font-size:14px;padding-inline:5px}
   .intro h1{font-size:14vw}

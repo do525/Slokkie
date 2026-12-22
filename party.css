@@ -97,22 +97,18 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
 .fish-panel p,.fish-panel .full{margin:6px 0}
 .fish-tip{font-weight:800!important}
 .board-room{width:min(100%,1000px)}
-.board-panes{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.board-panes .panel{min-width:0;padding:20px}
-.board-panel>.space{margin-bottom:12px}
-.board-panel>.space b{color:var(--lime);font-weight:900}
 .track{display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);gap:4px;aspect-ratio:1;position:relative;isolation:isolate}
 .t-sips1{--paper:#fbf4ae}
 .t-prison{--paper:#b9bfd7}
-.toast-mug{width:75%;margin:8% 0 0 8%}
+.square .mug{width:75%;height:auto;margin:8% 0 0 8%}
 .cheers{display:flex;justify-content:center;align-items:flex-end;position:relative;padding-top:20px;margin:6px auto 10px}
-.cheers svg{position:absolute;top:0;color:var(--lime)}
-.cheers img{transform-origin:50% 85%}
-.clink img:first-child{scale:-1 1}
+.cheers .spark{position:absolute;top:0;color:var(--lime)}
+.cheers .mug{width:56px;height:56px;transform-origin:50% 85%}
+.clink .mug:first-child{scale:-1 1}
 @media(prefers-reduced-motion:no-preference){
-  .clink img{animation:clink .72s ease-in-out}
-  .raise img{animation:raise .6s ease-out}
-  .cheers svg{animation:spark .28s .28s backwards}
+  .clink .mug{animation:clink .72s ease-in-out}
+  .raise .mug{animation:raise .6s ease-out}
+  .cheers .spark{animation:spark .28s .28s backwards}
   @keyframes clink{
     0%{transform:translate(24px,8px) rotate(30deg)}
     42%{transform:translate(-3px,-4px) rotate(-5deg)}
@@ -136,18 +132,6 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
 .pawns{position:absolute;right:-5%;bottom:-8%;z-index:2;display:flex;align-items:center}
 .pawns .avatar{width:clamp(21px,2.5vw,32px);height:auto;aspect-ratio:1;border:2px solid #151020;font-size:clamp(12px,1.15vw,16px)}
 .pawns sup{font-size:11px;font-weight:900;color:white;background:#151020;padding:4px 3px;border-radius:6px;margin-left:-3px}
-.board-roster{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
-.board-roster>span{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;overflow-wrap:anywhere;padding:4px 7px;border-radius:10px;border:1px solid #ffffff24}
-.board-roster .avatar{width:23px;height:23px;font-size:12px}
-.board-roster .active{border-color:var(--lime)}
-.board-roster b{color:var(--lime)}
-.task-panel{text-align:center}
-.task-panel h2{margin-top:0}
-.task-panel .full{margin-top:12px}
-.task-panel .prompt{font-size:20px;font-weight:800;color:white}
-.task-panel .roll-line{display:flex;align-items:center;gap:14px;margin:18px 0;justify-content:center;color:#ded6ef}
-.roll-line .cube{width:46px;height:46px;border-radius:10px;padding:5px;background:#9867fb}
-.roll-line .cube i{width:8px;height:8px}
 .rolling .cube{animation:tumble .55s ease-out backwards}
 .buddy-list{border-top:1px solid var(--line);margin-top:15px}
 .buddy-list p{font-size:14px;color:#d2a7ff;margin:8px 0}
@@ -164,8 +148,6 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
 @keyframes wheel{from{transform:rotate(0)}}
 @keyframes task-in{from{opacity:0;visibility:hidden;transform:translateY(8px)}}
 @media (max-width:1000px){
-  .board-panes{gap:12px;grid-template-columns:1.45fr 1fr}
-  .board-panes .panel{padding:14px}
   .track{gap:3px}
   .party-room .btn{font-size:16px;padding:12px;min-height:49px}
 }
@@ -173,24 +155,12 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
   .party-room{max-width:530px}
   .fish-wrap{height:auto;min-height:0;aspect-ratio:1.04}
   .fish-panel{padding:16px 10px}
-  .board-panes{display:flex;flex-direction:column}
-  .board-panes .panel{width:100%;padding:12px}
-  .board-panel>.space{margin-bottom:6px}
-  .board-panel .link{padding:4px}
-  .board-roster{gap:5px;margin-top:12px}
-  .board-roster>span{font-size:12px;gap:5px;padding:2px 6px}
-  .board-roster .avatar{width:20px;height:20px}
   .square{font-size:min(5.4vw,30px)}
   .square .deal{padding-left:12%}
   .square .bars{width:59%;margin:10% 0 0 12%}
   .square small{font-size:8px}
   .track{gap:2.5px}
   .pawns .avatar{width:22px}
-  .task-panel .full,.task-panel p,.task-panel .link,.task-panel .roll-line{margin-block:8px}
-  .task-panel .link{padding:4px}
-  .task-panel .roll-line{margin-top:12px}
-  .task-panel .avatar{width:30px;height:30px}
-  .task-panel .prompt{font-size:17px}
   .party-room .room-head h1{font-size:clamp(23px,7vw,31px)}
 }
 @media(prefers-reduced-motion:reduce){

@@ -1,5 +1,6 @@
 'use strict';
 const paths = {
+  infinity:'<path d="M12 12C9 7 7 7 6 7a5 5 0 0 0 0 10c2 0 4-2 6-5s4-5 6-5a5 5 0 0 1 0 10c-2 0-4-2-6-5Z"/>',
   sound:'<path d="M11 4 5 9H2v6h3l6 5V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
   muted:'<path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/>',
   help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.4c0 2.5-2.8 2.2-2.8 4.1M12 17v.1"/>',
