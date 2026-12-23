@@ -1,8 +1,0 @@
-node_modules/
-test-*.png
-
-.env
-.env.*
-.DS_Store
-Thumbs.db
-*.log
