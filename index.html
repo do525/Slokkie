@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#110d1f">
+  <meta name="theme-color" content="#09090b">
   <title>Slokkie – Het partyspel voor je vrienden</title>
   <link rel="icon" type="image/svg+xml">
   <style>
@@ -40,11 +40,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cla
 .tool{height:44px;background:#ffffff08;border:1px solid #ffffff27;border-radius:16px;padding:0 18px;font-size:15px;gap:8px;font-weight:700}
 .circle{width:44px;padding:0;border-radius:50%}
 #rules{border-radius:24px}
-.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(25px,4.7vh,65px) 0 clamp(44px,7.2vh,95px);position:relative}
 .intro{z-index:1}
-.intro h1{font-size:clamp(72px,7.55vw,104px);line-height:1.038;letter-spacing:-.006em;margin-left:.11em;transform:rotate(-2.5deg) skewX(-7deg);width:fit-content;text-shadow:0 6px 0 #100b21}
-.intro h1 span{display:inline-block;position:relative;color:var(--lime)}
-.intro p{font-size:clamp(16px,1.34vw,19px);font-weight:500;line-height:1.54;letter-spacing:-.02em;color:#d2cddd;margin:clamp(22px,3vh,32px) 0 25px}
 .actions{gap:15px}
 .btn{min-height:58px;border-radius:16px;padding:15px 26px;font-size:18px;font-weight:900;letter-spacing:-.025em;box-shadow:0 5px 0 var(--base),inset 0 2px 0 #ffffff35;overflow-wrap:anywhere}
 .btn svg{stroke-width:2.8}
@@ -60,19 +56,14 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cla
 .space{justify-content:space-between;gap:10px}
 h2.display{font-size:clamp(28px,2.35vw,34px);line-height:1.2}
 .games h2{gap:9px}
-.games h2 svg{color:var(--lime);width:1em;height:1.13em;transform:skewX(7deg)}
-.games .tools{gap:9px}
-.games .tool{width:38px;height:38px}
 .tool:disabled{opacity:.42}
-.rail{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:10px 0 14px;margin-top:8px}
-.rail::-webkit-scrollbar{display:none}
 .vote{--mid:#914bfa;--end:#622fcd;--light:#b98cff}
 .higher{--mid:#228aff;--end:#1555c8;--light:#6fc3ff}
 .dilemma{--mid:#f74b89;--end:#c72259;--light:#ff91b5}
 .never{--mid:#ff924b;--end:#cc441f;--light:#ffc386}
 .quiz{--mid:#8559ff;--end:#5134b4;--light:#a2a3ff}
-.game-tile{background:linear-gradient(125deg,var(--mid) 15%,var(--end) 98%);border-radius:21px;position:relative;overflow:hidden;isolation:isolate;
-  flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;aspect-ratio:1.93;box-shadow:inset 0 1px 2px #ffffff66,inset 0 -4px 0 #19113333,0 5px 0 #08061480;
+.game-tile{position:relative;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 1px 2px #ffffff66,inset 0 -4px 0 #19113333,0 5px 0 #08061480;
   flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:clamp(14px,1.5vw,22px)}
 .tile-title{font-size:clamp(22px,2.04vw,30px);text-shadow:0 2px 0 #17063950;z-index:2;line-height:1.09;max-width:70%}
 .go{border-radius:50%;background:#13082048;width:28px;height:28px;display:grid;place-items:center}
@@ -205,21 +196,12 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
 
 @media(max-width:1100px){
   .wrap{width:90%}
-  .intro h1{font-size:7.9vw}
-  .intro p{max-width:345px}
-  .game-tile:not(.feature){aspect-ratio:1.75}
   .go{width:24px;height:24px}
 }
 @media(max-width:920px){
-  .hero{grid-template-columns:48% 52%}
-  .intro h1{font-size:8.1vw}
-  .intro p{font-size:16px;max-width:325px;margin:17px 0}
   .actions{gap:10px}
   .actions .btn{font-size:16px;min-height:51px;gap:6px;padding:12px 14px;border-radius:13px}
   .actions svg{width:21px}
-  .rail{gap:14px}
-  .game-tile:not(.feature){flex-basis:calc((100% - 28px)/3);aspect-ratio:1.84}
-  .tile-title{font-size:2.9vw}
   .panel{padding:21px}
   .share{gap:16px}
 }
@@ -230,19 +212,12 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
   .tool{height:39px;font-size:14px;padding:0 12px;gap:6px}
   .circle{width:39px;padding:0}
   .tools{gap:8px}
-  .hero{display:flex;flex-direction:column-reverse;padding:10px 0 34px}
-  .intro{text-align:center;width:100%}
-  .intro h1{font-size:clamp(54px,11vw,74px);margin:auto}
-  .intro p{max-width:340px;margin:16px auto 18px;font-size:16px}
+  .intro{width:100%}
   .actions{justify-content:center;gap:13px}
   .actions .btn{min-width:0;padding:14px 19px;font-size:17px;flex:0 1 190px}
   .actions .purple{flex-basis:158px}
   .single{margin:17px auto 0;font-size:14px}
   .games h2{font-size:25px}
-  .games .tool{width:34px;height:34px}
-  .game-tile:not(.feature){flex-basis:calc((100% - 14px)/2)}
-  .tile-title{font-size:clamp(22px,4.1vw,28px)}
-  .rail{margin-top:5px}
   .lobby{grid-template-columns:1fr}
   .room{margin-top:10px;max-width:530px}
   .room-head h1{font-size:30px}
@@ -259,14 +234,8 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
   footer{font-size:12px;padding:22px 0}
 }
 @media(max-width:520px){
-  .hero{padding-top:6px}
-  .intro h1{font-size:clamp(52px,13.4vw,70px)}
-  .intro p{font-size:15.5px;max-width:305px}
   .actions .btn{font-size:16px;gap:7px;padding:13px 10px}
   .actions .purple{flex-basis:151px}
-  .game-tile:not(.feature){flex-basis:67%;max-width:257px;border-radius:18px;padding:16px;aspect-ratio:1.92}
-  .rail{margin-right:-5vw;padding-right:5vw;gap:12px}
-  .tile-title{font-size:25px}
   dialog{padding:22px 18px}
   .panel{border-radius:21px;padding:19px 16px}
   .segments button{font-size:15px}
@@ -281,29 +250,19 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
   .logo{font-size:25px}.logo .mug{width:35px;height:35px}
   #rules{font-size:13px;padding:0 8px}
   .actions{gap:10px}.actions .btn{font-size:14px;padding-inline:5px}
-  .intro h1{font-size:14vw}
-  .intro p{font-size:15px}
   .btn{font-size:16px}
-  .game-tile:not(.feature){flex-basis:73%}
-  .tile-title{font-size:22px}
   .room-head h1{font-size:26px}
   .progress-label{flex-wrap:wrap}
   footer{font-size:11px}
 }
 @media(min-width:741px) and (max-height:940px){
   .home header{padding:3vh 0}
-  .hero{padding:3.5vh 0 5.7vh}
   footer{padding:2.4vh 0}
 }
 @media(min-width:741px) and (max-height:810px){
   .home header{padding:2.5vh 0}
-  .hero{padding:2.5vh 0 4vh}
-  .intro h1{font-size:min(7.7vw,12vh)}
-  .intro p{margin:19px 0}
   .single{margin-top:17px}
   .actions .btn{min-height:54px}
-  .rail{margin-top:4px}
-  .home .rail{padding-bottom:7px}
   footer{padding:8px 0}
 }
 @media(prefers-reduced-motion:reduce){
@@ -313,14 +272,7 @@ input:focus,select:focus{border-color:#bba2ff;outline:none}
 </style>
   <style>
 /* Slokkie als gedrukt kaartspel */
-body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 50%),#110e1b}
-.home:before{opacity:.055}
-.home .intro h1{font-size:min(7vw,94px);line-height:1.04;transform:skewX(-6deg);letter-spacing:-.006em;margin-left:.08em;text-shadow:none}
-.home .intro p{font-size:clamp(14px,1.14vw,17px);display:flex;align-items:center;gap:8px;max-width:none;letter-spacing:0;font-weight:600}
-.intro p i{height:4px;width:4px;border-radius:50%;background:#867d9b;margin-inline:4px}
-.home .btn{border-radius:11px}
 .home .actions .btn:only-child{flex:none;width:min(100%,272px)}
-.home .hero{grid-template-columns:49% 51%}
 .deck{width:min(24.8vw,337px);aspect-ratio:.86;position:relative;justify-self:center;display:block;margin:4% 0 4% 2%;isolation:isolate;container-type:inline-size}
 .deck:focus-visible{outline-offset:25px}
 .paper{position:absolute;inset:0;border:2px solid #0e0b15;border-radius:6%;color:#191426;box-shadow:0 3px 0 #100b19,0 13px 22px #09021145;overflow:hidden}
@@ -334,11 +286,9 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
 .card-top b{font-weight:1000}
 .preview-text{font-size:9.55cqw;font-weight:1000;line-height:1.08;letter-spacing:-.049em;position:relative;z-index:0}
 .preview-text em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62% 95%,transparent 95%)}
-.card-base .display{font-size:6.7cqw;letter-spacing:-.025em}
 .turn-card{width:14cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:white;transition:transform .15s}
 .turn-card svg{width:8cqw;height:8cqw}
 .deck:hover .turn-card{transform:translateX(3px);color:var(--lime)}
-.games .space{margin-bottom:3px}
 .game-tile{color:#17111f;border-radius:15px;box-shadow:none;background:var(--paper);--paper:#c19bfd}
 .game-tile:before{display:none}
 .game-tile.board{--paper:#ff7eb0}
@@ -364,38 +314,12 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
 .game-tile.never{--paper:#e1ff65}
 .game-tile .art{width:45%;right:3%;bottom:6%;transform:rotate(11deg);filter:none}
 .game-tile.blub .art{transform:rotate(-12deg);width:53%;bottom:0}
-.game-tile .tile-title{font-size:clamp(23px,2.1vw,30px);text-shadow:none;line-height:1.05;letter-spacing:0}
 .game-tile .go{background:none;border:1.6px solid}
 .feature .art{height:93%;width:44%;inset:3% 28%}
 .risk{display:flex;align-items:center;gap:11px;padding:12px 15px;border:1.5px dashed #aa8de9;border-radius:13px;font-size:15px;cursor:pointer;text-align:left}
 .risk input{accent-color:var(--lime);width:22px;height:22px;flex-shrink:0;margin:0}
 .risk:has(:checked){background:#c0ff3815;color:var(--lime);border-color:var(--lime)}
 .risk small{margin-left:4px;font-size:13px;color:#ddd4ef;font-weight:500}
-@media(min-width:741px) and (max-height:810px){
-  .deck{width:min(23.5vw,36vh);margin-block:3.3%}
-  .home .intro h1{font-size:min(7vw,11.1vh)}
-  .hero{padding-block:3.8vh 4.5vh}
-}
-@media(max-width:1020px){
-  .home .intro p{font-size:14px;gap:6px}
-  .game-tile .tile-title{font-size:clamp(21px,2.65vw,27px)}
-  .deck{width:26.3vw}
-  .game-tile .art{width:41%}
-}
-@media(max-width:740px){
-  .home .hero{padding-top:16px;flex-direction:column}
-  .home .intro h1{font-size:clamp(55px,12.7vw,77px);margin:auto}
-  .home .intro p{justify-content:center;margin:15px auto 19px;font-size:14px}
-  .deck{width:min(58vw,230px);margin:30px auto 12px;aspect-ratio:1.015}
-  .preview-text{font-size:8.5cqw}
-  .game-tile .tile-title{font-size:clamp(22px,5.8vw,27px)}
-  .game-tile .art{width:45%}
-  .game-tile:not(.feature){border-radius:13px}
-}
-@media(max-width:380px){
-  .home .intro p{font-size:12px}
-  .home .intro h1{font-size:15vw}
-}
 .party-room{margin-top:5px}
 .fish-panel{text-align:center;background:linear-gradient(#252035,#181526);padding:22px 24px}
 .fish-panel h2,.task-panel h2{display:flex;justify-content:center;align-items:center;gap:10px;font-size:clamp(19px,2vw,25px);margin:14px auto 0;overflow-wrap:anywhere}
@@ -597,6 +521,395 @@ body.home{background:radial-gradient(ellipse at 70% 27%,#241a37 0%,transparent 5
   .board-room .board-controls .full{min-height:51px;font-size:17px}
   .underboard{margin-top:8px}
 }
+
+</style>
+  <style>
+/* Zwarte tafel, bedrukte kaarten en de vaste kleuren van Slokkie. */
+:root{--bg:#09090b;--panel:#1b1921;--ink:#17121f;--lime:#c0ff38;--line:#393641;--white:#fffaf0;--muted:#c0bccb;--cream:#fff8e7}
+body,body.home{background:var(--bg);color:var(--white)}
+body:before,.home:before{opacity:.022}
+.wrap{width:min(1160px,89%)}
+header,.home header{padding:24px 0}
+.logo{font-size:33px}
+.tool{background:#1b1922;border:1.5px solid #44404e}
+.btn,.home .btn{border-radius:14px;min-height:54px}
+.lime{--base:#82a926}
+.purple{background:#7341e8;--base:#45258c}
+.link{color:#e1ddeb;min-height:42px}
+footer{padding:32px 0 25px;color:#b1acbb}
+.home #app{display:grid;grid-template-columns:1fr;grid-template-areas:"hero" "games";isolation:isolate}
+.home .hero{grid-area:hero;display:grid;grid-template-columns:51% 49%;grid-template-rows:auto auto;align-content:center;position:relative;padding:14px 0 22px;min-height:clamp(355px,30vw,416px)}
+.headline{position:relative;grid-column:1;align-self:end}
+.headline h1{width:fit-content;font-size:clamp(58px,6.45vw,88px);line-height:1.04;letter-spacing:-.006em;margin-left:.06em;transform:rotate(-2.2deg) skewX(-7deg);color:var(--cream)}
+.headline h1 span{display:inline-block;color:var(--lime)}
+.headline p{display:flex;align-items:center;font-size:clamp(14px,1.14vw,17px);font-weight:600;gap:8px;color:#dedbe7;margin:23px 0}
+.headline i{width:4px;height:4px;border-radius:50%;background:#867d9b;margin-inline:4px}
+.intro{grid-column:1;align-self:start}
+.home .actions .btn:only-child{width:auto;padding-inline:30px}
+.home .actions .btn{padding-block:14px;min-height:56px}
+.single{margin-top:15px}
+.hero-art,.table-deck{width:49%;justify-self:end}
+.hero-art{position:absolute;height:100%;right:0;display:grid;justify-items:center;align-items:start;pointer-events:none}
+.hero-art:before,.game-grid .game-tile:before,.fish-wrap:before{content:"";position:absolute;display:block;inset:-10% -12%;background:radial-gradient(circle,#9a71ff 1.4px,transparent 1.6px) center/9px 9px;mask-image:radial-gradient(closest-side,#000,transparent);opacity:.66}
+.mascot{width:min(66%,365px);position:relative;transform:translate(-3%,-5%) rotate(-2deg);filter:drop-shadow(0 5px 0 #000);overflow:visible}
+.table-deck{grid-area:hero;align-self:end;position:relative;display:grid;place-items:center;margin-bottom:32px}
+.table-deck .deck{width:68%;aspect-ratio:2.17;margin:0}
+.table-deck .paper{border-radius:5cqw;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.table-deck .front-card{padding:4.7% 6%;transform:rotate(4deg);background:var(--cream)}
+.table-deck .back-pink{transform:translate(6%,-1%) rotate(10deg)}
+.table-deck .back-lilac{transform:translate(-6%,1%) rotate(-6deg)}
+.table-deck .back-pink:before,.table-deck .back-lilac:before{border-radius:4cqw;inset:5% 2.5%}
+.table-deck .card-top{font-size:3.3cqw;border:0;padding:0;justify-content:flex-start;gap:3cqw}
+.card-top b{background:#ddd1fc;padding:.6cqw 2.2cqw;border-radius:1cqw}
+.table-deck .preview-text{font-size:5.52cqw;line-height:1.13;width:84%;text-wrap:balance;margin:auto 0;letter-spacing:-.032em}
+.table-deck .card-base{width:auto;position:absolute;right:4.3%;top:26%;bottom:5%}
+.table-deck .turn-card{width:10cqw}
+.table-deck .turn-card svg{width:6.5cqw;height:6.5cqw}
+.games{grid-area:games;position:relative;margin:20px auto 0;width:100%}
+.games .space{margin-bottom:18px}
+.games .space:after{content:"";flex:1;height:1px;background:#38343f;margin-inline:10px;order:1}
+.games h2{margin-left:3px}
+.games .tool{width:auto;border-radius:24px;order:2;font-size:14px;white-space:nowrap;min-height:40px;padding-inline:15px}
+.surprise svg{color:var(--lime)}
+.game-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 15px}
+.game-grid .game-tile{isolation:isolate;aspect-ratio:1.64;border-radius:17px;padding:7.7%;box-shadow:inset 0 1px 0 #ffffff66,0 4px 0 color-mix(in srgb,var(--paper),black 29%);width:100%;container-type:inline-size}
+.game-grid .game-tile:before{inset:0 -35% -50% 5%;background:radial-gradient(circle,currentColor 1.1px,transparent 1.25px) center/5px 5px;opacity:.38;z-index:-1}
+.game-tile.mix{--paper:#bf93ff}
+.game-tile.vote{--paper:#91aaff}
+.game-tile.dilemma{--paper:#fc91c0}
+.game-tile.quiz{--paper:#ffd76a}
+.game-tile.adult{--paper:#ff7767;--drawing:#ff978b}
+.game-tile.board{--drawing:#ff609e}
+.game-tile.blub{--drawing:#ff9411}
+.game-grid .game-tile .tile-title{font-size:clamp(18px,13.2cqw,26px);max-width:84%;line-height:1.05;letter-spacing:.002em}
+.game-grid .game-tile .art{width:50%;height:auto;right:2%;bottom:2%;transform:rotate(6deg);filter:drop-shadow(2px 3px 0 #18092e35)}
+.game-grid .blub .art{transform:rotate(-13deg);width:54%;bottom:4%}
+.game-grid .go{border:none;background:var(--ink);color:var(--paper);width:14cqw;min-width:21px;height:auto;aspect-ratio:1}
+.game-grid .go svg{width:75%;height:75%;stroke-width:2.7}
+.game-grid .game-tile:hover .art{transform:rotate(-6deg) translateY(-4%)}
+.game-grid .blub:hover .art{transform:rotate(-18deg) translateY(-5%)}
+.game-grid .game-tile:focus-visible{outline-offset:5px}
+@media(min-width:741px) and (max-width:1050px){
+  .home .hero{min-height:clamp(300px,36vw,355px)}
+  .headline p{margin:18px 0}
+  .mascot{width:76%}
+  .table-deck{margin-bottom:22px}
+  .table-deck .deck{width:76%}
+  .game-grid{gap:15px 11px}
+  .game-grid .game-tile{aspect-ratio:1.36;border-radius:13px}
+  .game-grid .game-tile .tile-title{font-size:clamp(15px,14.4cqw,22px)}
+  .game-grid .mix .art,.game-grid .quiz .art{width:48%}
+  .home .actions .btn{font-size:16px;padding-inline:14px}
+}
+@media(max-width:740px){
+  .wrap{width:min(91%,540px)}
+  header,.home header{padding:18px 0}
+  .logo{font-size:27px}
+  .home #app{grid-template-areas:"hero" "games" "deck";grid-template-columns:minmax(0,1fr)}
+  .home .hero{display:block;min-height:0;padding:20px 0 0}
+  .hero-art{right:-4%;width:44%;top:0;height:55%;align-items:center}
+  .hero-art:before{opacity:.75;background-size:6px 6px;inset:-12% -24%}
+  .mascot{width:100%;transform:translate(-1%,-4%) rotate(3deg)}
+  .headline h1{font-size:min(10.3vw,60px)}
+  .headline p{font-size:clamp(12px,3.55vw,16px);margin:18px 0;gap:6px}
+  .headline p svg{max-width:18px}
+  .home .actions{gap:11px}
+  .home .actions .btn{flex:1 1 43%;padding:11px 6px;font-size:clamp(15px,4vw,18px);min-height:50px}
+  .home .actions .btn:first-child{flex-basis:54%}
+  .home .single{justify-content:center;margin:10px auto 0;font-size:15px}
+  .games{margin-top:19px}
+  .games .space{margin-bottom:13px}
+  .games .space:after{margin-inline:2px}
+  .games .tool{font-size:13px;padding:0 11px;gap:6px;min-height:37px}
+  .games h2{font-size:24px}
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}
+  .game-grid .game-tile{aspect-ratio:1.71;padding:7.8%;border-radius:14px}
+  .game-grid .game-tile .tile-title{font-size:clamp(17px,14.5cqw,26px)}
+  .table-deck{grid-area:deck;width:100%;margin:48px auto 22px}
+  .table-deck .deck{width:84%}
+  .hero-art .rays{transform:translateY(-8px)}
+  footer{padding:24px 0}
+}
+@media(max-width:365px){
+  .game-grid .game-tile{aspect-ratio:1.55}
+  .home .actions .btn{font-size:14px;gap:5px}
+  .headline p{gap:4px}
+  .logo{font-size:23px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-art .rays{animation:glow 2.8s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes glow{to{scale:1.06;rotate:-3deg}}
+  .home .mascot .stein{transform-origin:49% 62%;animation:salute .65s cubic-bezier(.15,.83,.4,1.4) both}
+  @keyframes salute{from{translate:0 27%;rotate:-18deg}to{translate:0;rotate:0deg}}
+}
+
+/* Kamer en uitnodiging */
+dialog,.panel{background:var(--panel);border:1.5px solid #3c3946;border-radius:22px;box-shadow:0 5px 0 #0005}
+dialog::backdrop{background:#07070ac9;backdrop-filter:blur(8px)}
+dialog p,.panel p{color:#e5e0ec}
+input,select,.segments{background:#100f14;border-color:#494454}
+dialog .feature{aspect-ratio:3.1}
+.feature.blub .art,.feature.game-tile .art{width:39%;height:90%;inset:5% auto auto 30.5%}
+.setup-game.game-tile,.choose-mode.game-tile{position:relative;display:flex;width:100%;max-width:none;aspect-ratio:auto;justify-content:center;align-items:flex-start;margin-top:16px;flex:none;border-radius:13px;padding:12px 15px}
+.setup-game.game-tile{min-height:65px}
+.setup-game b{font-size:23px}
+.setup-game.game-tile .art,.choose-mode.game-tile .art{width:65px;height:90%;bottom:4%;right:5%;pointer-events:none}
+.choose-mode.game-tile{min-height:82px;padding:11px 16px}
+.choose-mode.game-tile .art{left:9px;width:60px;height:72%;bottom:14%}
+.choose-mode.game-tile label{color:inherit;margin:0 0 30px 65px;font-size:12px;font-weight:800;opacity:.8}
+.choose-mode select{position:absolute;inset:0;width:100%;height:100%;appearance:none;background:transparent;cursor:pointer;border:none;color:var(--ink);font:400 clamp(18px,5.6vw,23px)/1.1 Anton,sans-serif;text-transform:uppercase;padding:21px 36px 0 80px}
+.choose-mode select:focus-visible{outline:3px solid white;outline-offset:-4px}
+.choose-mode select option{background:#fffaf0;color:var(--ink);font:700 16px DM,sans-serif;text-transform:none}
+.choose-mode svg:last-child{position:absolute;right:13px;top:calc(50% - 10px);pointer-events:none}
+.lobby .segments button[aria-pressed=true]{background:#c9afff;color:var(--ink)}
+.lobby .panel .hint{color:#ddd9e4}
+.lobby .roster{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.lobby .player{border:1px solid var(--line);background:#26242e;border-radius:24px;padding:4px 11px 4px 4px;font-size:15px;max-width:100%;gap:7px}
+.lobby .avatar{width:31px;height:31px;font-size:16px}
+.lobby .player .circle{width:28px;height:30px;min-width:28px;margin-right:-7px}
+.lobby .player .circle svg{width:17px}
+.lobby .player .tag{font-size:11px;padding:2px 6px}
+.lobby .link[data-do=edit-names]{font-size:14px;padding-bottom:0}
+.lobby h3{line-height:1.2}
+.share{border-bottom:1px dashed #65616e;padding-bottom:16px}
+.share .qr{flex-shrink:0}
+.share .link{min-height:32px}
+.roomcode{padding:3px 4px}
+.lobby .panel:last-child{position:relative}
+.lobby .panel:last-child>h3{font-size:19px}
+.segments button{min-height:43px}
+@media(max-width:740px){
+  .room{margin-top:7px}
+  .room-head{margin-bottom:14px}
+  .lobby{gap:14px}
+  .lobby .panel{padding:16px}
+  .lobby h3,.lobby .panel:last-child>h3{font-size:18px}
+  .lobby .panel .hint{margin:11px 0 13px;font-size:13px}
+  .lobby label:not([for=mode]){margin-top:12px}
+  .lobby .btn{min-height:51px;margin-top:17px}
+  .choose-mode.game-tile{margin-top:12px}
+  .share{gap:18px}
+  .share.online .roomcode{font-size:clamp(28px,8.5vw,39px)}
+  .share .qr{width:40%}
+  .lobby .player{font-size:14px}
+  .lobby .roster{gap:6px}
+  .lobby .avatar{width:28px;height:28px}
+  .lobby .segments button{font-size:14px;padding:8px 4px;min-height:39px}
+}
+@media(max-width:360px){
+  .lobby .panel{padding:13px}
+  .choose-mode.game-tile .art{width:45px}
+  .choose-mode.game-tile label{margin-left:48px}
+  .choose-mode select{padding-left:63px;font-size:17px}
+  .setup-game b{font-size:19px}
+  .setup-game.game-tile .art{width:51px}
+  .share{gap:12px}
+}
+.game-grid .dilemma .art,.game-grid .mix .art{width:45%;bottom:0}
+.game-grid .board .art,.game-grid .higher .art{width:46%;bottom:3%}
+@media(min-width:1051px) and (max-height:850px){
+  .home header{padding:17px 0}
+  .home .hero{min-height:clamp(324px,41vh,358px)}
+  .hero-art .mascot{width:min(61%,36vh);top:4%}
+  .table-deck .deck{width:min(68%,40vh)}
+  .home .headline h1{font-size:clamp(54px,6.25vw,max(58px,9.3vh))}
+  .headline p{margin-block:18px}
+  .home .games{margin-top:9px}
+  .game-grid .game-tile{aspect-ratio:1.83;padding:6.5%}
+  .game-grid .game-tile .tile-title{font-size:12cqw}
+  .game-grid .game-tile .art{width:44%}
+}
+
+
+/* Vraagkaarten, beurten en de eindstand */
+body.inside:not(.on-board):before{background:radial-gradient(circle,#a487ee 1px,transparent 1.35px) center/8px 8px;mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 69%);opacity:.2}
+.inside:not(.on-board) header{padding-block:18px}
+.room:not(.board-room) .room-head h1{max-width:100%;overflow-wrap:anywhere;line-height:1.16}
+.round,.fish-panel{background:#19181e;border:1.5px solid #393640;--light:#c2a4ff}
+.vote{--light:#a8b7ff}
+.higher{--light:#75ceff}
+.round.adult{--light:#ff9382}
+.round.dilemma{--light:#ff8bbc}
+.round.never{--light:#e1ff65}
+.round.quiz{--light:#ffcd63}
+.round.challenge{--light:#77e9cb}
+.round-label{color:#e8e4ed;font-size:14px;font-weight:800;justify-content:space-between;margin-bottom:12px}
+.round-label span:last-child{text-align:right}
+.round-label.endless-head span:first-child,.fish-panel .round-label span:first-child{min-width:0;flex-shrink:1;overflow-wrap:anywhere;text-align:left}
+.endless-head>span{color:var(--light)}
+.endless-head .link{min-height:37px;font-size:14px;padding-block:6px;flex-shrink:0;border-color:#514d59}
+.meter{height:5px;margin:6px 0 18px;background:#060608}
+.prompt-card,.pass-card,.challenge-card,.follow-up{background:var(--cream);position:relative;color:var(--ink);border-radius:16px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--light);isolation:isolate;overflow:hidden}
+.prompt-card:before,.pass-card:before,.challenge-card:before,.follow-up:before,.challenge-options button:before,.ticket:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiLz48L3N2Zz4K");opacity:.17;mix-blend-mode:multiply;pointer-events:none;z-index:-1}
+.prompt-card{text-align:left}
+.prompt-line{display:flex;align-items:center;justify-content:space-between;background:var(--light);padding:7px 18px;border-bottom:1.6px dashed var(--ink);font-weight:1000;font-size:13px;text-transform:uppercase;letter-spacing:.055em}
+.prompt-line .art{height:33px;width:38px;transform:rotate(8deg)}
+.prompt-card .question{margin:0;padding:24px 21px 27px;font-size:clamp(23px,3vw,32px);line-height:1.14;font-weight:950;letter-spacing:-.034em;text-wrap:pretty}
+.play .prompt-card+.hint{font-size:14px;margin:18px auto 14px;max-width:460px;color:#d4cedf}
+.round .answers{gap:12px;margin:18px auto 0}
+.round .answer{border:1.5px solid #514e5a;box-shadow:0 3px 0 #0c0b10;background:#2c2934;font-size:18px;font-weight:800;min-height:60px;border-radius:13px}
+.answer strong{letter-spacing:-.012em}
+.answer .letter{display:grid;place-items:center;line-height:1;background:var(--light);color:var(--ink);border-radius:9px;font-weight:1000;font-size:19px;width:33px;height:33px;flex:none}
+.answer:nth-child(2) .letter{background:#a5eae1}
+.answer:nth-child(3) .letter{background:#c9b2ff}
+.round .answer[aria-pressed=true]{color:var(--lime);border-color:var(--lime);background:#26301b}
+.answer[aria-pressed=true] .letter{background:var(--lime)}
+.round .answers.many .answer{gap:8px;font-size:16px;padding:10px}
+.round .answer:not(:disabled):active{transform:translateY(3px);box-shadow:none}
+.higher .answers,.adult .answers,.never .answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.higher .answer,.adult .answer,.never .answer{background:var(--light);color:var(--ink);border:none;justify-content:center;gap:8px;font-weight:900;padding:12px 8px;box-shadow:inset 0 -4px 0 #130d213d}
+.adult .letter,.never .letter{display:none}
+.higher .answer:first-child,.adult .answer:first-child{background:#8eeacf}
+.higher .answer:last-child,.never .answer:last-child{background:#ff9eba}
+.round .answer:disabled:not([aria-pressed=true]){opacity:.55}
+@media(hover:hover){
+  .round .answer:not(:disabled):hover{filter:brightness(1.13);border-color:var(--light);translate:0 -1px}
+  .challenge-options button:not(:disabled):hover{translate:0 -3px}
+}
+.progress-label{margin-top:7px;line-height:1.3}
+.round .risk{border:1.5px dashed #676270;margin-top:12px;padding:12px 14px;min-height:47px}
+.risk input{width:20px;height:20px}
+.risk span{display:flex;justify-content:space-between;align-items:center;flex:1;gap:5px;flex-wrap:wrap}
+.risk small{margin:0;font-weight:700}
+.risk:has(:checked){border-color:var(--lime)}
+.higher .question{padding-bottom:10px}
+.visual{margin:17px auto 25px;gap:15px}
+.higher .playing-card{box-shadow:0 3px 0 #15121e;border:2px solid var(--ink);width:74px;height:101px;transform:rotate(-8deg)}
+.playing-card + .playing-card{transform:rotate(7deg)}
+.playing-card.back{outline:2px solid var(--ink);border:4px solid #fffaf0;box-shadow:0 5px 0 var(--ink)}
+.prompt-card .visual{margin:9px auto 21px}
+.turn{padding:0}
+.turn .pass-card{padding:32px 12px;background:var(--light);box-shadow:0 4px 0 var(--cream);margin:7px 0}
+.pass-card .avatar{outline:3px solid var(--ink);box-shadow:2px 6px 0 var(--ink);border:3px solid var(--cream);transform:rotate(-7deg);width:82px;height:82px}
+.turn .pass-card p{color:var(--ink);font-weight:750;margin:20px auto 6px}
+.pass-card h2{font-size:clamp(28px,6.6vw,43px);line-height:1.08;overflow-wrap:anywhere}
+.challenge-options button{position:relative;isolation:isolate;overflow:hidden;border:2px solid #0b0a0f}
+.challenge-options button:first-child{transform:rotate(-2.2deg)}
+.challenge-options button+button{transform:rotate(2.2deg)}
+.challenge-options button:after{content:"";position:absolute;inset:8px;border:1.6px solid currentColor;border-radius:9px;opacity:.65}
+.challenge-options button svg{width:47px;height:47px}
+.challenge-options button:disabled{opacity:.7}
+.challenge-card{padding:22px 18px 30px}
+.result-title{margin:22px auto 14px;font-size:clamp(30px,7vw,39px)!important}
+.result .results{margin-top:15px}
+.result .bar{background-color:#26232c;border-color:#413d4a}
+.result .bar:before{background:color-mix(in srgb,var(--light) 26%,transparent)}
+.result .bar.correct{border-color:#b1e24a}
+.result .bar.correct:before{background:#698b223b}
+.result .bar strong{font-size:20px}
+.result .give{background:#282531}
+.final .cup{color:var(--ink)}
+.cup .sticker{width:120px;margin:0 auto 13px}
+.cup .sticker svg:last-child{position:relative;width:49%;height:auto;transform:rotate(-14deg);stroke-width:2}
+.final h2{font-size:clamp(27px,6vw,39px)}
+@media(max-width:740px){
+  .room:not(.board-room) .room-head h1{font-size:clamp(23px,7vw,33px)}
+  .inside:not(.on-board) header{padding-block:15px}
+  .room .round{padding:14px 13px}
+  .round-label{font-size:13px;margin:0 2px 12px;gap:8px}
+  .prompt-line{font-size:12px;padding:5px 14px}
+  .prompt-line .art{height:29px;width:34px}
+  .prompt-card .question{font-size:clamp(21px,5.9vw,28px);padding:19px 15px 23px}
+  .higher .question{padding-bottom:8px}
+  .round .answers{margin-top:15px}
+  .round .answer{font-size:16px;min-height:55px;gap:10px;padding:11px 12px}
+  .never .answer{font-size:15px;padding-inline:5px}
+  .round .answers.many .answer{font-size:14px;padding:9px 7px}
+  .round .risk{padding:10px;font-size:14px}
+  .risk small{font-size:12px}
+  .risk span{gap:3px}
+  .challenge-options{margin:22px 4px}
+  .challenge-options button{min-height:175px}
+  .challenge-options span{font-size:13px}
+  .challenge-player{margin:17px auto}
+  .round .full{margin-top:20px}
+  .play .prompt-card+.hint{font-size:13px}
+  .round .wait{padding-block:10px}
+  .round .link.center{margin-top:10px}
+  .round .progress-label{margin:5px 3px 2px}
+  .round .give{font-size:15px}
+}
+
+
+/* Blub en het bord */
+.fish-panel{position:relative;overflow:hidden;padding:18px}
+.fish-panel .round-label{color:#ffcb54;position:relative}
+.fish-panel .round-label span:last-child{flex:none}
+.fish-panel .question{margin:12px auto 5px}
+.fish-panel .aquarium{position:relative;isolation:isolate;margin:12px auto}
+.fish-wrap{background:radial-gradient(ellipse at 50% 70%,#52426c,#211d30 48%,transparent 80%);isolation:isolate;overflow:hidden;border-radius:20px}
+.fish-wrap:before{inset:-10% -15%;opacity:.48;pointer-events:none;z-index:-1}
+.fish-panel .fish-tip{color:var(--white)}
+.fish-panel.bitten .question{color:#ff9e84;font-size:clamp(23px,6vw,32px)}
+.fish-panel.bitten .fish-wrap{background:radial-gradient(ellipse at 50% 70%,#703533,#311c26 55%,transparent 80%)}
+.fish-panel .full{margin-top:14px}
+.fish-panel .link{margin:9px auto 0}
+.tooth-count{display:flex;justify-content:center;gap:6px;margin:17px auto 14px}
+.tooth-count i{height:8px;width:7%;max-width:23px;border-radius:3px;background:#ffca47}
+.tooth-count i.down{background:#47424f}
+@media(max-width:740px){
+  .fish-panel{padding:14px 10px 11px}
+  .fish-panel .round-label{padding:1px 5px;font-size:13px}
+}
+.board-panel{position:relative}
+.board-room .board-controls .full{background:var(--lime);border:0;color:var(--ink);box-shadow:0 4px 0 #799e23}
+.board-controls .full svg{color:var(--ink)}
+.board-room .board-controls .full:active{box-shadow:0 2px 0 #7da224}
+.board-room .board-controls .pass{background:#1b1921;border-color:#494454}
+.board-room .turn-info b.display{color:#fff7e7}
+.board-room .square.here{box-shadow:0 0 0 2px white,0 0 14px #dfceff70}
+.turn-info .board-roster{min-width:0}
+.board-roster .active .avatar{margin-right:3px}
+.board-roster>span>span:nth-child(2){min-width:0;max-width:10em;overflow-wrap:anywhere}
+.square .tile-symbol{width:63%;height:63%;margin:12% 0 0 10%}
+.square.t-raadje .tile-symbol{width:67%;height:67%}
+.ticket-icon .tile-symbol,.ticket-icon .bars{width:80%;margin:auto}
+.board-room .t-blub,.legend .t-blub{--drawing:#ffe39a}
+.board-room .board-controls .wait{display:grid;place-items:center}
+.board-room .board-controls:has(.pass:only-child){margin-top:6px}
+.board-room .board-controls .pass:only-child{width:auto;flex:1}
+.dice-flash{position:absolute;top:50%;left:50%;z-index:5;pointer-events:none;transform:translate(-50%,-50%);animation:throw-die .84s cubic-bezier(.15,.83,.3,1) both}
+.dice-flash .cube{width:77px;height:77px;color:var(--ink);background:#fffaf0;border:3px solid currentColor;box-shadow:-2px 5px 0 var(--ink),0 0 50px #000b;padding:8px;animation:none}
+.dice-flash .cube i{background:currentColor;width:12px;height:12px}
+@keyframes throw-die{
+  0%{translate:-52% -65%;scale:.3;rotate:-200deg;opacity:0}
+  42%{translate:0 10%;scale:1.04;rotate:18deg;opacity:1}
+  57%{translate:0 0;scale:1;rotate:0deg}
+  78%{opacity:1}
+  100%{opacity:0;scale:.75}
+}
+@media(prefers-reduced-motion:no-preference){
+  .spinning .spin-task p{animation:task-in .25s 1.8s both}
+  .fish-panel.bitten .question,.final .cup{animation:pop-up .45s cubic-bezier(.2,.8,.45,1.35)}
+  @keyframes pop-up{from{scale:.7;opacity:0}}
+}
+@media(max-width:740px){
+  .board-room{padding-top:14px}
+  .board-room .room-head{margin-bottom:20px}
+  .board-room .board-controls{padding:9px 0 max(12px,env(safe-area-inset-bottom))}
+  .board-panes:has(.with-wheel) .board-panel{order:1}
+  .board-panes:has(.with-wheel) .board-controls{margin:-10px 0 18px}
+  .board-room .turn-info{margin-bottom:14px}
+  .board-room .board-roster{row-gap:8px}
+  .board-room .board-roster:has(>span:nth-child(6)){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:5px 4px;scrollbar-width:thin}
+  .board-room .board-roster:has(>span:nth-child(6))>span{flex-shrink:0}
+}
+@media(max-width:740px) and (max-height:740px){
+  .board-panes .board-panel{order:1}
+  .board-room .board-panes .board-controls{margin:-7px 0 15px}
+}
+.ticket-top strong{flex-shrink:1;text-wrap:pretty}
+.ticket-top .avatar+strong{white-space:nowrap}
+.ticket-top .cube{flex:none}
+.ticket-body .print-title.long{font-size:clamp(20px,7cqw,35px)}
+.ticket-body .print-title{min-width:0;overflow-wrap:anywhere}
+.ticket .name-tag{min-width:0}
+.board-roster .active{flex-shrink:0}
+.board-roster .active>span:nth-child(2){min-width:0}
+.board-roster .active .jailed{white-space:normal}
+.board-room .board-roster{max-width:100%}
+.board-room .board-roster>span{max-width:100%}
+
 
 </style>
 
@@ -4645,6 +4958,7 @@ if (typeof module !== 'undefined') module.exports = Game;
 <script>
 'use strict';
 const paths = {
+  dice:'<g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke-width="3.1"/></g>',
   infinity:'<path d="M12 12C9 7 7 7 6 7a5 5 0 0 0 0 10c2 0 4-2 6-5s4-5 6-5a5 5 0 0 1 0 10c-2 0-4-2-6-5Z"/>',
   sound:'<path d="M11 4 5 9H2v6h3l6 5V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
   muted:'<path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/>',
@@ -4674,6 +4988,43 @@ function icon(key, size = 22) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
 }
 
+// Slokkie op de kaarten en het startscherm. Alleen vormen, geen externe afbeelding.
+function mascot(){
+  return `<svg class="mascot" viewBox="0 0 360 270" aria-hidden="true" fill="#ffca20" stroke="#150f1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g class="rays" stroke-width="4">
+      <path d="M66 134 8 103l18 42-18 2 58 51-18-42 23 6M268 82l32-67 1 36 36-17-44 66 5-28Z" fill="#c6ff3b"/>
+      <path d="M72 20q0 27 24 28-23 3-24 27-4-25-24-27 21-4 24-28Z" fill="#ff81b7"/>
+      <path d="M320 163q0 33 29 36-27 0-29 34-4-32-29-34 25-2 29-36Z" fill="#fff5e3"/>
+      <path d="m25 47 17 20m-27 9 15 5m313 38-18 9m-6-13 9-14M60 213l-20 13" fill="none" stroke="#b48bff" stroke-width="8"/>
+      <circle cx="238" cy="21" r="7" fill="#fff5e3"/><circle cx="270" cy="30" r="4" fill="#ffd72a"/>
+    </g>
+    <g class="stein" transform="rotate(12 180 153)">
+      <path d="M219 76h52q37 1 37 37l-3 41q-2 32-35 40l-52 7 3-28 43-6q15-2 16-18l2-31q0-14-15-14h-46Z" fill="#ffac0c"/>
+      <path d="M263 84q37-2 36 26l-1 16" stroke="#fff9e6" fill="none"/>
+      <path d="M74 67h177l-5 151q-1 17-17 20-67 10-134 0-15-2-16-18Z" fill="#f69705"/>
+      <path d="M84 75h143l-3 127q0 20-25 21l-97-2q-15-1-15-20Z" fill="#ffd129" stroke="none"/>
+      <path d="m96 120 2 72m129-55-1 48" stroke="#fff5bf" stroke-width="9"/>
+      <path d="M79 208q81 11 168-1v16q0 13-16 16-69 11-140 1-12-3-12-15Z" fill="#fff7df"/>
+      <path d="M95 223q61 8 107 2m17-1 10-1" stroke="#c5a5ff" stroke-width="7" fill="none"/>
+      <g fill="#fff9e7">
+        <path d="M65 92c-26-8-15-45 8-44-2-25 32-38 49-20 11-35 61-32 73-3 20-20 51-9 54 15 25-5 40 24 18 42-10 8-22 8-30 3-12 11-26 8-30-4-15 7-26 4-36-5-14 17-33 10-41 4-1 16-21 20-28 11l1 20c0 20-24 21-25 1l-1-20Z"/>
+        <path d="M102 91q12 11 23-5 15 16 28 0 18 18 34 3 28 13 40-6" fill="none" stroke="none"/>
+        <path d="M64 72q2-15 18-14 5-23 30-17M138 36q11-20 34-13" stroke="#ffdf92" fill="none" stroke-width="7"/>
+        <ellipse cx="92" cy="10" rx="9" ry="6" stroke-width="4"/>
+      </g>
+      <g fill="#160f20">
+        <path d="M65 99q42-13 94 0l11 1q43-14 91-4l-2 13-11 5q-5 35-39 35-29-1-35-33-10-9-18 0-5 35-34 35-33 0-41-34l-13-3Z" stroke-width="4"/>
+        <path d="M90 110q2 25 24 30l28-32-21-2-24 23m89-20q2 20 17 27l28-32h-21l-19 20" fill="#c3a0ff" stroke="none"/>
+        <path d="m132 136 18-21m72 20 19-23" stroke="#c3a0ff" stroke-width="6"/>
+        <path d="M119 157q38 14 84-3-11 48-43 47-27-1-41-44Z" stroke-width="5"/>
+        <path d="M128 162q33 11 66-2-5 13-29 15-30 0-37-13Z" fill="#fff9e9" stroke="none"/>
+        <path d="M141 189q11-13 23-5 14-7 18 1-17 22-41 4Z" fill="#ff5c88" stroke="none"/>
+      </g>
+      <path d="M105 150h9m98-1h9" stroke="#ff7138" stroke-width="9"/>
+      <g fill="#fff6ad" stroke="none"><circle cx="114" cy="180" r="5"/><circle cx="203" cy="195" r="5"/><circle cx="208" cy="181" r="3"/><circle cx="120" cy="191" r="3"/></g>
+    </g></svg>`;
+}
+
 </script>
 <script>
 'use strict';
@@ -4697,7 +5048,7 @@ function sampleDeck(){
     <span class="paper front-card">
       <span class="card-top"><b>${label}</b> <span>0${exampleIndex+1} / 0${examples.length}</span></span>
       <span class="preview-text" aria-live="polite">${copy}</span>
-      <span class="card-base"><span class="display">Slokkie!</span><span class="turn-card">${icon('arrow',25)}</span></span>
+      <span class="card-base"><span class="turn-card">${icon('arrow',25)}</span></span>
     </span>
   </button>`;
 }
@@ -4706,9 +5057,11 @@ function cycleExample(){
   const focus=$('.deck').matches(':focus-visible');
   $('.deck').outerHTML=sampleDeck();
   if (focus) $('.deck').focus({preventScroll:true});
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $('.front-card').animate([{transform:'translate(18%, -6%) rotate(16deg)',opacity:.4},{transform:'rotate(6deg)',opacity:1}],{duration:270,easing:'ease-out'});
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $('.front-card').animate([{transform:'translate(18%, -6%) rotate(16deg)',opacity:.4},{transform:'rotate(4deg)',opacity:1}],{duration:270,easing:'ease-out'});
 }
 const stamps={
+  mix:`<g transform="rotate(-16 70 68)"><rect x="14" y="23" width="72" height="90" rx="9" fill="#ff86b1"/><path d="M25 37h15m-15 12h10M27 92q-9-24 8-29" fill="none"/></g>
+    <g transform="rotate(12 85 65)"><rect x="49" y="14" width="74" height="101" rx="9" fill="#fff9e7"/><path d="M90 28 64 72h21l-6 28 30-45H87Z" fill="#ffcd3c"/></g>`,
   blub:`<path d="M37 73Q25 55 6 55l5 22-4 19q17-2 28-14M65 36q3-18 25-22l-3 15 13-1-3 13M34 79C15 32 78 13 113 43l18 11-27 21 24 16c-36 33-80 17-94-12Z"/>
   <path d="M127 54q-35-9-53 20 18 24 50 17M91 59l7 10 5-15 9 10 4-11M92 88l7-10 6 12 7-11 5 11" fill="none" stroke-width="4"/>
   <circle cx="80" cy="45" r="13"/><circle fill="currentColor" cx="85" cy="46" r="5"/>
@@ -4724,11 +5077,11 @@ const stamps={
   dilemma:'<path d="M20 31q58-33 100 4L85 69l32 32q-47 34-99 5l29-38Z"/><path d="M70 34v68M23 51 9 69l14 16m91-34 16 18-16 16"/>',
   adult:'<circle cx="71" cy="67" r="53"/><path d="M37 18q-16-2-22-12 0 21 9 30m81-18q16-2 22-12 0 21-9 30" fill="currentColor"/><text x="71" y="87" font-family="Anton, Impact, sans-serif" font-size="52" text-anchor="middle" fill="currentColor" stroke="none">18+</text>',
   truth:'<path d="m67 114-52-54C-7 14 49 2 68 39c20-37 74-25 55 21Z" fill="#fffbed"/><path d="m88 38-41 37h21l-9 25 36-39H74Z" fill="currentColor"/>',
-  never:'<ellipse cx="46" cy="68" rx="31" ry="43"/><ellipse cx="99" cy="68" rx="31" ry="43"/><g fill="currentColor"><ellipse cx="33" cy="74" rx="13" ry="22"/><ellipse cx="88" cy="74" rx="13" ry="22"/></g>',
+  never:'<g fill="#fffae8"><ellipse cx="46" cy="68" rx="31" ry="43"/><ellipse cx="99" cy="68" rx="31" ry="43"/></g><g fill="currentColor"><ellipse cx="33" cy="74" rx="13" ry="22"/><ellipse cx="88" cy="74" rx="13" ry="22"/></g><path d="m18 27 10-10m1 13 12-10m44-11 13 8m-4-10 15 11"/>',
   quiz:'<path d="M41 47c-6-44 66-44 64 0 0 26-35 22-35 41" fill="none" stroke-width="23"/><circle cx="70" cy="111" r="10" fill="currentColor"/>'
 };
 function printArt(k) {
-  return `<svg class="art" viewBox="0 0 142 134" aria-hidden="true" fill="var(--paper)" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">${stamps[k]}</svg>`;
+  return `<svg class="art" viewBox="0 0 142 134" aria-hidden="true" fill="var(--drawing,#fff8e6)" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">${stamps[k]}</svg>`;
 }
 
 // Het speelvlak blijft bestaan tijdens de beurtwissel. Zo blijft de stand van de vis behouden.
@@ -4745,16 +5098,18 @@ function pending(id){
   return `<p class="wait">Wachten op ${nameOf(id)}…</p>`;
 }
 function skipControl(id){
-  return canPlay(id)||isHost()?'<button class="link center" data-do="skip">Beurt overslaan</button>':'';
+  const copy=state.match.fish?'Ronde overslaan':'Beurt overslaan';
+  return canPlay(id)||isHost()?'<button class="link center" data-do="skip">'+copy+'</button>':'';
 }
 function blubPane(m,board){
   const f=m.fish, playing=canPlay(f.active), bitten=m.stage==='bite';
   const player=me(f.active);
   const title=bitten?'Hap! '+nameOf(f.loser)+' is gebeten.':nameOf(f.active)+' is aan de beurt';
-  return `<div class="panel fish-panel">
+  return `<div class="panel fish-panel${bitten?' bitten':''}">
     <div class="space round-label"><span>${board?'Bord van Issues · '+nameOf(m.player):'Ronde '+state.number+' / '+state.settings.rounds}</span><span>${10-f.pressed.length} / 10 tanden</span></div>
     <h2 class="question">${bitten?'':playerChip(player)} ${title}</h2>
     <div class="aquarium"></div>
+    <div class="tooth-count" aria-hidden="true">${Array.from({length:10},(_,i)=>'<i'+(f.pressed.includes(i)?' class="down"':'')+'></i>').join('')}</div>
     ${bitten?`<p>${board?'De gebeten speler gaat twee vakjes terug.':'De andere spelers krijgen elk één punt.'}${state.settings.sips?' Een slok is optioneel.':''}</p>
       ${isHost()||canPlay(m.player)?actionButton('continue',board?'Terug naar het bord':state.number===state.settings.rounds?'Eindstand':'Volgende ronde'):pending(m.player)}`:
        `<p class="fish-tip">${playing?'Tik op een tand. Eén tand laat Blub bijten.':'Kijk mee tot je aan de beurt bent.'}</p>
@@ -4772,7 +5127,13 @@ function drawFish(m,board){
   fishModel.update(m.fish,canPlay(m.fish.active));
   if($('.fish-help')) $('.fish-help').textContent=(fishWrap.querySelector('canvas').style.display==='none'?'': 'Sleep om de vis te draaien. ')+(board?'Bij een beet ga je twee vakjes terug.':'');
 }
-const symbols={start:'▶',finish:'★',left:'←',right:'→',spicy:'?',buddy:'♡',raadje:'✳'};
+const symbols={
+  start:'<path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/>',
+  finish:'<path d="m12 2 3 6.5 7 .9-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-.9Z" fill="currentColor"/>',
+  left:'<path d="M21 12H3m7-7-7 7 7 7"/>',
+  right:paths.arrow, buddy:paths.heart,
+  raadje:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.7 5.7l12.6 12.6M5.7 18.3 18.3 5.7" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="white" stroke-width="1.5"/>'
+};
 function cheers(count){
   return `<div class="cheers ${count===2?'clink':'raise'}" aria-hidden="true">${beerMug.repeat(count)}<svg class="spark" width="32" height="19" viewBox="0 0 32 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M16 10V2M7 14 2 9m23 5 5-5"/></svg></div>`;
 }
@@ -4785,7 +5146,8 @@ function tileIcon(type) {
   if(type==='proost')return beerMug;
   if(type==='prison')return '<svg class="bars" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 3v18M12 3v18M19 3v18M2 6h20M2 18h20"/></svg>';
   if(type==='sips1'||type==='sips2')return state.settings.sips?`<span class="deal">${type==='sips1'?1:2}<span>UIT</span></span>`:'<b>!</b>';
-  return `<b>${symbols[type]}</b>`;
+  if(type==='spicy') return '<b>?</b>';
+  return `<svg class="tile-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${symbols[type]}</svg>`;
 }
 function mapHtml(m) {
   const roll=m.stage==='roll'&&canPlay(m.player);
@@ -4822,7 +5184,7 @@ function sticker(content) {
     </svg>${content}</div>`;
 }
 function ticketBody(m,p,active) {
-  const title=(line,accent)=>`<div class="print-title">${esc(line)}<br><em>${esc(accent)}</em></div>`;
+  const title=(line,accent)=>`<div class="print-title${line.length>12?' long':''}">${esc(line)}<br><em>${esc(accent)}</em></div>`;
   if(m.stage==='roll'){
     return `${title(p.name,'is aan zet!')}${sticker('<div class="big-die">'+boardDie(5)+'</div>')}`;
   }
@@ -4847,7 +5209,7 @@ function boardPane(m){
   let control='';
   if(done)control=active||isHost()?actionButton('continue',m.stage==='wheel-bite'?'Speel Blub Bijt':'Volgende beurt '+icon('arrow')):pending(player.id);
   else if(!active)control=pending(player.id);
-  else if(m.stage==='roll')control=actionButton('roll',icon('shuffle')+' Gooi de dobbelsteen');
+  else if(m.stage==='roll')control=actionButton('roll',icon('dice',24)+' Gooi de dobbelsteen');
   else if(m.stage==='spin')control=actionButton('spin','Draai het rad');
   return `<div class="board-panes">
     <div class="task-panel">
@@ -4917,11 +5279,23 @@ function renderParty(previous){
     </div>`}
     ${challenge?challengePane(m):blub?blubPane(m,board):boardPane(m)}
   </section>`;
-  if(ticket) soundButton();
+  if(ticket) {
+    soundButton();
+    const roster=$('.board-roster'), active=roster.querySelector('.active');
+    if(active && roster.scrollWidth>roster.clientWidth){
+      roster.scrollLeft=active.getBoundingClientRect().left-roster.getBoundingClientRect().left-(roster.clientWidth-active.offsetWidth)/2;
+    }
+  }
   if (blub) drawFish(m,board);
   if(m.stage==='bite'&&last?.stage!=='bite')ping([392,220,110]);
   else if(rolling||spinning)ping([310,410,510]);
   if(rolling&&!blub && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const die=document.createElement('div');
+    die.className='dice-flash';
+    die.setAttribute('aria-hidden','true');
+    die.innerHTML=boardDie(m.roll);
+    $('.board-panel').append(die);
+    die.addEventListener('animationend',()=>die.remove(),{once:true});
     const pos=me(m.player).score;
     const target=$('.square.here .pawns');
     const slots=document.querySelectorAll('.track .square');
@@ -4931,9 +5305,11 @@ function renderParty(previous){
       const rect=slots[idx>48?96-idx:idx].getBoundingClientRect();
       return {transform:'translate('+(rect.x-end.x)+'px,'+(rect.y-end.y)+'px)'};
     });
-    target.animate(steps,{duration:m.roll*115,delay:260,fill:'backwards',easing:'ease-in-out'});
+    target.animate(steps,{duration:m.roll*115,delay:375,fill:'backwards',easing:'ease-in-out'});
   }
-  if((rolling||spinning)&&!blub && matchMedia('(max-width:740px)').matches) $('.task-panel').scrollIntoView({block:'nearest'});
+  if(ticket && (rolling || spinning || last?.player!==m.player || last?.stage!==m.stage) && matchMedia('(max-width:740px)').matches) {
+    window.scrollTo(0,0);
+  }
 }
 
 </script>
@@ -5261,8 +5637,22 @@ const offlineFile = isStatic && !useFirebase;
 const codeLength = useFirebase ? 6 : 4;
 let cloudRoom;
 let remote, local, state, timer, toastTimer, audio, busy = false, pickedMode = 'mix', activeLocal, handover;
-let muted = localStorage.getItem('muted') === 'yes';
-let lastName = localStorage.getItem('name') || '';
+// In privémodus kan opslag geblokkeerd zijn. Een lokaal spel blijft dan speelbaar.
+function storage(name) {
+  try {
+    const store=window[name];
+    const probe='slokkie-test';
+    store.setItem(probe,'1');
+    store.removeItem(probe);
+    return store;
+  } catch {
+    const cache=new Map();
+    return {getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v),removeItem:k=>cache.delete(k)};
+  }
+}
+const preferences=storage('localStorage'), session=storage('sessionStorage');
+let muted = preferences.getItem('muted') === 'yes';
+let lastName = preferences.getItem('name') || '';
 let names = [];
 const me = id => state.players.find(p => p.id === id);
 const isHost = () => local || state.host === state.me;
@@ -5331,7 +5721,7 @@ function help() {
     <h3>4. Pak de winst</h3>
     <p>Dilemma’s, 18+ vragen, Truth or Dare en Nooit heb ik gaan door totdat de host op Stoppen tikt. Elke stapel wordt na de laatste kaart opnieuw geschud.</p>
     <p>De meeste punten winnen. Op het bord wint de eerste speler die precies op de finish landt. De volgorde in de kamer bepaalt wie links en rechts zit. Slokken zijn altijd vrijblijvend.</p>
-    ${library.map(k=>`<details><summary>${modes[k].name}</summary><p>${modes[k].rule}</p></details>`).join('')}
+    ${['mix',...library].map(k=>`<details><summary>${modes[k].name}</summary><p>${modes[k].rule}</p></details>`).join('')}
     </div><button class="btn lime full" data-do="close">Begrepen ${icon('check')}</button>`, true);
 }
 function home() {
@@ -5340,14 +5730,16 @@ function home() {
   cloudRoom = null;
   state = local = remote = null;
   clearTimeout(timer);
-  sessionStorage.removeItem('slokkie');
+  session.removeItem('slokkie');
   $('#network').hidden = true;
   document.body.className = 'home';
   app.innerHTML = `
     <section class="hero">
-      <div class="intro">
+      <div class="headline">
         <h1 class="display">Wie deelt<br><span>slokken uit?</span></h1>
         <p>${icon('people',20)} 2–12 spelers <i></i> ${icon('phone',18)} Eén of meer telefoons</p>
+      </div>
+      <div class="intro">
         ${offlineFile?`<div class="actions"><button class="btn lime" data-do="local">${icon('phone')}Speel op één telefoon</button></div>
         <button class="link single" data-do="create">${icon('people',20)} Samen spelen ${icon('arrow',18)}</button>`:`<div class="actions">
           <button class="btn lime" data-do="create">${icon('plus',25)}Kamer maken</button>
@@ -5355,28 +5747,21 @@ function home() {
         </div>
         <button class="link single" data-do="local">${icon('phone',19)} Speel op één telefoon ${icon('arrow',18)}</button>`}
       </div>
-      ${sampleDeck()}
+      <div class="hero-art">${mascot()}</div>
     </section>
     <section class="games">
       <div class="space">
-        <h2 class="display">Spellen</h2>
-        <div class="tools">${iconButton('previous','left','Vorige spellen')}${iconButton('more','right','Volgende spellen')}</div>
+        <h2 class="display">Kies je spel</h2>
+        <button class="tool surprise" data-do="surprise">${icon('shuffle',19)} Verras me</button>
       </div>
-      <div class="rail">${library.map(k=>`
+      <div class="game-grid">${[...library,'mix'].map(k=>`
         <button class="game-tile ${k}" data-do="info" data-value="${k}" aria-label="${modes[k].name} bekijken">
-          <span class="tile-title display">${modes[k].name.replace(' van ', ' van<br>').replace(' of ', ' of<br>').replace('Blub ','Blub<br>').replace('18+ ','18+<br>').replace(' or ',' or<br>')}</span>
-          <span class="go">${icon('next',22)}</span>${printArt(k)}
+          <span class="tile-title display">${modes[k].name.replace(' van ', ' van<br>').replace(' of ', ' of<br>').replace('Blub ','Blub<br>').replace('18+ ','18+<br>').replace(' or ',' or<br>').replace('Nooit heb ','Nooit<br>heb ')}</span>
+          <span class="go">${icon('next',20)}</span>${printArt(k)}
         </button>`).join('')}
       </div>
-    </section>`;
-  const rail = $('.rail');
-  function arrows() {
-    $('[data-do=previous]').disabled = rail.scrollLeft < 2;
-    $('[data-do=more]').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-  }
-  rail.onscroll = arrows;
-  window.onresize = arrows;
-  arrows();
+    </section>
+    <div class="table-deck">${sampleDeck()}</div>`;
   window.scrollTo(0,0);
 }
 function gameInfo(k) {
@@ -5388,6 +5773,12 @@ function gameInfo(k) {
     <button class="link center" data-do="join">${icon('join',18)}Meedoen met code</button>
     <button class="link center" data-do="local" data-value="${k}">${icon('phone',18)}Speel op één telefoon</button>`}`);
 }
+function clearJoinCode() {
+  const page=new URL(location.href);
+  if(!page.searchParams.has('kamer')) return;
+  page.searchParams.delete('kamer');
+  history.replaceState(null,'',page);
+}
 function setup(kind, mode, code='') {
   pickedMode = mode || 'mix';
   const single = kind === 'local', join = kind === 'join';
@@ -5398,6 +5789,7 @@ function setup(kind, mode, code='') {
   names = [];
   const label = single ? 'Eén telefoon' : join ? 'Meedoen' : 'Kamer maken';
   show(label, `
+    ${!join?`<div class="setup-game game-tile ${pickedMode}">${printArt(pickedMode)}<b class="display">${modes[pickedMode].name}</b></div>`:''}
     <p>${single ? 'Voeg 2 tot 12 spelers toe. Geef de telefoon na elke keuze door.' : join ? 'Vul de code uit de kamer en je naam in.' : 'Kies je naam. Daarna nodig je je vrienden uit met een QR-code of kamercode.'}</p>
     <form id="setup" data-kind="${kind}">
       ${join ? `<label for="code">Kamercode</label><input id="code" class="code" type="text" inputmode="numeric" pattern="[0-9]{${codeLength}}" maxlength="${codeLength}" placeholder="${'0'.repeat(codeLength)}" value="${esc(code)}" autocomplete="off" required ${code?'':'autofocus'}>` : ''}
@@ -5445,10 +5837,10 @@ modal.addEventListener('submit',async e=>{
   try {
     const data = await request(kind,{name, code:$('#code')?.value, settings:{mode:pickedMode}});
     if (!modal.open || !e.target.isConnected) {request('leave', {token:data.token,code:data.code}).catch(()=>{}); return;}
-    localStorage.setItem('name',lastName = name);
+    preferences.setItem('name',lastName = name);
     remote = useFirebase ? onlineSession(data) : {code:data.code,token:data.token,base:data.base || location.origin,version:0};
     close();
-    if (location.search) history.replaceState(null,'', location.pathname);
+    clearJoinCode();
     applyRemote(data); schedule();
     ping([400,650]);
   } catch(err) { if ($('#error')) $('#error').textContent = err.message; }
@@ -5456,6 +5848,8 @@ modal.addEventListener('submit',async e=>{
 });
 function onlineSession({code,id,uid,owner}) {
   const page = new URL(location.pathname, location.origin);
+  const version=new URLSearchParams(location.search).get('v');
+  if(version && /^[\w.-]{1,24}$/.test(version))page.searchParams.set('v',version);
   return {code,id,uid,owner,base:page.href,version:0};
 }
 async function openOnline(kind,data) {
@@ -5559,14 +5953,17 @@ function localView() {
 function update(next) {
   const change = state?.phase !== next.phase || (next.phase!=='special' && state?.turn !== next.turn) || state?.number !== next.number;
   const previous = state;
+  if (next.phase==='special' && previous?.turn!==next.turn && modal.open && modal.querySelector('[data-do=pass-turn]')) close();
   const keepDouble = !change && $('#double')?.checked;
   if (change) {
     close(); window.scrollTo(0,0);
     if (next.phase === 'result' || next.phase === 'end') ping([523,659,784,1047]);
   }
   state = next;
-  sessionStorage.setItem('slokkie',JSON.stringify(local ? {local} : {remote}));
+  try { session.setItem('slokkie',JSON.stringify(local ? {local} : {remote})); }
+  catch { session.removeItem('slokkie'); toast('Opslaan lukt niet. Houd dit tabblad open.'); }
   render(previous);
+  if (handover) window.scrollTo(0,0);
   if(keepDouble && $('#double')) $('#double').checked=true;
   if (change && next.phase === 'result') $('.round').classList.add('reveal');
 }
@@ -5593,8 +5990,7 @@ function settings() {
   const s = state.settings;
   const open=Game.endless(s.mode);
   return `<h3>Spelinstellingen</h3>${isHost()?`
-    <label for="mode">Spel</label>
-    <select id="mode">${['mix',...library].map(k=>`<option value="${k}" ${k===s.mode?'selected':''}>${modes[k].name}</option>`).join('')}</select>
+    <div class="choose-mode game-tile ${s.mode}">${printArt(s.mode)}<label for="mode">Gekozen spel</label><select id="mode">${['mix',...library].map(k=>`<option value="${k}" ${k===s.mode?'selected':''}>${modes[k].name}</option>`).join('')}</select>${icon('down',20)}</div>
     <p class="hint">${modes[s.mode].rule}</p>
     ${open?'<p class="endless-note">'+icon('infinity',21)+' Speel door tot je zelf stopt.</p>':s.mode==='board'?'':'<label>Rondes</label>'+options('rounds',[[6,'6'],[12,'12'],[18,'18']])}
     <label>Speelwijze</label>${options('sips',[[true,'Met slokken'],[false,s.mode==='board'?'Zonder slokken':'Alleen punten']])}
@@ -5602,15 +5998,15 @@ function settings() {
     `: `<p>${modes[s.mode].name} · ${open?'Onbeperkt':s.mode==='board'?'49 vakjes':s.rounds+' rondes'} · ${s.sips?'Met slokken':'Zonder slokken'}</p><p>${modes[s.mode].rule}</p><div class="wait">Wachten tot ${nameOf(state.host)} start…</div>`}`;
 }
 function lobby() {
-  return `<div class="lobby">
+  return `<div class="lobby${local?' shared':''}">
     <div class="panel">
       ${remote ? `<div class="share${useFirebase?' online':''}">
         <button class="qr" data-do="qr" aria-label="QR-code vergroten">${qr()}</button>
         <div><label>Kamercode</label><strong class="display roomcode">${remote.code}</strong>
           <button class="link" data-do="copy">${icon('copy',17)} Kopieer link</button></div>
         </div>
-        <p class="hint">${useFirebase?'Scan de QR-code of kies ‘Meedoen’ op de spelsite. Laat de host dit scherm openhouden. Iedereen kan via wifi of mobiele data spelen.':'Scan op dezelfde wifi of ga naar <strong>'+esc(remote.base.replace(/^https?:\/\//,''))+'</strong> en kies ‘Meedoen’.'}</p>`
-       : `<p>Geef de telefoon na elk antwoord door. Bij de uitslag kijkt iedereen mee.</p>`}
+        <p class="hint">${useFirebase?'Scan de QR-code of vul de code in bij Meedoen. De host houdt Slokkie open.':'Scan op dezelfde wifi of ga naar <strong>'+esc(remote.base.replace(/^https?:\/\//,''))+'</strong> en kies ‘Meedoen’.'}</p>`
+       : ''}
       <div class="space"><h3>Spelers</h3><span class="count">${state.players.length} / 12</span></div>
       ${roster(isHost() && !local)}
       ${local ? '<button class="link" data-do="edit-names">'+icon('people',18)+' Spelers aanpassen</button>':''}
@@ -5632,11 +6028,22 @@ function visual(r) {
 }
 function play() {
   const r = state.round;
-  if (handover) return `<div class="turn">${playerChip(me(activeLocal))}<p>Geef de telefoon aan</p><h2>${nameOf(activeLocal)}</h2><button class="btn lime full" data-do="ready">Ik ben ${nameOf(activeLocal)} ${icon('arrow')}</button></div>`;
+  if (handover) return `<div class="turn"><div class="pass-card">${playerChip(me(activeLocal))}<p>Geef de telefoon aan</p><h2>${nameOf(activeLocal)}</h2></div><button class="btn lime full" data-do="ready">Ik ben ${nameOf(activeLocal)} ${icon('arrow')}</button></div>`;
   const voted = r.mine !== undefined, many = r.options.length>5;
-  return `<h2 class="question">${esc(r.question)}</h2>${visual(r)}
-    <p class="hint">${modes[r.type].rule}</p>
-    ${!voted && ['quiz','higher'].includes(r.type)?'<label class="risk"><input type="checkbox" id="double"><span>Dubbele punten <small>Fout? Dan verlies je 1 punt.</small></span></label>':''}
+  const prompts={
+    vote:'De populairste naam levert een punt op.',
+    higher:'Een aas is het hoogst. De twee kaarten verschillen altijd.',
+    dilemma:'De grootste groep scoort. Bij gelijkspel krijgt iedereen die koos een punt.',
+    never:'Alleen de aantallen komen in beeld.',
+    adult:'Alleen de aantallen komen in beeld.',
+    quiz:'Een goed antwoord levert één punt op.'
+  };
+  return `<div class="prompt-card">
+      <div class="prompt-line"><span>${r.ids?'Stem op iemand':r.type==='quiz'?'Kies het juiste antwoord':r.type==='higher'?'Raad de kaart':'Jouw keuze'}</span>${printArt(r.type)}</div>
+      <h2 class="question">${esc(r.question)}</h2>${visual(r)}
+    </div>
+    <p class="hint">${prompts[r.type]}</p>
+    ${!voted && ['quiz','higher'].includes(r.type)?'<label class="risk"><input type="checkbox" id="double"><span>Dubbele punten <small>Goed +2 · Fout −1</small></span></label>':''}
     <div class="answers ${many?'many':''}">
     ${r.options.map((o,i)=>`<button class="answer" data-do="answer" data-value="${i}" aria-pressed="${r.mine===i}" ${voted?'disabled':''}>
       ${r.ids ? playerChip(me(r.ids[i])) : r.type==='higher' ? icon(i?'down':'up') : '<b class="letter">'+('ABC'[i])+'</b>'}
@@ -5664,7 +6071,7 @@ function result() {
       ${r.options.map((o,i)=>`<div class="bar ${good[i]&&!personal?'correct':''}" style="--pct:${100*counts[i]/(total||1)}%">
       <span>${esc(o)}</span><strong>${counts[i]}</strong>${good[i]&&!personal?icon('check',19):''}</div>`).join('')}
     </div>
-    <p class="hint">${total} ${total === 1?'stem':'stemmen'} · ${personal?'Iedereen die antwoordde krijgt 1 punt.': r.doubled&&!local?'Je speelde voor dubbele punten.':'Goed gekozen? +'+points+(points===1?' punt':' punten')}</p>
+    <p class="hint">${total} ${total === 1?'stem':'stemmen'} · ${personal?'Iedereen die antwoordde krijgt 1 punt.':r.doubled&&!local?'Je speelde voor dubbele punten.':'Goed gekozen? +'+points+(points===1?' punt':' punten')}</p>
     ${total && r.result.followUp?`<div class="follow-up"><b>Voor wie wil vertellen</b>${esc(r.result.followUp)}</div>`:''}
     ${dealer ? `<div class="give">
       ${r.target ? (target?`${cheers(1)}<strong>${nameOf(dealer.id)} geeft ${nameOf(r.target)} één slok.</strong><p>Fris, water of passen mag altijd.</p>`:'Slok overgeslagen.') :
@@ -5683,28 +6090,28 @@ function scoreboard() {
 function standings() {
   const top = Math.max(...state.players.map(p=>p.score));
   const winners = state.players.filter(p=>p.score===top);
-  return `<div class="panel final"><div class="cup">${icon('trophy',60)}</div>
-    <h2>${state.players.some(p=>p.score!==0) ? winners.map(p=>esc(p.name)).join(' & ')+(winners.length>1?' winnen!':' wint!') : 'Geen punten deze keer'}</h2>
+  return `<div class="panel final"><div class="cup">${sticker(icon('trophy',60))}</div>
+    <h2>${!state.players.some(p=>p.score!==0)?'Geen punten deze keer':winners.length===state.players.length?'Gelijkspel!':winners.length>3?winners.length+' winnaars!':winners.map(p=>esc(p.name)).join(' & ')+(winners.length>1?' winnen!':' wint!')}</h2>
     ${scoreboard()}
     ${isHost()?'<button class="btn lime full" data-do="reset">Nog een potje '+icon('arrow')+'</button>':'<p>De host kan een nieuw spel starten.</p>'}
     <button class="link center" data-do="exit">Terug naar start</button></div>`;
 }
 function render(previous) {
-  window.onresize = null;
   document.body.className = 'inside';
   const phase = state.phase;
   if (phase==='special') return renderParty(previous);
   releaseBlub();
   const heading = phase === 'lobby' ? (local?'Eén telefoon':'Wachtkamer') : phase === 'end'?'Eindstand':modes[state.round.type].name;
   const playing = ['play','result'].includes(phase);
+  const identity=playing?(local?(handover||phase==='result'?'Eén telefoon':nameOf(activeLocal)):nameOf(state.me)+' · '+me(state.me).score+' pt'):'';
   app.innerHTML = `<section class="room ${phase==='lobby'?'broad':''}">
     <div class="space room-head"><h1 class="display">${heading}</h1><div class="tools">
       ${playing ? iconButton('scores','trophy','Tussenstand'):''}
       ${iconButton('exit','out','Kamer verlaten')}</div></div>
     ${phase==='lobby'?lobby():phase==='end'?standings():`
-      <div class="panel round ${state.round.type}">
-        ${Game.endless(state.settings.mode)?endlessHeader(local?'Eén telefoon':nameOf(state.me)+' · '+me(state.me).score+' pt'):`<div class="space round-label"><span>Ronde ${state.number} / ${state.settings.rounds}</span>
-          <span>${local?'Eén telefoon':nameOf(state.me)+' · '+me(state.me).score+' pt'}</span>
+      <div class="panel round ${state.round.type} ${phase}">
+        ${Game.endless(state.settings.mode)?endlessHeader(identity):`<div class="space round-label"><span>Ronde ${state.number} / ${state.settings.rounds}</span>
+          <span>${identity}</span>
         </div>
         <div class="meter"><div style="width:${state.number/state.settings.rounds*100}%"></div></div>`}
         ${phase==='play'?play():result()}
@@ -5738,12 +6145,13 @@ document.addEventListener('click',async e=>{
   if (cmd !== 'sound') ping([cmd==='answer'?650:450]);
   switch(cmd) {
     case 'sound':
-      muted = !muted; localStorage.setItem('muted',muted?'yes':'no'); soundButton();ping([540,720]);break;
+      muted = !muted; preferences.setItem('muted',muted?'yes':'no'); soundButton();ping([540,720]);break;
     case 'rules':help();break;
     case 'close':close();break;
-    case 'more': case 'previous': {
-      const rail = $('.rail'), tiles = rail.children;
-      rail.scrollBy({left:(tiles[1].offsetLeft-tiles[0].offsetLeft)*(cmd==='more'?1:-1)*2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    case 'surprise': {
+      const pool=library.filter(k=>k!==pickedMode);
+      pickedMode=pool[Math.floor(Math.random()*pool.length)];
+      gameInfo(pickedMode);
       break;
     }
     case 'example':cycleExample();break;
@@ -5751,7 +6159,10 @@ document.addEventListener('click',async e=>{
     case 'roll-board':act('roll');break;
     case 'challenge':case 'done':case 'reward':case 'swap-card':
     case 'roll':case 'spin':case 'pick':case 'draw':case 'continue':act(cmd,value);break;
-    case 'skip':confirmAction('Beurt overslaan?','De volgende speler is dan aan de beurt.','Overslaan','pass-turn');break;
+    case 'skip':
+      if(state.match.fish) confirmAction('Ronde overslaan?',state.settings.mode==='board'?'Jullie gaan zonder beet terug naar het bord.':'Deze ronde stopt zonder punten.','Overslaan','pass-turn');
+      else confirmAction('Beurt overslaan?','De volgende speler is dan aan de beurt.','Overslaan','pass-turn');
+      break;
     case 'pass-turn':close();act('skip');break;
     case 'board-key':boardKey();break;
     case 'create':case 'join':case 'local':setup(cmd,value);break;
@@ -5764,12 +6175,12 @@ document.addEventListener('click',async e=>{
       if (names.length<2) break;
       local = Game.create(local?.settings || {mode:pickedMode});
       names.forEach(n=>Game.add(local,n));
-      close(); localView();break;
+      clearJoinCode(); close(); localView();break;
     }
     case 'rounds':case 'sips':act('configure',{[cmd]:cmd==='sips'?value==='true':+value});break;
     case 'copy':copyLink();break;
     case 'qr':show('Scan om mee te doen',`<div class="big-qr">${qr()}</div><p class="center">Kamercode <strong>${remote.code}</strong></p><p class="hint center">${esc(inviteURL())}</p>`);break;
-    case 'ready':handover=false;render();break;
+    case 'ready':handover=false;render();window.scrollTo(0,0);break;
     case 'answer':act('answer',+value);break;
     case 'give':act('give',value);break;
     case 'start': case 'reset':act(cmd);break;
@@ -5804,8 +6215,11 @@ soundButton();
 $('#rules').innerHTML = icon('help',20)+' Spelregels';
 const linkCode = new URLSearchParams(location.search).get('kamer');
 let saved;
-try { saved = JSON.parse(sessionStorage.getItem('slokkie')); } catch {}
-if (saved?.local && !linkCode) { local = saved.local; localView(); }
+try { saved = JSON.parse(session.getItem('slokkie')); } catch {}
+if (saved?.local && !linkCode) {
+  try { local = saved.local; localView(); }
+  catch { home(); toast('Het vorige spel kon niet worden hersteld. Start een nieuw spel.'); }
+}
 else if (saved?.remote && !offlineFile && !!saved.remote.uid===useFirebase && (!linkCode || linkCode === saved.remote.code)) {
   remote = {...saved.remote,version:0};
   app.innerHTML = '<div class="turn"><p>Kamer ophalen…</p><button class="link" data-do="leave">Terug naar start</button></div>';
