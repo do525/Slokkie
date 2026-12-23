@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Slokkie</title>
+<defs>
+ <linearGradient id="cup" x2=".28" y2="1"><stop stop-color="#ff93d6"/><stop offset=".35" stop-color="#ff357e"/><stop offset=".78" stop-color="#db146a"/><stop offset="1" stop-color="#822ca3"/></linearGradient>
+ <linearGradient id="top" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#c1ffff"/><stop offset=".49" stop-color="#52efd9"/><stop offset="1" stop-color="#08a7cb"/></linearGradient>
+ <linearGradient id="lemon" x2=".14" y2="1"><stop stop-color="#fffd8d"/><stop offset=".55" stop-color="#ffd12e"/><stop offset="1" stop-color="#ff8b20"/></linearGradient>
+ <path id="letter" d="M302 276c-8-15-71-17-76 6-7 32 91 9 83 64-5 37-76 46-107 21"/>
+</defs>
+<g stroke="#270e43" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M105 201 138 67 246 90 223 218Z" fill="#9874fc"/>
+ <g transform="rotate(13 163 121)"><rect x="113" y="52" width="112" height="131" rx="22" fill="#f3f6ff"/><path d="M135 73h56" stroke="white" stroke-width="9"/><g fill="#361354" stroke="none"><circle cx="142" cy="82" r="13"/><circle cx="196" cy="82" r="13"/><circle cx="169" cy="113" r="13"/></g></g>
+ <path d="M293 177 343 63 430 44" fill="none" stroke-width="52"/><path d="M293 177 343 63 430 44" fill="none" stroke="#44ebeb" stroke-width="28"/>
+ <path d="m329 91 23 10m-40 24 24 10m33-92 6 26m24-33 6 26" stroke="white" stroke-linecap="butt" stroke-width="12"/>
+ <path d="M90 189Q108 147 142 154c5-39 64-47 83-18 17-28 68-31 86 5 61-16 82 22 86 52Z" fill="url(#lemon)"/>
+ <path d="M89 201h331l-46 235q-6 28-36 32-76 9-158 0-35-4-41-34Z" fill="url(#cup)" stroke-width="19"/>
+ <path d="M387 221 348 413q-4 18-21 22-53 11-172 0" fill="none" stroke="#8f135c" stroke-width="19" opacity=".76"/>
+ <path d="m131 244 18 95m4 23 4 23" stroke="#ff9ec4" stroke-width="15"/>
+ <rect x="65" y="165" width="382" height="65" rx="30" fill="url(#top)" stroke-width="16"/>
+ <path d="M99 184h236" stroke="#fff" stroke-width="9"/>
+ <use href="#letter" transform="translate(0 9)" fill="none" stroke="#831143" stroke-width="49"/>
+ <use href="#letter" fill="none" stroke="#491241" stroke-width="48"/>
+ <use href="#letter" fill="none" stroke="url(#lemon)" stroke-width="33"/>
+ <path d="M227 283q7-22 52-17" stroke="#fff9cd" fill="none" stroke-width="6"/>
+ <path d="m55 68 13 32 30 12-30 12-13 34-12-34-31-12 31-12Zm390 174 14 35 36 15-36 15-14 40-15-40-35-15 35-15Z" fill="url(#lemon)" stroke-width="10"/>
+ <circle cx="267" cy="53" r="16" stroke-width="9" fill="#ffda32"/><circle cx="62" cy="338" r="17" stroke-width="9" fill="#62f8d7"/>
+</g></svg>

@@ -1,0 +1,14 @@
+{
+  "name": "slokkie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slokkie voor één scherm en besloten spelkamers",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node offline.cjs",
+    "test": "node controle/api.cjs"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Privacy en ondersteuning · Slokkie</title>
+<link rel="icon" href="assets/slokkie.svg">
+<style>
+@font-face{font-family:Nunito;src:local("Nunito")}
+body{margin:auto;max-width:42rem;color:#f8edf7;background:#1a1025;font:1rem/1.6 Nunito,system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 24px 80px}
+h1,h2{color:#ffdc54;line-height:1.13}h2{font-size:1.2rem;margin-top:1.7em}a{color:#58ffe4}img{width:62px;vertical-align:middle}small{display:block;color:#ffadc6}
+</style>
+<main>
+<a href="./index.html"><img src="assets/slokkie.svg" alt=""> Slokkie</a>
+<h1>Privacy en ondersteuning</h1>
+<small id="draft">Deze informatie hoort bij de lokale testversie. De uitgever en de hosting voor de winkelversie zijn nog niet ingevuld.</small>
+<h2>Op één scherm</h2>
+<p>Slokkie onthoudt je taal op dit apparaat. In een kamer speelt iedereen in de taal van de spelleider.</p>
+<p>Je hebt geen account nodig. Slokkie onthoudt favorieten, geluid en racevoorkeuren op je apparaat. Wis die via Spelinfo &amp; privacy op het startscherm. Spelers, eigen vragen en spelstanden blijven tijdens het spelen in het geheugen. Bij opnieuw laden begint een nieuwe sessie.</p>
+<h2>Samen in een kamer</h2>
+<p>Wie de link of code heeft, kan toegang krijgen. Gebruik een bijnaam en deel de code alleen met je groep. De server verwerkt een tijdelijk spelersnummer, je naam, avatar, rol, spelacties, spelstand en gedeelde scherminhoud. Ook eigen vragen en regels die in beeld komen, kunnen door anderen in de kamer worden gelezen. Deel geen privégegevens. De spelleider kan deelnemers verwijderen.</p>
+<p>De server stuurt stemmen, ranglijsten en ingevulde antwoorden naar het toestel van de spelleider om de uitslag te bepalen. De groep ziet bij stemspellen alleen de totalen. Bij Wie schreef dit? worden antwoorden eerst zonder naam getoond en na het raden met de namen van de schrijvers. Bij Woordensprint kiest het toestel van de spelleider de woorden. Alleen de speler aan de beurt ziet ze op het spelscherm.</p>
+<p>De kamerserver gebruikt deze gegevens om het spel te delen en beurten te controleren. De gegevens staan in het werkgeheugen. Als de spelleider via Kamer verlaten afsluit, verdwijnt de kamer. Na 30 minuten zonder contact met de spelleider of na maximaal 12 uur verloopt de kamer. Er kan daarna nog maximaal 30 seconden zitten tussen het verlopen en het automatisch opruimen. Bij vertrek als gast kunnen eerdere spelacties of teksten nog in de kamer staan tot de kamer is gesloten.</p>
+<p>Het IP-adres is nodig voor de verbinding en om het aantal verzoeken te beperken. De kamerserver verwijdert de tijdelijke tellers binnen 90 seconden. De lokale wifi-test gebruikt een onversleutelde verbinding. Gebruik hiervoor een vertrouwd netwerk. Slokkie bevat geen advertentietrackers.</p>
+<h2>QR en kantelbesturing</h2>
+<p>Je scant de code met de gewone camera-app. Slokkie vraagt geen cameratoegang. Als je in de kartrace voor kantelen kiest, verwerkt je apparaat de beweging en deelt het de stuurkeuze met de kamer. De ruwe metingen blijven op je apparaat.</p>
+<h2>Hulp bij verbinden</h2>
+<p>Laat het scherm van de spelleider open. Controleer of iedereen dezelfde server gebruikt. Open bij de lokale versie START SLOKKIE.cmd en gebruik op alle telefoons hetzelfde wifi-netwerk. Werkt de camera niet, open dan het getoonde webadres en kies Meedoen met code. Een gast kan na de start alleen nog meekijken tot het volgende spel.</p>
+<h2>Contact</h2>
+<p id="contact">Vraag bij de lokale test de spelleider om hulp of om de kamer af te sluiten.</p>
+</main>
+<script src="release-config.js"></script>
+<script src="talen.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/es.js"></script>
+<script>
+SlokkieLang.init();
+const {publisher,email}=window.releaseConfig;
+if(publisher && email){
+ const contact=document.getElementById('contact'),a=document.createElement('a');
+ document.getElementById('draft').hidden=true;
+ a.href='mailto:'+email;a.textContent=email;
+ contact.replaceChildren(publisher+' · '+slText('Contact en privacyvragen')+' · ',a,'.');
+}
+</script></html>

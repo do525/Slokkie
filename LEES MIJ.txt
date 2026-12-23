@@ -1,0 +1,42 @@
+SLOKKIE  •  18+
+
+TAAL KIEZEN
+
+Kies via de wereldbol op het startscherm Nederlands, English, Deutsch, Français of Español. Je kunt dit ook wijzigen via de instellingen rechtsboven in het spelmenu. Slokkie onthoudt je keuze op dit apparaat.
+
+Kies de taal voordat je een kamer aanmaakt. De andere telefoons volgen de taal van de spelleider en krijgen bij vertrek hun eigen taal terug. Eigen vragen en antwoorden blijven zoals je ze invoert.
+
+SAMEN OP JE TELEFOONS
+
+1. Pak de hele zip uit. Dubbelklik op START SLOKKIE.cmd.
+2. Laat het venster met het webadres open. Gebruik op alle apparaten dezelfde vertrouwde wifi.
+3. Kies in Slokkie ‘Kies een spel’ en dan het QR-icoontje rechtsboven.
+4. Kies je naam en of je meespeelt. Tik op ‘Kamer aanmaken’.
+5. Laat je vrienden de QR-code scannen met de camera van hun telefoon. Ze kiezen een bijnaam en icoon. Meekijken kan ook.
+6. Lukt scannen niet? Open op die telefoon het volledige webadres uit het venster op de pc. Kies ‘Meedoen met code’ en vul de zes tekens in.
+7. Zodra je de namen ziet, sluit je het QR-venster en start je een spel. De andere schermen volgen. Met de pijl terug kies je samen een ander spel.
+8. Sluit de kamer als spelleider via het QR-icoon en ‘Kamer verlaten’. Druk daarna in het venster met het webadres op Ctrl+C.
+
+De kamercode werkt alleen op dezelfde server. Houd het scherm van de spelleider open. Bij opnieuw laden kan de kamer niet worden hervat. De spelleider kan deelnemers verwijderen. Wie later komt, kan tijdens een spel meekijken en na afloop opnieuw deelnemen.
+
+OP ÉÉN SCHERM
+
+Dubbelklik op Slokkie.html. De map Slokkie moet ernaast blijven staan.
+Pas spelernamen aan via het spelersicoon. Bij No Drink and Drive kun je tegen computerrijders oefenen.
+Speel met wat je lekker vindt. Alcoholvrij spelen en passen kan altijd. In de kartrace is het glas virtueel.
+
+ALS HET VERBINDEN NIET LUKT
+
+Gebruik het adres uit het venster. Een adres met 127.0.0.1 is alleen op de pc bereikbaar. Verbind de pc met wifi en start opnieuw. Een gastnetwerk kan verbindingen tussen apparaten blokkeren. Gebruik alleen een vertrouwd privénetwerk. Geef Windows zo nodig uitsluitend voor het privénetwerk toestemming. Zet de firewall niet uit. Deze lokale versie gebruikt HTTP. Open geen poorten op je router.
+
+De starter zoekt Node.js op de pc en in de geïnstalleerde Codex-runtime. Is geen van beide beschikbaar, installeer dan Node.js 24 of hoger via https://nodejs.org en open de starter opnieuw. Op een Mac of Linux-computer met Node werkt vanuit de uitgepakte map ook ‘node server.cjs --lan’.
+
+VRAAG MAAR RAAK
+
+De acht tegels in het menu bevatten samen dertien spellen. Kies Vraag Maar Raak en tik op Spelen. Bovenaan kies je Vragenkaarten, Rangschik, Wie schreef dit?, Verboden Woord, Truth or Dare of Woordensprint. Via Alle spellen kun je ook direct op de naam van een spel zoeken.
+
+Bij Vragenkaarten kun je acht thema’s combineren. Wie zou het meest… kun je ook apart spelen. Tik op Geheim stemmen als jullie één voor één een naam willen kiezen. Na de laatste stem zie je de uitslag. Dates & flirts bevat een mix van acht onderwerpen.
+
+Bij Verboden Woord kies je Normaal met één verboden woord of Extreem met vier. Omschrijf het begrip en geef na een goede gok of een pas de beurt door. De timer loopt 60 seconden door. Op één toestel opent de volgende speler zelf de afgedekte kaart. In een QR-kamer verschijnt het woord alleen op het scherm van de speler die aan de beurt is.
+
+Voor de winkelversie staat in de broncode een aparte handleiding PUBLICEREN.md.

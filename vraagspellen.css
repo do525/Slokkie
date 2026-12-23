@@ -1,0 +1,75 @@
+/* De oorspronkelijke Spotlight-onderdelen voor de groepsspellen. */
+#game-stage:has(>.fp) { justify-content:flex-start }
+.fp { --a:color-mix(in srgb,var(--game-color) 76%,white); flex:1 0 auto; display:flex; flex-direction:column; align-self:center; width:min(100%,660px); text-align:center; gap:clamp(7px,1.5dvh,14px); overflow-wrap:anywhere }
+.fp>header,.fp-list>div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; background:#ffffff09; border-radius:15px; padding:10px 14px; font-weight:800; font-size:.9rem; text-align:left }
+.fp>header b,.fp small,.fp-list b { color:var(--a) }
+.fp>header b { margin-left:auto }
+.fp-panel,.fp-result,.fp-lock { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(9px,1.8dvh,18px); min-width:0 }
+.fp-panel { flex:1 0 auto; background:radial-gradient(ellipse at 48% -14%,color-mix(in srgb,var(--game-color) 13%,#1d2136),transparent 75%),#131526; border-radius:24px; border:1px solid color-mix(in srgb,var(--game-color) 32%,#222438); padding:clamp(12px,2.4vw,27px); box-shadow:inset 0 1px #ffffff0c }
+.fp-panel>* { flex:none; max-width:100% }
+.fp-lock { width:100% }
+.fp-lock>b,.fp-hero { font-size:clamp(2.5rem,10dvh,5rem); line-height:1.18 }
+.fp h2,.fp h3 { font:700 clamp(1.16rem,3.8dvh,1.8rem)/1.22 Fredoka,sans-serif; text-wrap:balance }
+.fp h3 { font-size:1.02rem }
+.fp p,.fp-note { color:#ced3eb; line-height:1.35; font-weight:700; font-size:.92rem; text-wrap:balance }
+.fp blockquote { color:var(--a); font-size:1.22rem; font-weight:900; line-height:1.32 }
+.fp-result { width:100%; padding:14px 0 0; border-top:1px solid #ffffff24 }
+.fp-result strong { color:var(--a) }
+.fp-btn,.fp-input { appearance:none; padding:11px 13px; border:1px solid #ffffff30; background:#ffffff0e; color:white; border-radius:14px; cursor:pointer; font:800 1rem/1.26 Nunito,sans-serif; min-height:44px; overflow-wrap:anywhere; min-width:0; text-align:center }
+.fp-panel>.fp-btn,.fp-lock>.fp-btn,.fp-result>.fp-btn,.fp-input { width:min(100%,480px) }
+.fp-input { background:#0b0e1d; cursor:text; text-align:left; user-select:text }
+.fp-input::placeholder { color:#acb6ce }
+.fp-btn.main { background:var(--a); color:#091024; border-color:transparent; box-shadow:0 3px 14px #0001 }
+.fp-btn.wrong { background:#842d47 }
+.fp-btn:disabled:not(.main,.wrong) { opacity:.54 }
+.fp-btn:not(:disabled):active { transform:scale(.97) }
+@media(hover:hover){.fp-btn:hover:not(:disabled) { border-color:var(--a); box-shadow:inset 0 0 0 1px var(--a) }}
+.fp-options,.fp-list { display:grid; width:100%; gap:9px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.fp-options :only-child { grid-column:1/-1 }
+.fp-list { grid-template-columns:minmax(0,1fr) }
+.fp-list aside { display:flex; justify-content:center; align-items:center; gap:6px }
+.fp-list aside button { padding:6px 12px; min-width:40px; min-height:38px }
+.fp-list>div { padding:7px 10px }
+.fp .fp-panel .fp-lock .sp-art{width:clamp(68px,12dvh,124px);filter:drop-shadow(0 8px 8px #17062055)}
+.fp-list>div>span{min-width:0;flex:1}
+.fp-list>div:has(strong){align-items:flex-start;flex-direction:column}
+.fp-list>div:has(strong) span{width:100%;text-align:left}
+.fp .fp-list aside{display:flex;gap:6px;flex-shrink:0}
+.fp .fp-list aside button{width:42px}
+.fp .fp-panel .fp-input{font-size:16px}
+.fp .fp-panel .fp-input:focus-visible{outline:2px solid #6affea}
+.fp .fp-note{padding:8px;line-height:1.32}
+.fp .fp-panel h2{margin:0}
+.fp .fp-panel blockquote{margin:0}
+.fp-sprint{display:grid;justify-items:center;gap:12px;width:min(100%,430px)}
+.fp-sprint .thirty-list{width:100%;display:grid;gap:8px}
+.fp-sprint .thirty-item{font:900 1.1rem Nunito,sans-serif;min-height:44px;color:#fff;text-align:left;overflow-wrap:anywhere;gap:6px}
+.fp-sprint .thirty-item.checked{color:var(--neon-green)}
+.fp-sprint .thirty-item:disabled{opacity:1;cursor:default}
+.fp-sprint time{font:700 2.2rem/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.fp-sprint time.urgent{color:#ff709d}
+.fp-sprint .sp-art{width:min(18dvh,140px)}
+.spotlight #game-stage .vmr-card{gap:12px;padding:16px;cursor:pointer;width:100%;font:inherit}
+.spotlight #game-stage .vmr-card:disabled{opacity:1;cursor:default}
+.spotlight #game-stage .vmr-card .prompt-text{font-size:clamp(1.15rem,4.6vw,1.55rem)}
+.vmr-hint{margin-top:6px;color:#fff4d7;font:900 .9rem/1.35 Nunito,sans-serif;text-shadow:0 2px 3px #24102d}
+.vw-card{width:min(100%,416px);display:grid;justify-items:center;gap:12px}
+.vw-card h3{letter-spacing:.08em;text-transform:uppercase;font:1000 .85rem/1.3 Nunito,sans-serif}
+.spotlight #game-stage .vw-card .vw-word{font-size:clamp(1.75rem,6.6vw,2.4rem);color:#ffeb7a}
+.vw-forbidden{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:16px 10px;width:100%;background:#280e26bd;border:1px solid #ff88a86e;border-radius:20px}
+.vw-forbidden h3{width:100%;color:#ffadc5;margin-bottom:3px}
+.vw-forbidden span{background:#ff719d21;border:1px solid #ff90af70;border-radius:11px;padding:7px 12px;color:#fff3f8;font:900 1.08rem/1.2 Nunito,sans-serif}
+.fp[data-pack=verbodenWoord] .fp-options{width:min(100%,416px)}
+.fp[data-pack=verbodenWoord] .fp-sprint time{font-size:clamp(1.65rem,5.6dvh,2.7rem);font-weight:900;color:#ffe46a;text-shadow:0 3px #4c1034}
+.fp[data-pack=verbodenWoord] .fp-sprint time.urgent{color:#ff88a8}
+@media(max-height:650px){
+ .fp .fp-panel{padding:10px;gap:8px}
+ .fp-btn{padding:9px;font-size:.92rem}
+ .fp p,.fp-note{font-size:.82rem}
+ .fp .fp-list{gap:5px}
+ .fp-sprint .thirty-item{font-size:1rem;padding:6px 12px}
+}
+@media(min-width:560px) and (max-height:700px){
+ .fp[data-pack=rangschik] .fp-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fp-sprint .thirty-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

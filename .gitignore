@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+controle/beelden/
+controle/oud/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+*.log
+Slokkie.zip
+Slokkie-broncode.zip
+Slokkie-GitHub/
+Slokkie-GitHub.zip
+controle/overname.cjs
+controle/koppeling.cjs
+
