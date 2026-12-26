@@ -11,7 +11,7 @@
       const url = new URL(location.href);
       url.searchParams.delete('r');
       url.searchParams.delete('lang');
-      SlokkieLang.restore();
+      SlokziLang.restore();
       history.replaceState(null, '', url);
     }
   };
@@ -43,7 +43,7 @@
     info.append(' ', link);
   }
   contact.hidden = !info.textContent;
-  if (!window.Capacitor?.isNativePlatform?.() && 'serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
+  if (!document.documentElement.hasAttribute('data-plus') && !staticPages && !window.Capacitor?.isNativePlatform?.() && 'serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .catch(() => console.warn('De offline versie kon niet worden opgeslagen.'));

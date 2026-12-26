@@ -7,11 +7,15 @@ controle/oud/
 *.p12
 *.mobileprovision
 .env
+.env.*
+*.sqlite*
+.slokzi-data/
 *.log
-Slokkie.zip
-Slokkie-broncode.zip
-Slokkie-GitHub/
-Slokkie-GitHub.zip
+Slokzi.zip
+Slokzi-broncode.zip
+Slokzi-GitHub/
+Slokzi-GitHub.zip
+Slokzi-Pages/
 controle/overname.cjs
 controle/koppeling.cjs
 

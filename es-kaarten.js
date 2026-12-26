@@ -1,4 +1,4 @@
-SlokkieLang.cards("es", [
+SlokziLang.cards("es", [
     "¿Cuál es la excusa más tonta que has usado para salir de algo?",
     "¿Qué animal se parece más a ti cuando te despertaste?",
     "¿Cuál es tu fallo autocorreo más vergonzoso?",
@@ -3696,7 +3696,7 @@ SlokkieLang.cards("es", [
     ["Buñuelo","Nochevieja","Azúcar","Fryer","Raisins"],
     ["Perdidos","Road","Mapa","Ruta","Búsqueda"],
     ["Pausa","Trabajo","Descanso","Para","Escuela"],
-    ["Slokkie","Bebida juego","App","Amigos","Jugar"],
+    ["Slokzi","Bebida juego","App","Amigos","Jugar"],
     ["Alkmaar","Queso","Mill","Bicicleta","Tulipán"],
     ["Queen","Corona","Guitarra","Estadio","Microfono"],
     ["Sáhara","Sand","Camel","Calor","Dune"],

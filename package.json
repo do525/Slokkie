@@ -1,8 +1,8 @@
 {
-  "name": "slokkie",
+  "name": "slokzi",
   "version": "1.0.0",
   "private": true,
-  "description": "Slokkie voor één scherm en besloten spelkamers",
+  "description": "Slokzi voor één scherm en besloten spelkamers",
   "engines": {
     "node": ">=24"
   },

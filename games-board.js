@@ -144,6 +144,19 @@ function initGanzenbord() {
     finish:        { bg: '#22c55e', fg: '#031a0b', icon: '👑', label: slText("FINISH") }
   };
 
+  // De gast kan een smaller scherm hebben dan de spelleider. Stuur beide
+  // teksten mee en laat elk bord zelf bepalen welke variant past.
+  const shortLabels = {
+    nl: ['Start','Deel 1','+4','→ 12','Hotel','Put','Doolhof','Cel','Terug','Vraag','Links','Rechts','Proost','Spicy','Buddy','Draai','Finish'],
+    en: ['Start','Give 1','+4','→ 12','Inn','Well','Maze','Jail','Back','Ask','Left','Right','Cheers','Spicy','Buddy','Spin','Finish'],
+    de: ['Start','Gib 1','+4','→ 12','Hotel','Brunnen','Irrweg','Haft','Zurück','Frage','Links','Rechts','Prost','Heiß','Buddy','Dreh','Ziel'],
+    fr: ['Départ','Donne 1','+4','→ 12','Hôtel','Puits','Dédale','Prison','Retour','Défi ?','Gauche','Droite','Santé','Hot','Duo','Roue','Fin'],
+    es: ['Salida','Da 1','+4','→ 12','Hotel','Pozo','Laber.','Celda','Inicio','¿?','Izq.','Der.','Salud','Hot','Pareja','Gira','Meta']
+  };
+  const compact = Object.fromEntries('start giveSip goose bridge inn well maze prison death vmrTogether left right proost spicy buddy raadje finish'
+    .split(' ').map((type,i)=>[type,shortLabels[SlokziLang.current][i]]));
+  Object.assign(compact,{classicPrison:compact.prison,vmrQuestion:compact.giveSip,vmrLeft:compact.vmrTogether,
+    vmrRight:compact.vmrTogether,sips2:'2×',sip1:'1×',sip2:'2×',sip3:'3×',sip4:'4×'});
   let BOARD_SEQ = buildSequence(gbBoardType);
   let LAST_IDX = BOARD_SEQ.length - 1;
   const gPlayers = state.players.map(p => ({ name: p.name, avatar: p.avatar, pos: 0, skipTurns: 0, inWell: false }));
@@ -261,7 +274,8 @@ function initGanzenbord() {
         gridHtml += `
           <div class="goose-tile ${isCurHere ? 'active-target' : ''}" style="background:${meta.bg};color:${meta.fg};">
             <div class="goose-tile-icon">${meta.icon}</div>
-            <div class="goose-tile-label">${meta.label}</div>
+            <div class="goose-tile-label" title="${meta.label}">${meta.label}</div>
+            <div class="goose-short" aria-hidden="true" title="${meta.label}">${compact[cell.type]}</div>
             ${here.length > 0 ? `
               <div class="goose-pawns-cluster">
                 ${here.map(pl => `<span class="goose-pawn">${pl.avatar}</span>`).join('')}

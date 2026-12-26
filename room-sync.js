@@ -1,10 +1,15 @@
-// Slokkie · één server voor de QR-link en de gedeelde kamer
+// Slokzi · de QR-link opent dezelfde versie van het spel als de spelleider.
 const QR_ONLY_GAME_IDS=[], SIMULTANEOUS_QR_GAME_IDS=['kartRace'], PRIVATE_ROOM_GAME_IDS=[], ROOM_PRIVATE_PROMPT_GAMES=[];
 const ROOM_CODE=/^[A-Z0-9]{6}$/;
-// GitHub Pages kan de webapp tonen, maar voert de kamerserver niet uit.
-const staticPages = location.hostname.endsWith('.github.io');
+const staticPages = document.documentElement.hasAttribute('data-sl-pages') || location.hostname.endsWith('.github.io');
+const cloudRooms = staticPages && !window.releaseConfig?.siteUrl && window.isSecureContext && /^https?:$/.test(location.protocol);
+if(cloudRooms){
+  document.querySelectorAll('[data-online-room]').forEach(node=>node.hidden=false);
+  document.querySelectorAll('[data-server-room]').forEach(node=>node.hidden=true);
+}
 function roomRoot(){
   if(window.releaseConfig?.siteUrl)return window.releaseConfig.siteUrl;
+  if(cloudRooms)return new URL('./',location.href).href;
   if(staticPages || window.Capacitor?.isNativePlatform?.() || !/^https?:$/.test(location.protocol))return '';
   return new URL('./',location.href).href;
 }
@@ -17,7 +22,7 @@ function roomJoinLink(code) {
   if (!base || !/^https?:\/\//i.test(base)) return '';
   const url = new URL('./', base);
   url.searchParams.set('r', code);
-  if(SlokkieLang.current!=='nl')url.searchParams.set('lang',SlokkieLang.current);
+  if(SlokziLang.current!=='nl')url.searchParams.set('lang',SlokziLang.current);
   return url.href;
 }
 
@@ -78,6 +83,7 @@ function roomErrorMessage(err) {
 }
 
 async function roomFetch(url, options = {}, timeoutMs = 10000) {
+  if(cloudRooms)return SlCloud.request(url,options,timeoutMs);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -284,12 +290,16 @@ window.roomEngine = {
 
   async authenticate(force=false){
     const base=roomRoot();
-    if(!base) throw new Error(slText("Gebruik de kamerserver van Slokkie om samen te spelen."));
+    if(!base) throw new Error(slText("Gebruik de kamerserver van Slokzi om samen te spelen."));
     this.dbUrl=new URL('api',base).href;
+    if(cloudRooms){
+      this.authUid=await SlCloud.login();
+      return this.authUid;
+    }
     if(!this.authToken)this.authToken=Array.from(crypto.getRandomValues(new Uint8Array(32)), n=>n.toString(16).padStart(2,'0')).join('');
     if(!this.authUid || force){
       const response=await roomFetch(this.dbUrl+'/me');
-      if(!response.ok)throw new Error(slText("De Slokkie-server is niet bereikbaar."));
+      if(!response.ok)throw new Error(slText("De Slokzi-server is niet bereikbaar."));
       this.authUid=(await response.json()).uid;
     }
     return this.authToken;
@@ -330,7 +340,7 @@ window.roomEngine = {
         turnUid: state.players[0]?.uid || null,
         players: window.roomSession.hostParticipates ? { [this.authUid]: { uid: this.authUid, name: window.roomSession.hostName, avatar: '🦁', joinedAt: Date.now() } } : {},
         spectators: {},
-        roomMode: { language: SlokkieLang.current, hostName: window.roomSession.hostName, hostParticipates: Boolean(window.roomSession.hostParticipates) },
+        roomMode: { language: SlokziLang.current, hostName: window.roomSession.hostName, hostParticipates: Boolean(window.roomSession.hostParticipates) },
       }, 'PUT');
       await this.publishPlayers();
     } else {
@@ -509,7 +519,7 @@ window.roomEngine = {
 
   apply(session) {
     if (!session) return;
-    if (!window.roomSession.isHost) SlokkieLang.follow(session.roomMode?.language || session.playersSnapshot?.[0]?.language);
+    if (!window.roomSession.isHost) SlokziLang.follow(session.roomMode?.language || session.playersSnapshot?.[0]?.language);
     window.roomSession.turnNumber = Number(session.turnNumber) || 0;
     window.roomSession.boardControllerOnly = false;
     window.roomSession.gameEpoch = Number(session.gameEpoch) || 0;
@@ -699,7 +709,7 @@ window.roomEngine = {
       if (!this.connected || epoch !== this.gameEpoch || turnNumber !== this.turnNumber) return;
       const stageHtml = ['kartRace', 'krokodil'].includes(state.currentGameId) ? null : roomStageSnapshot();
       const playersSnapshot = state.players.map(p => ({
-        language: SlokkieLang.current, name: p.name, avatar: p.avatar || '🦁',
+        language: SlokziLang.current, name: p.name, avatar: p.avatar || '🦁',
         uid: p.uid || (String(p.name).toLowerCase() === String(window.roomSession.hostName || '').toLowerCase() ? this.authUid : null)
       }));
       await this.write({ turnIndex, turnNumber, turnUid, playersSnapshot, stageHtml,
@@ -715,7 +725,7 @@ window.roomEngine = {
   async publishPlayers() {
     if (!window.roomSession.isHost || !this.sessionRef) return;
     const playersSnapshot = state.players.map((player) => ({
-      language: SlokkieLang.current, name: player.name,
+      language: SlokziLang.current, name: player.name,
       avatar: player.avatar || '🦁',
       uid: player.uid || (String(player.name).toLowerCase() === String(window.roomSession.hostName || '').toLowerCase() ? this.authUid : null)
     }));
@@ -950,7 +960,7 @@ window.createRoomAsHost = function() {
 };
 
 window.updateRoomLeaveButtons = function() {
-  SlokkieLang.lock(Boolean(window.liveRoom.code));
+  SlokziLang.lock(Boolean(window.liveRoom.code));
   const manage=document.getElementById('game-manage-room-btn');
   if(manage)manage.style.display=window.liveRoom.code&&window.roomSession.isHost&&window.roomEngine.connected?'inline-flex':'none';
   const isJoinedGuest = Boolean(window.liveRoom.code && !window.roomSession.isHost);
@@ -963,9 +973,11 @@ window.openQrModal = function() {
   const modal = document.getElementById('qr-modal');
   if(!roomRoot()){
     modal.classList.add('offline','open');modal.style.display='flex';
-    document.querySelector('#qr-connection-status').textContent=staticPages || window.Capacitor?.isNativePlatform?.()?
+    document.querySelector('#qr-connection-status').textContent=staticPages?
+      slText("Open Slokzi op GitHub Pages via https om een QR-kamer te gebruiken."):
+      window.Capacitor?.isNativePlatform?.()?
       slText("Voor deze testversie is nog geen online kamerserver ingesteld. Je kunt op één scherm spelen."):
-      slText("Open START SLOKKIE.cmd op je computer en verbind je telefoons met dezelfde wifi. Kies in het nieuwe venster opnieuw QR Koppel.");
+      slText("Open START SLOKZI.cmd op je computer en verbind je telefoons met dezelfde wifi. Kies in het nieuwe venster opnieuw QR Koppel.");
     return;
   }
   const isGuest = Boolean(window.liveRoom.code && !window.roomSession.isHost);
@@ -1017,9 +1029,9 @@ window.openQrModal = function() {
   const urlEl = document.getElementById('qr-join-url');
   const statusEl = document.getElementById('qr-connection-status');
 
-  if (joinUrl) drawRealQrToCanvas(canvas, joinUrl);
+  if (joinUrl && window.roomEngine.connected) drawRealQrToCanvas(canvas, joinUrl);
   else if (qrBox) qrBox.parentElement.style.display = 'none';
-  if (urlEl) urlEl.textContent = slText("Kamercode: {0}",code);
+  if (urlEl) urlEl.textContent = window.roomEngine.connected ? slText("Kamercode: {0}",code) : '';
   if (statusEl) statusEl.textContent = window.roomEngine.connected ? slText("✅ Kamer {0} is live!",code) : slText("⏳ Verbinding maken met de kamer...");
 
   if (modal) {
@@ -1032,6 +1044,11 @@ window.openQrModal = function() {
   window.roomEngine.connect(code, true)
     .then(() => {
       window.roomEngine.connecting = false;
+      if(joinUrl && qrBox){
+        qrBox.parentElement.style.display='inline-block';
+        drawRealQrToCanvas(canvas,joinUrl);
+      }
+      if(urlEl)urlEl.textContent=slText("Kamercode: {0}",code);
       if (statusEl) statusEl.textContent = joinUrl
         ? slText("✅ Kamer {0} is live! Scan de QR-code of vul de code in.",code)
         : slText("✅ Kamer {0} is live. Vul de code in op het andere apparaat.",code);
@@ -1041,6 +1058,7 @@ window.openQrModal = function() {
     })
     .catch((err) => {
       window.roomEngine.connecting = false;
+      if(cloudRooms)SlCloud.reset();
       if (statusEl) statusEl.textContent = `⚠️ ${roomErrorMessage(err)}`;
       window.liveRoom.code = null;
       window.liveRoom.connected = false;
@@ -1080,6 +1098,7 @@ window.leaveRoomFromDevice = async function(roomAlreadyClosed = false) {
     showToast(slText("⚠️ Kamer verlaten lukte niet: {0}",roomErrorMessage(err)));
     return;
   }
+  if(cloudRooms)SlCloud.reset();
   window.roomEngine.stageObserver?.disconnect();
   clearTimeout(window.roomEngine.stageUpdateTimer);
   if (window.roomEngine.pollTimer) clearInterval(window.roomEngine.pollTimer);
@@ -1133,10 +1152,10 @@ window.leaveRoomFromDevice = async function(roomAlreadyClosed = false) {
     const url=new URL(location.href);url.searchParams.delete('r');url.searchParams.delete('lang');history.replaceState(null,'',url);
   }
   document.getElementById('qr-join-url').textContent='';
-  document.getElementById('qr-role-badge').textContent='Slokkie';
+  document.getElementById('qr-role-badge').textContent='Slokzi';
   document.getElementById('qr-connection-status').textContent='';
   document.getElementById('real-qr-box').replaceChildren();
-  if (!wasHost) SlokkieLang.restore();
+  if (!wasHost) SlokziLang.restore();
   window.updateRoomLeaveButtons();
   if (typeof enterHub === 'function') enterHub();
   showToast(wasHost ? slText("🚪 Kamer gesloten.") : slText("🚪 Je hebt de kamer verlaten."));
@@ -1264,6 +1283,7 @@ window.confirmGuestJoinProfile = async function() {
       ? slText("✅ Welkom {0} {1}! Je zit in kamer {2}.",avatar,name,code)
       : slText("👀 Welkom {0} {1}! Je kijkt mee in kamer {2}.",avatar,name,code));
   } catch (err) {
+    if(cloudRooms)SlCloud.reset();
     window.liveRoom.code = null;
     window.liveRoom.connected = false;
     window.roomEngine.sessionRef=null;

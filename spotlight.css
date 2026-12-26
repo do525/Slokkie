@@ -37,7 +37,7 @@
 }
 .spotlight #app { width:100%; max-width:none; height:100dvh; max-height:none; background:none; border:none; border-radius:0; box-shadow:none; backdrop-filter:none }
 .spotlight .screen { transition:opacity .15s ease; transform:none }
-.spotlight :is(#splash-screen,#setup-screen,#game-screen) {
+.spotlight :is(#setup-screen,#game-screen) {
   --x:25%; --y:38%; isolation:isolate;
   background:radial-gradient(ellipse 66% 80% at var(--x) var(--y),color-mix(in srgb,var(--beam) 75%,#ffe8ad),
     var(--beam) 12%,color-mix(in srgb,var(--beam) 53%,#510423) 36%,color-mix(in srgb,var(--beam) 21%,#200927) 65%,#140c1c);
@@ -64,8 +64,8 @@
   background-color:#261731c9; border:1px solid #ffffff3b; color:var(--milk); font-weight:850;
 }
 .spotlight :is(.circle-icon-btn,.icon-pill) { border-radius:14px }
-.spotlight :is(#setup-screen,#game-screen,.modal-card,#sp-confirm,#splash-screen)
-:is(.primary-btn:not([style*="background"]),.fp-btn.main,.up-button.primary,.ready-play,#start-game-btn) {
+.spotlight :is(#setup-screen,#game-screen,.modal-card,#sp-confirm)
+:is(.primary-btn:not([style*="background"]),.fp-btn.main,.up-button.primary,#start-game-btn) {
   background:linear-gradient(175deg,#ffe766,#ffcf32); border:none; color:#211126;
   font-weight:1000; box-shadow:var(--gold-edge); text-shadow:none;
 }
@@ -87,18 +87,15 @@
 .spotlight .ready-art i:nth-child(2) { width:31%; right:0; bottom:5%; transform:rotate(12deg); animation-delay:-1s }
 .spotlight .ready-art i:nth-child(3) { width:25%; left:4%; bottom:0; transform:rotate(8deg); animation-delay:-2.3s }
 .spotlight .ready-art i:nth-child(4) { width:23%; right:10%; top:-4%; transform:rotate(-12deg); animation-delay:-3.1s }
-.spotlight .ready-art .sp-bomb { filter:none }
 .spotlight .ready-content { text-align:left }
 .spotlight .ready-title {
-  color:var(--milk); font:1000 clamp(56px,min(10vw,16dvh),142px)/.93 Nunito,sans-serif;
+  font:1000 min(10.2vw,14vh,130px)/.93 Nunito,sans-serif;
   transform:skew(-8deg) rotate(-3deg); letter-spacing:-.052em;
 }
-.spotlight .ready-title span { font-size:.72em; letter-spacing:-.04em; text-shadow:var(--comic) }
-.spotlight .ready-title strong,.spotlight .ready-title b { color:var(--gold); font-weight:1000; text-shadow:0 .04em #e07420,0 .08em #790d2a,0 .11em #310722 }
 .spotlight .ready-copy { color:var(--milk); font-size:clamp(1rem,1.8vw,1.5rem); margin:1.7em 0 1.2em }
 .spotlight .ready-actions { justify-items:start; gap:14px }
 .spotlight .ready-actions .ready-play { font:1000 1.2rem Nunito,sans-serif; text-transform:uppercase; min-height:58px; border-radius:18px }
-.spotlight #ready-join { color:#fff9ef; width:min(79vw,324px); border:1px solid #ffffff45; border-radius:16px; background:#1b112965; min-height:50px }
+.spotlight #ready-join { color:#fff9ef; width:min(79vw,324px); border:1px solid #c4adff66; border-radius:16px; background:#47307140; min-height:50px }
 .spotlight .ready-foot { color:#e7d2df }
 .spotlight .ready-foot button { color:inherit }
 /* Instellen */

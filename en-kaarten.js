@@ -1,4 +1,4 @@
-SlokkieLang.cards("en", [
+SlokziLang.cards("en", [
     "What's the dumbest excuse you've ever used to get out of something?",
     "Which animal looks most like you when you just woke up?",
     "What's your most embarrassing autocorrect failure ever?",
@@ -3696,7 +3696,7 @@ SlokkieLang.cards("en", [
     ["Dutch doughnut","New Year’s Eve","Powder sugar","Fryer","Raisins"],
     ["Lost","Road","Map","Route","Search"],
     ["Pause","Work","Rest","Stop","School"],
-    ["Slokkie","Drinking game","App","Friends","Play"],
+    ["Slokzi","Drinking game","App","Friends","Play"],
     ["Alkmaar","Cheese","Mill","Bicycle","Tulip"],
     ["Queen","Crown","Guitar","Stadium","Microphone"],
     ["Sahara","Sand","Camel","Heat","Dune"],

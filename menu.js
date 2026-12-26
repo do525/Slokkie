@@ -46,7 +46,7 @@ window.installMenu = ({layout, tags, categories, gamesIn, favorites, toggleFavor
   head.className = 'menu-head';
   const home = $('btn-home');
   home.className = 'menu-logo';
-  home.innerHTML = '<img src="assets/slokkie.svg" alt=""><span><strong>SLOKKIE</strong></span>';
+  home.innerHTML = '<img src="assets/slokzi.svg" alt=""><span><strong>SLOKZI</strong></span>';
   const people = $('players-btn'), qr = $('qr-status-btn');
   people.innerHTML = icon('players')+`<span>${slHtml("Spelers")}</span>`;
   qr.innerHTML = icon('qr')+`<span>${slHtml("QR koppelen")}</span>`;
@@ -63,7 +63,7 @@ window.installMenu = ({layout, tags, categories, gamesIn, favorites, toggleFavor
   head.querySelector('.menu-buttons').prepend(leave,people,qr);
   const options = $('menu-options');
   options.querySelector('label').append(sound);
-  options.prepend(SlokkieLang.selector('menu-language'));
+  options.prepend(SlokziLang.selector('menu-language'));
   window.addEventListener('sl-language',()=>page==='catalog'?paintCatalog(category):paintShow());
   options.querySelector('[data-info]').onclick=()=>{
     options.hidePopover();
@@ -262,11 +262,6 @@ window.installMenu = ({layout, tags, categories, gamesIn, favorites, toggleFavor
       if(e.target.closest('.reel'))main.querySelector('[aria-current]').focus({preventScroll:true});
     }
   });
-  const query=new URLSearchParams(location.search);
-  if(query.has('layout')&&location.protocol==='file:'&&!query.has('r')){
-    document.title=`${layout[0].toUpperCase()+layout.slice(1)} · Slokkie`;
-    showScreen('hub-screen');
-  }
   if(show)Spotlight.onSelect=id=>{
     id=game(id)?.parent||id;
     index=reels.findIndex(g=>g.id===id);

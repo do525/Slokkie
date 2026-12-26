@@ -24,7 +24,7 @@ window.Playfield=(()=>{
       range.value=volume;
       $('sp-level').textContent=volume+'%';
     }
-    try{localStorage.setItem('slokkie-effects',JSON.stringify({on:state.soundOn,volume}));}catch{}
+    try{localStorage.setItem('slokzi-effects',JSON.stringify({on:state.soundOn,volume}));}catch{}
   }
   function cue(key){
     if(!state.soundOn||!volume||document.hidden)return;
@@ -124,7 +124,7 @@ window.Playfield=(()=>{
   }
   function init(){
     try{
-      const data=JSON.parse(localStorage.getItem('slokkie-effects'));
+      const data=JSON.parse(localStorage.getItem('slokzi-effects'));
       if(typeof data?.on==='boolean')state.soundOn=data.on;
       if(Number.isFinite(data?.volume))volume=Math.max(1,Math.min(100,data.volume));
     }catch{}
