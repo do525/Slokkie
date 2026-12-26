@@ -389,12 +389,14 @@ window.Festival=(()=>{
     rangschik:slText("Wie overleeft het langst in de jungle?|Wie vertelt de beste grappen?|Wie pakt de grootste koffer voor één nachtje weg?|Wie kent de meeste songteksten?|Wie kan het beste een verrassing geheimhouden?|Wie heeft het meeste geluk?|Wie is de grootste nachtbraker?|Wie maakt de lekkerste snacks?|Wie raakt het snelst verdwaald?|Wie is het meest competitief?|Wie kan het beste onderhandelen?|Wie zou de beste burgemeester zijn?"),
     wieSchreef:slText("Wat is je vreemdste gewoonte?|Welke bijnaam zou je jezelf geven?|Wat koop je als eerste na het winnen van de loterij?|Wat is je meest nutteloze talent?|Hoe zou jouw autobiografie heten?|Waar zou je vannacht naartoe willen vliegen?|Wat zou je willen kunnen zonder te oefenen?|Waar kun je onverwacht boos om worden?|Wat is je ultieme troosteten?|Welk liedje zing je hard mee onder de douche?|Wat wilde je vroeger worden?|Wat zou jij meenemen naar een onbewoond eiland?"),
   };
-  SlokkieLang.labels(lists);
+  SlokziLang.labels(lists);
   const pools={};
   window.addEventListener("sl-language",()=>{for(const key of Object.keys(pools))delete pools[key];});
   function prompt(id){
-    if(!pools[id]?.length)pools[id]=shuffle(lists[id].split('|'));
-    return pools[id].pop();
+    const list = pools[id] ??= lists[id].split('|');
+    // Deze korte stapels lopen door na de laatste stemronde.
+    if (!hasUnusedQuestion(id, list)) resetQuestionSession();
+    return drawUnique(id, list);
   }
   const clean=(v,n=130)=>typeof v==='string'?v.trim().slice(0,n):'';
   const field=(hint,n=130)=>`<input class="fp-input" maxlength="${n}" placeholder="${hint}" aria-label="${hint}" autocomplete="off" enterkeyhint="send">`;

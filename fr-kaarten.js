@@ -1,4 +1,4 @@
-SlokkieLang.cards("fr", [
+SlokziLang.cards("fr", [
     "Quelle est l'excuse la plus stupide que tu aies jamais eue pour sortir de quelque chose ?",
     "Quel animal te ressemble le plus quand tu viens de te réveiller ?",
     "Quel est votre plus embarrassant échec autocorrigé jamais?",
@@ -3696,7 +3696,7 @@ SlokkieLang.cards("fr", [
     ["Beignet","Réveillon","Sucre en poudre","Fryer","Raisins"],
     ["Perdu","Route","Carte","Itinéraire","Rechercher"],
     ["Pause","Travail","Repos","Arrête","École"],
-    ["Slokkie","Jeu de boisson","App","Amis","Jouer"],
+    ["Slokzi","Jeu de boisson","App","Amis","Jouer"],
     ["Alkmaar","Fromage","Usine","Vélo","Tulipe"],
     ["Queen","Couronne","Guitare","Stade","Microphone"],
     ["Sahara","Sable","Camel","Chaleur","Dune"],

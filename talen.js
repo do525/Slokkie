@@ -1,16 +1,25 @@
 // Dutch is the source language. Only app-owned labels are bound at startup.
 // Names, custom cards, chatty answers and HTML received from a host are never scanned.
-const SlokkieLang = (() => {
+const SlokziLang = (() => {
   const names = {nl:'Nederlands', en:'English', de:'Deutsch', fr:'Français', es:'Español'};
   const titles = {nl:'Taal', en:'Language', de:'Sprache', fr:'Langue', es:'Idioma'};
   const packs = {nl:{ui:{}}};
-  const key = 'slokkie.language';
+  const key = 'slokzi.language';
   const params = new URLSearchParams(location.search);
   const bindings = [];
   const controls = [];
   const valid = code => Object.hasOwn(names, code);
   let current = 'nl', preferred = 'nl';
   try {
+    // Import preferences once on an existing installation. Leave the old app's values intact.
+    if (!localStorage.getItem('slokzi.imported.v1')) {
+      for (const old of Object.keys(localStorage)) {
+        if (!/^slokkie(?:\.language$|\.favorieten\.v1$|-kart-)/.test(old)) continue;
+        const next = old.replace(/^slokkie/, 'slokzi');
+        if (localStorage.getItem(next) === null) localStorage.setItem(next, localStorage.getItem(old));
+      }
+      localStorage.setItem('slokzi.imported.v1', '1');
+    }
     const saved = localStorage.getItem(key);
     if (valid(saved)) preferred = saved;
   } catch {}
@@ -33,8 +42,8 @@ const SlokkieLang = (() => {
     }
     return pack.vmr;
   }
-  function message(source) {
-    const ui = packs[current].ui;
+  function message(source,code=current) {
+    const ui = packs[code].ui;
     return Object.hasOwn(ui, source) ? ui[source] : source;
   }
   function format(source, args, html) {
@@ -47,24 +56,24 @@ const SlokkieLang = (() => {
     const source = original.trim().replace(/[ \t\u00a0]+/g, ' ');
     if (!Object.hasOwn(packs.en.ui,source)) return;
     const prefix = original.match(/^\s*/)[0], suffix = original.match(/\s*$/)[0];
-    bindings.push(() => set(prefix + message(source) + suffix));
+    bindings.push(code => set(prefix + message(source,code) + suffix));
   }
   function labels(object) {
     for (const [k,v] of Object.entries(object)) {
       if (typeof v === 'string') bind(v, text => {object[k] = text;});
     }
   }
-  function bindPage() {
-    bind(document.title, value => {document.title = value;});
-    const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  function bindPage(root) {
+    const skip = '.sl-language,#carousel-track,#game-stage' + (root===document.body?',#splash-screen':'');
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.parentElement.closest('script,style,noscript,svg,select,.sl-language,#carousel-track,#game-stage')) continue;
+      if (node.parentElement.closest('script,style,noscript,svg,select,'+skip)) continue;
       bind(node.data, value => {node.data = value;});
     }
     for (const attr of ['aria-label','title','placeholder','alt']) {
-      document.querySelectorAll('['+attr+']').forEach(el => {
-        if (!el.closest('.sl-language,#carousel-track,#game-stage')) {
+      root.querySelectorAll('['+attr+']').forEach(el => {
+        if (!el.closest(skip)) {
           bind(el.getAttribute(attr), value => el.setAttribute(attr,value));
         }
       });
@@ -94,23 +103,33 @@ const SlokkieLang = (() => {
       if (saved) url.searchParams.delete('lang');
       else url.searchParams.set('lang',preferred);
       try { history.replaceState(history.state,'',url); } catch {}
-      apply(preferred);
+      if(loaded)apply(preferred);
+      else translateLabels(preferred);
     };
     return label;
   }
-  function apply(code) {
-    if (!valid(code) || !packs[code]) return;
-    const previous = current;
-    const game = typeof VMR_POOL !== 'undefined';
-    // During a room session, the host owns all player names.
-    current = code;
+  let loaded=false;
+  const initial=()=>params.has('r') ? (valid(requested) ? requested : 'nl') : preferred;
+  function start() {
+    const screen=document.getElementById('splash-screen');
+    screen.prepend(selector('start-language'));
+    bindPage(screen);
+    translateLabels(initial());
+  }
+  function translateLabels(code) {
     document.documentElement.lang = code;
-    bindings.forEach(update => update());
+    bindings.forEach(update => update(code));
     for (const select of controls) {
       select.value = code;
       select.setAttribute('aria-label',titles[code]);
     }
-    if (!game) return;
+  }
+  function apply(code) {
+    if (!valid(code) || !packs[code]) return;
+    const previous = current;
+    current = code;
+    translateLabels(code);
+    if (typeof VMR_POOL === 'undefined') return;
     const pack = packs[code];
     Object.assign(VMR_POOL,deck(pack));
     Object.assign(DATA_POOLS,pack.pools);
@@ -139,16 +158,17 @@ const SlokkieLang = (() => {
       packs.nl.pools = {...DATA_POOLS};
       [...GAMES,...VMR_CATEGORIES,...GOK_PAARDEN,GOKSPELLEN.paardenrace,Spotlight.tips,
         ...Circuits.types,...Circuits.tracks].forEach(labels);
-      document.getElementById('splash-screen').prepend(selector('start-language'));
     }
-    bindPage();
-    apply(params.has('r') ? (valid(requested) ? requested : 'nl') : preferred);
+    bind(document.title, value => {document.title = value;});
+    bindPage(document.body);
+    loaded=true;
+    apply(initial());
   }
-  return {register,cards,init,labels,selector,format,get current(){return current;},
+  return {register,cards,start,init,labels,selector,format,get current(){return current;},
     follow(code){ if (code !== current && valid(code)) apply(code); },
     restore(){ if (current !== preferred) apply(preferred); },
     lock(active){ controls.forEach(select=>{select.disabled=active;}); }
   };
 })();
-function slText(source,...args) {return SlokkieLang.format(source,args,false);}
-function slHtml(source,...args) {return SlokkieLang.format(source,args,true);}
+function slText(source,...args) {return SlokziLang.format(source,args,false);}
+function slHtml(source,...args) {return SlokziLang.format(source,args,true);}

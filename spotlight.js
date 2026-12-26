@@ -118,8 +118,6 @@ window.Spotlight=(()=>{
     dialog.showModal();
   }
   function install(){
-    document.body.classList.add('spotlight');
-    document.querySelector('.ready-art').innerHTML=`<div><img class="slokkie-mark" src="assets/slokkie.svg" alt=""></div><i>${art('kingsen')}</i><i>${art('bussen')}</i><i>${art('krokodil')}</i>`;
     const setup=$('setup-screen'), scroll=setup.querySelector('.setup-scroll'), hero=scroll.querySelector('.setup-header');
     hero.querySelector('#setup-title').insertAdjacentHTML('beforebegin','<div id="sp-badge"></div>');
     const panel=document.createElement('div');

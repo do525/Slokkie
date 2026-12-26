@@ -12,7 +12,7 @@ function renderPlayingCardHtml(card) {
 }
 
 function createDeck52(excludeAces = false) {
-  const ranks = {nl:'BVK', en:'JQK', de:'BDK', fr:'VDR', es:'JQK'}[SlokkieLang.current];
+  const ranks = {nl:'BVK', en:'JQK', de:'BDK', fr:'VDR', es:'JQK'}[SlokziLang.current];
   const suits = [
     { id: 'H', sym: '♥', color: 'red', name: slText("Harten") },
     { id: 'D', sym: '♦', color: 'red', name: slText("Ruiten") },

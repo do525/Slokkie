@@ -1,4 +1,4 @@
-SlokkieLang.cards("de", [
+SlokziLang.cards("de", [
     "Was ist die dümmste Ausrede, die du jemals benutzt hast, um aus etwas herauszukommen?",
     "Welches Tier sieht dir am ähnlichsten aus, als du gerade aufgewacht bist?",
     "Was ist dein peinlichster Autokorrektfehler aller Zeiten?",
@@ -3696,7 +3696,7 @@ SlokkieLang.cards("de", [
     ["Schmalzgebäck","Silvester","Zuckerpulver","Fritteusen","Rosinen"],
     ["verloren","Straße","Karte","Route","Suchen"],
     ["Pause","Arbeit","Ruhezeit","Stoppen","Schule"],
-    ["Slokkie","Trinkspiel","App","Freunde","Spiel"],
+    ["Slokzi","Trinkspiel","App","Freunde","Spiel"],
     ["Alkmaar","Käse","Mühle","Fahrrad","Tulpe"],
     ["Queen","Krone","Gitarre","Stadion","Mikrofon"],
     ["Sahara","Sand","Kamm","Wärme","Dune"],

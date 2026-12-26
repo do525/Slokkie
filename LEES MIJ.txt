@@ -1,16 +1,20 @@
-SLOKKIE  •  18+
+SLOKZI  •  18+
 
 TAAL KIEZEN
 
-Kies via de wereldbol op het startscherm Nederlands, English, Deutsch, Français of Español. Je kunt dit ook wijzigen via de instellingen rechtsboven in het spelmenu. Slokkie onthoudt je keuze op dit apparaat.
+Kies via de wereldbol op het startscherm Nederlands, English, Deutsch, Français of Español. Je kunt dit ook wijzigen via de instellingen rechtsboven in het spelmenu. Slokzi onthoudt je keuze op dit apparaat.
 
 Kies de taal voordat je een kamer aanmaakt. De andere telefoons volgen de taal van de spelleider en krijgen bij vertrek hun eigen taal terug. Eigen vragen en antwoorden blijven zoals je ze invoert.
 
-SAMEN OP JE TELEFOONS
+SAMEN OP GITHUB PAGES
 
-1. Pak de hele zip uit. Dubbelklik op START SLOKKIE.cmd.
+Open de gepubliceerde Slokzi-site via https. Kies ‘Kies een spel’, ‘QR koppelen’ en ‘Kamer aanmaken’. Houd dit tabblad open. Gasten scannen de QR-code of kiezen ‘Meedoen met code’ op dezelfde site. Via Firebase kun je ook met verschillende internetverbindingen meedoen. Na herladen maak je een nieuwe kamer.
+
+SAMEN OP JE EIGEN WIFI
+
+1. Pak de hele zip uit. Dubbelklik op START SLOKZI.cmd.
 2. Laat het venster met het webadres open. Gebruik op alle apparaten dezelfde vertrouwde wifi.
-3. Kies in Slokkie ‘Kies een spel’ en dan het QR-icoontje rechtsboven.
+3. Kies in Slokzi ‘Kies een spel’ en dan het QR-icoontje rechtsboven.
 4. Kies je naam en of je meespeelt. Tik op ‘Kamer aanmaken’.
 5. Laat je vrienden de QR-code scannen met de camera van hun telefoon. Ze kiezen een bijnaam en icoon. Meekijken kan ook.
 6. Lukt scannen niet? Open op die telefoon het volledige webadres uit het venster op de pc. Kies ‘Meedoen met code’ en vul de zes tekens in.
@@ -21,7 +25,7 @@ De kamercode werkt alleen op dezelfde server. Houd het scherm van de spelleider 
 
 OP ÉÉN SCHERM
 
-Dubbelklik op Slokkie.html. De map Slokkie moet ernaast blijven staan.
+Dubbelklik op Slokzi.html. De map Slokzi moet ernaast blijven staan.
 Pas spelernamen aan via het spelersicoon. Bij No Drink and Drive kun je tegen computerrijders oefenen.
 Speel met wat je lekker vindt. Alcoholvrij spelen en passen kan altijd. In de kartrace is het glas virtueel.
 

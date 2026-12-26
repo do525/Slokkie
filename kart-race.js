@@ -3,9 +3,9 @@
   const {tracks,types,LAPS,grid,ordered,clamp,tick}=Circuits;
   const {paint,preview,asset}=KartArt;
   const saved=(key,fallback=0)=>{
-    try{return localStorage.getItem('slokkie-kart-'+key)??fallback;}catch{return fallback;}
+    try{return localStorage.getItem('slokzi-kart-'+key)??fallback;}catch{return fallback;}
   };
-  const save=(key,value)=>{try{localStorage.setItem('slokkie-kart-'+key,value);}catch{}};
+  const save=(key,value)=>{try{localStorage.setItem('slokzi-kart-'+key,value);}catch{}};
   const valid=(n,max,fallback=0)=>Number.isInteger(n)&&n>=0&&n<max?n:fallback;
   const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const time=s=>{
@@ -13,7 +13,7 @@
     return Math.floor(cs/6000)+':'+(cs%6000/100).toFixed(2).padStart(5,'0');
   };
   const names=[slText("Leeuw"),slText("Vos"),slText("Panda"),slText("Kikker"),slText("Tijger"),slText("Eenhoorn"),slText("Octopus"),slText("Draak"),slText("Wolf"),slText("Koala"),slText("Aap"),slText("Varken"),slText("Koe"),slText("Pinguïn"),slText("Uil"),slText("Haai"),slText("Dino"),slText("Robot"),slText("Spook"),slText("Alien"),slText("Cowboy"),slText("Ninja"),slText("Tovenaar"),slText("Held"),slText("Hond"),slText("Kat"),slText("Hamster"),slText("Konijn"),slText("Beer"),slText("Adelaar")];
-  SlokkieLang.labels(names);
+  SlokziLang.labels(names);
   const head=i=>`<span class="nr-head" aria-hidden="true" style="--face-x:${(i%5)*200/9}%;--face-y:${Math.floor(i/5)*20}%"></span>`;
   const raceId=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
   const write=(el,text)=>{if(el.textContent!==text)el.textContent=text;};

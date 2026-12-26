@@ -2,9 +2,9 @@
 (() => {
   const layout='spotlight',catalog=GAMES,aliases={paardenrace:slText("paardrace"),vraagMaarRaak:slText("vragenkaarten dates flirts wie zou het meest"),rangschik:slText("rangschik de groep"),truthOrDare:slText("waarheid durven doen")},luckIds=[];
   const tags=[['all',slText("Alle spellen")],['fav',slText("Favorieten")],['party',slText("Party"),'krokodil '+VRAAG_SPELLEN.map(g=>g.id).join(' ')],['cards',slText("Kaartspellen"),'vierkant bussen kingsen paardenrace'],['board',slText("Bordspellen"),'ganzenbord'],['arcade',slText("Arcade"),'kartRace krokodil'],['qr',slText("QR-multiplayer"),catalog.map(g=>g.id).join(' ')]];
-  SlokkieLang.labels(aliases);
-  tags.forEach(tag=>SlokkieLang.labels(tag));
-  const key='slokkie.favorieten.v1';
+  SlokziLang.labels(aliases);
+  tags.forEach(tag=>SlokziLang.labels(tag));
+  const key='slokzi.favorieten.v1';
   const favorites=new Set();
   try { for(const id of JSON.parse(localStorage.getItem(key)||'[]')) favorites.add(id==='wieZou'?'vraagMaarRaak':id); } catch {}
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');

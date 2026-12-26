@@ -87,7 +87,7 @@ const DATA_POOLS = {
     ["Oliebol","Oud en nieuw","Poedersuiker","Frituur","Rozijnen"],
     ["Verdwaald","Weg","Kaart","Route","Zoeken"],
     ["Pauze","Werk","Rust","Stoppen","School"],
-    ["Slokkie","Drankspel","App","Vrienden","Spelen"],
+    ["Slokzi","Drankspel","App","Vrienden","Spelen"],
     ["Alkmaar","Kaas","Molen","Fiets","Tulp"],
     ["Queen","Kroon","Gitaar","Stadion","Microfoon"],
     ["Sahara","Zand","Kameel","Hitte","Duin"],
