@@ -1,17 +1,11 @@
 function renderTruthOrDare() {
-  const pool=DATA_POOLS.truthOrDare;
-  const truths = pool.filter(x => x && x.type === 'TRUTH');
-  const dares = pool.filter(x => x && x.type === 'DARE');
   let activeChoice = null; // null = moet nog kiezen tussen TRUTH of DARE
   let currentCard = null;
 
   function pickByType(chosenType) {
-    const subPool = chosenType === 'TRUTH'
-      ? (truths.length ? truths : [{ type: 'TRUTH', text: slText("Wat is het stoutste appje dat je ooit hebt gestuurd?") }])
-      : (dares.length ? dares : [{ type: 'DARE', text: slText("Geef de persoon links van je een compliment van 10 seconden!") }]);
-
-    const poolKey = 'tod_' + chosenType;
-    return drawUnique(poolKey, subPool);
+    if (chosenType === 'DARE') return drawUnique('tod_DARE',DATA_POOLS.truthOrDare);
+    const text=drawUnique('vmr_opbiechten',VMR_POOL.opbiechten);
+    return text && {type:'TRUTH',text};
   }
 
   window.chooseTodType = (chosenType) => {
@@ -385,18 +379,12 @@ window.Festival=(()=>{
 })();
 (() => {
   const {register,btn,esc,person,range,shuffle,finish,render,act}=Festival;
-  const lists={
-    rangschik:slText("Wie overleeft het langst in de jungle?|Wie vertelt de beste grappen?|Wie pakt de grootste koffer voor één nachtje weg?|Wie kent de meeste songteksten?|Wie kan het beste een verrassing geheimhouden?|Wie heeft het meeste geluk?|Wie is de grootste nachtbraker?|Wie maakt de lekkerste snacks?|Wie raakt het snelst verdwaald?|Wie is het meest competitief?|Wie kan het beste onderhandelen?|Wie zou de beste burgemeester zijn?"),
-    wieSchreef:slText("Wat is je vreemdste gewoonte?|Welke bijnaam zou je jezelf geven?|Wat koop je als eerste na het winnen van de loterij?|Wat is je meest nutteloze talent?|Hoe zou jouw autobiografie heten?|Waar zou je vannacht naartoe willen vliegen?|Wat zou je willen kunnen zonder te oefenen?|Waar kun je onverwacht boos om worden?|Wat is je ultieme troosteten?|Welk liedje zing je hard mee onder de douche?|Wat wilde je vroeger worden?|Wat zou jij meenemen naar een onbewoond eiland?"),
-  };
-  SlokziLang.labels(lists);
-  const pools={};
-  window.addEventListener("sl-language",()=>{for(const key of Object.keys(pools))delete pools[key];});
+  // Houd bij wisselen van spel dezelfde stapel en gespeelde kaarten aan.
   function prompt(id){
-    const list = pools[id] ??= lists[id].split('|');
-    // Deze korte stapels lopen door na de laatste stemronde.
-    if (!hasUnusedQuestion(id, list)) resetQuestionSession();
-    return drawUnique(id, list);
+    const theme=id==='rangschik'?'wieZou':'watAls';
+    const list=VMR_POOL[theme], key='vmr_'+theme;
+    if(!hasUnusedQuestion(key,list))resetQuestionSession();
+    return drawUnique(key,list);
   }
   const clean=(v,n=130)=>typeof v==='string'?v.trim().slice(0,n):'';
   const field=(hint,n=130)=>`<input class="fp-input" maxlength="${n}" placeholder="${hint}" aria-label="${hint}" autocomplete="off" enterkeyhint="send">`;

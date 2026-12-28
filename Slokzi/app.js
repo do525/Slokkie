@@ -63,24 +63,23 @@ function markPlayed(memory, id) {
   memory.last = id;
   const parts = memory.rows?.[id];
   if (!parts) return;
-  // Dezelfde zinnen hebben in alle vijf talen een vaste index. Een nieuwe
-  // combinatie van twee bekende zinnen voelt vaak als dezelfde vraag.
+  // De vraagvorm en de onderwerpen hebben in alle talen dezelfde nummers.
   const turn = ++memory.sentences.turn;
-  memory.sentences.seen.set(parts[0], turn);
-  memory.sentences.seen.set(parts.at(-1), turn);
+  for (const tag of parts) memory.sentences.seen.set(tag, turn);
 }
 function questionMemory(poolKey, list) {
   // Het vragenbord bevat een gefilterde versie van dezelfde themastapel.
   const pool = poolKey.replace(/^gb_vmr_/, 'vmr_');
   const lang = SlokziLang.current;
-  const name = 'slokzi.questions.v1.' + lang + '.' + pool;
+  const version = pool.startsWith('vmr_') || pool === 'tod_DARE' ? 'v2' : 'v1';
+  const name = 'slokzi.questions.' + version + '.' + lang + '.' + pool;
   if (playedDecks.has(name)) return playedDecks.get(name);
   const theme = pool.startsWith('vmr_') ? pool.slice(4) : null;
-  const rows = theme && slCardIndex[theme];
+  const rows = theme ? slCardIndex[theme] : pool === 'tod_DARE' ? slDareIndex : null;
   const count = rows?.length ?? list.length;
-  // Grappig, Spicy, Extreem en Diep delen een deel van hun slotvragen.
+  // Een onderwerp kan ook in een ander thema voorkomen.
   if (!sentenceHistory.has(lang)) sentenceHistory.set(lang, {seen:new Map(), turn:0});
-  const memory = {name, rows, count, played:new Set(), sentences:sentenceHistory.get(lang), cycleStart:0, last:-1};
+  const memory = {name, rows, count, played:new Set(), sentences:sentenceHistory.get(lang), last:-1};
   try {
     const saved = JSON.parse(localStorage.getItem(name));
     if (Array.isArray(saved) && saved.length <= count) {
@@ -100,23 +99,20 @@ function remainingQuestions(poolKey, list) {
     const original = poolKey.startsWith('gb_vmr_') ? VMR_POOL[poolKey.slice('gb_vmr_'.length)] : null;
     const ids = original && new Map(original.map((item, i) => [item, i]));
     const cards = [];
-    const copies = new Map();
     list.forEach((item, index) => {
       const key = questionIdentity(item);
       if (!key || questionHistory.has(key)) return;
       const id = ids ? ids.get(item) : index;
       const parts = memory.rows?.[id];
-      const last = parts?.at(-1);
-      if (last != null) copies.set(last, (copies.get(last) || 0) + 1);
       const words = key.split(' ');
-      cards.push({index, id, key, first:parts?.[0], last,
-        start:words.slice(0, 5).join(' '), end:words.slice(-5).join(' ')});
+      cards.push({index, id, key, stem:parts?.[0], topics:parts?.slice(1,-1) || [],
+        start:words.slice(0, 3).join(' '), end:words.slice(-3).join(' ')});
     });
     for (let i = cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
-    deck = {list, size:list.length, cards, memory, copies, ids};
+    deck = {list, size:list.length, cards, memory, ids};
     questionDecks.set(poolKey, deck);
   }
   // Eén kaart kan zowel bij een vraagvak als bij een spicy vak horen.
@@ -131,32 +127,28 @@ function drawUnique(poolKey, list) {
   if (state.questionGameEnded || !Array.isArray(list)) return null;
   const cards = remainingQuestions(poolKey, list);
   if (!cards.length) return null;
-  const {memory, copies, ids} = questionDecks.get(poolKey);
+  const {memory, ids} = questionDecks.get(poolKey);
   const {played, sentences:{seen, turn}} = memory;
   // Pas na de laatste beschikbare kaart een nieuwe cyclus beginnen. Laat
   // de overige thema's en de kaarten van het huidige potje met rust.
   if (!cards.some(c => !played.has(c.id) && !questionHistory.has(c.key))) {
     if (ids) list.forEach(item => played.delete(ids.get(item)));
     else played.clear();
-    memory.cycleStart = turn;
   }
   const starts = new Set(recentPrompts.map(c => c.start));
   const ends = new Set(recentPrompts.map(c => c.end));
-  const recentQuestions = new Set(recentPrompts.map(c => c.last));
   let chosen = -1, bestRank = Infinity, bestGap = -1;
   for (let i = cards.length - 1; i >= 0; i--) {
     const card = cards[i];
     if (played.has(card.id) || questionHistory.has(card.key)) continue;
-    // Eerst nieuwe situaties én slotvragen. Ook tussen thema's dezelfde
-    // vraagvorm liever niet direct opnieuw tonen.
-    const lastUse = Math.max(seen.get(card.first) || 0, seen.get(card.last) || 0);
-    const recency = lastUse > memory.cycleStart ? lastUse : 0;
-    const similar = starts.has(card.start) || ends.has(card.end) ||
-      (card.last != null && recentQuestions.has(card.last));
-    const rank = card.id === memory.last ? 4 : Number(recency > 0) * 2 + Number(similar);
-    // Veelgebruikte slotvragen eerder spreiden, zodat ze niet allemaal
-    // overblijven voor de laatste beurten. Bij gelijke stand beslist de shuffle.
-    const gap = (turn + 1 - recency) * (copies.get(card.last) || 1);
+    // Spreid varianten van dezelfde vraag en ook de twee kanten van een dilemma.
+    // Bij een bijna lege stapel wint de minst recente variant.
+    const formAge = turn - (seen.get(card.stem) ?? -Infinity);
+    let topicAge = Infinity;
+    for (const topic of card.topics) topicAge = Math.min(topicAge, turn - (seen.get(topic) ?? -Infinity));
+    const similar = starts.has(card.start) || ends.has(card.end);
+    const rank = card.id === memory.last ? 8 : Number(formAge < 30)*4 + Number(topicAge < 12)*2 + Number(similar);
+    const gap = Math.min(formAge, topicAge);
     if (rank < bestRank || (rank === bestRank && gap > bestGap)) {
       chosen = i;
       bestRank = rank;
@@ -166,7 +158,6 @@ function drawUnique(poolKey, list) {
   }
   if (chosen < 0) return null;
   const [card] = cards.splice(chosen, 1);
-  if (card.last != null) copies.set(card.last, copies.get(card.last) - 1);
   questionHistory.add(card.key);
   markPlayed(memory, card.id);
   try {

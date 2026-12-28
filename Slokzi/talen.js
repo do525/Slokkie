@@ -28,8 +28,7 @@ const SlokziLang = (() => {
   function register(code, ui) {
     packs[code] = {ui};
   }
-  // The same situations and follow-up questions recur on many cards. Store each
-  // sentence once per language and assemble the deck only when first selected.
+  // Eén complete vraag per kaart. Alleen de laatste index verwijst naar de tekst.
   function cards(code, sentences, pools) {
     Object.assign(packs[code], {sentences, pools});
   }
@@ -37,7 +36,7 @@ const SlokziLang = (() => {
     if (!pack.vmr) {
       pack.vmr = {};
       for (const [theme,rows] of Object.entries(slCardIndex)) {
-        pack.vmr[theme] = rows.map(row => row.map(i=>pack.sentences[i]).join(' '));
+        pack.vmr[theme] = rows.map(row => pack.sentences[row.at(-1)]);
       }
     }
     return pack.vmr;
