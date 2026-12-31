@@ -437,7 +437,8 @@ body:has(#hub-screen.active[data-menu]) { padding:0; background:#0e0e1e }
 }
 @media(max-height:570px) and (orientation:landscape) {
   #hub-screen[data-menu=spotlight] {
-    & .menu-head { padding-block:6px }
+    --pad:max(3.6vw,env(safe-area-inset-left),env(safe-area-inset-right));
+    & .menu-head { padding-block:max(6px,env(safe-area-inset-top)) 6px }
     & #on-stage { padding:10px; column-gap:3%; grid-template-columns:43% 54% }
     & .star-art { width:min(30vw,47dvh) }
     & .show-label { font-size:.69rem }

@@ -1088,6 +1088,10 @@ function initKrokodil(roomMirror = false) {
   renderer.setPixelRatio(window.roomEngine?.connected
     ? Math.min(window.devicePixelRatio || 1, 1.35)
     : Math.min(window.devicePixelRatio || 1, 2));
+  // WebKit kan de vis na een draai onzichtbaar maken als de WebGL-buffer
+  // van formaat verandert. Op een aanraakscherm schalen CSS en de camera
+  // mee met het speelveld, terwijl de buffer van de ronde behouden blijft.
+  const fixedFishBuffer = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
   renderer.setSize(W, H, false);
 
   // Warme studio-belichting voor de glanzende oranje speelgoedvis.
@@ -1439,7 +1443,8 @@ function initKrokodil(roomMirror = false) {
     const width = wrap.clientWidth, height = wrap.clientHeight;
     if (width > 0 && height > 0 && (width !== renderWidth || height !== renderHeight)) {
       renderWidth = width; renderHeight = height; camera.aspect = width / height;
-      camera.updateProjectionMatrix(); renderer.setSize(width, height, false);
+      camera.updateProjectionMatrix();
+      if (!fixedFishBuffer) renderer.setSize(width, height, false);
     }
     if (snapped) targetJawRot = -0.02;
     upperHeadPivot.rotation.x += (targetJawRot - upperHeadPivot.rotation.x) * 0.25;

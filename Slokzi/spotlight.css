@@ -304,7 +304,9 @@
   .spotlight #game-screen[data-game=impostor] .up-private-card:has(button[onclick="upgradePeek()"])>b { display:none }
 }
 @media(max-width:1049px),(max-height:574px) {
-  .spotlight #game-screen { --x:15%; --y:4%; padding-inline:max(12px,3vw) }
+  .spotlight #game-screen { --x:15%; --y:4%;
+    padding-left:max(12px,3vw,env(safe-area-inset-left));
+    padding-right:max(12px,3vw,env(safe-area-inset-right)) }
   .spotlight #game-screen .top-bar { max-width:820px; gap:9px }
   .spotlight #game-screen .top-actions { max-width:62% }
   .spotlight #game-screen .sp-tag { font-size:.72rem }
@@ -369,9 +371,9 @@
   .spotlight #setup-screen>.top-bar .brand-mini { font-size:.8rem }
 }
 @media(max-height:700px) {
-  .spotlight #game-screen { padding-block:8px }
+  .spotlight #game-screen { padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom)) }
   .spotlight #game-screen .top-bar { margin-bottom:6px }
-  .spotlight #setup-screen { gap:9px 5%; padding-block:10px }
+  .spotlight #setup-screen { gap:9px 5%; padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom)) }
   .spotlight #setup-screen #setup-art { width:min(24vw,27dvh) }
   .sp-settings { padding:12px; gap:9px }
   .spotlight .setup-scroll { gap:10px }
@@ -397,7 +399,9 @@
   .spotlight .ready-actions button { max-width:41vw; min-height:38px!important }
   .spotlight #setup-screen {
     --x:22%; --y:46%; display:grid; grid-template-columns:37% minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
-    gap:6px 4%; padding:6px 13px 10px;
+    gap:6px 4%;
+    padding:max(6px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right))
+            max(10px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));
   }
   .spotlight #setup-screen .setup-header,.spotlight #setup-screen:has(.simple-setup) .setup-header { flex-direction:column; text-align:center; gap:6px; padding:0; align-self:center }
   .spotlight #setup-screen #setup-art,.spotlight #setup-screen:has(.simple-setup) #setup-art { width:min(17vw,29dvh) }
@@ -405,7 +409,15 @@
   .spotlight #setup-screen #setup-sub { font-size:.81rem!important }
   .spotlight #setup-screen .fp-setup-info { display:none }
   .spotlight #game-screen .top-bar { margin-bottom:4px }
-  .spotlight #game-screen { padding-block:5px }
+  .spotlight #game-screen { padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom)) }
+  /* Eén rij houdt op een gedraaide telefoon ruimte over voor de finish. */
+  @media(min-width:560px){
+    .spotlight #game-screen>.top-bar:has(#game-back-btn) {flex-wrap:nowrap}
+    .spotlight #game-screen>.top-bar .top-actions:has(#buddy-btn) {flex:0 0 auto;max-width:60%;justify-content:flex-end}
+    .spotlight #game-screen #game-stage .goose-board-frame {
+      min-height:clamp(128px,calc(100dvh - 163px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),196px);
+    }
+  }
   #sp-emblem { display:none }
   .sp-settings { align-self:center; padding:8px 12px 11px }
   .sp-settings .sp-avatar { width:32px }

@@ -79,6 +79,8 @@ window.Spotlight=(()=>{
     const stage=$('game-stage');
     $('sp-tools').hidePopover();
     if(!game&&!setup)return;
+    // De extra knop van het bord mag bij het volgende spel geen rij reserveren.
+    if(game&&g.id!=='ganzenbord')$('buddy-btn').style.display='none';
     const screen=$(id);
     screen.dataset.game=g.id;
     screen.style.setProperty('--beam',color(g.id));

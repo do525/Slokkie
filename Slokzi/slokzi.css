@@ -1,15 +1,6 @@
 /* Eén startscherm. Alleen de achtergrond is al zichtbaar tijdens het inladen. */
 .loading-art #splash-screen > :not(noscript),
 #splash-screen:not(.active), #splash-screen.active ~ .screen { visibility:hidden }
-.spotlight #splash-screen{
-  --beam:#974bff; isolation:isolate; transition:none;
-  background:radial-gradient(ellipse 66% 80% at var(--x) var(--y),#dd97ff,#a447f4 12%,#6021aa 36%,#2c174f 65%,#110e23);
-}
-.spotlight #splash-screen::before{
-  background:repeating-conic-gradient(from 6deg at var(--x) var(--y),#e2cbff3b 0deg,transparent 9deg 20deg,#f096ff24 24deg 25deg,transparent 25deg 29deg);
-}
-.spotlight #splash-screen .ready-title strong{font-weight:1000;color:#ffe363;text-shadow:0 .04em #e9801d,0 .08em #a12565,0 .11em #330e4c}
-.spotlight #splash-screen #ready-play{background:linear-gradient(175deg,#65ffe5,#23dfd3);box-shadow:0 5px #087c99,0 8px #160c2a66;color:#131137}
 #vraag-keuze{order:-2;flex:none;min-width:0}
 #vraag-keuze[hidden]{display:none}
 #vraag-keuze h2{margin:0 0 9px}
@@ -89,3 +80,510 @@
 #mix-dialog::backdrop{background:#100621bb}
 #mix-dialog ul{padding-left:22px}
 #mix-dialog button{width:100%}
+
+/* Tekeningen */
+.spotlight {
+  --vilt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E\
+    %3Cpath fill='%23fff3cd' stroke='%23102d3a' stroke-width='5' stroke-linejoin='round' d='M250 486Q272.2 504 291 482.4Q316 496.3 330.7 471.8Q357.8 481.1 368 454.4Q396.3 458.9 401.7 430.8Q430.3 430.3 430.8 401.7Q458.9 396.3 454.4 368Q481.1 357.8 471.8 330.7Q496.3 316 482.4 291Q504 272.2 486 250Q504 227.8 482.4 209Q496.3 184 471.8 169.3Q481.1 142.2 454.4 132Q458.9 103.7 430.8 98.3Q430.3 69.7 401.7 69.2Q396.3 41.1 368 45.6Q357.8 18.9 330.7 28.2Q316 3.7 291 17.6Q272.2 -4 250 14Q227.8 -4 209 17.6Q184 3.7 169.3 28.2Q142.2 18.9 132 45.6Q103.7 41.1 98.3 69.2Q69.7 69.7 69.2 98.3Q41.1 103.7 45.6 132Q18.9 142.2 28.2 169.3Q3.7 184 17.6 209Q-4 227.8 14 250Q-4 272.2 17.6 291Q3.7 316 28.2 330.7Q18.9 357.8 45.6 368Q41.1 396.3 69.2 401.7Q69.7 430.3 98.3 430.8Q103.7 458.9 132 454.4Q142.2 481.1 169.3 471.8Q184 496.3 209 482.4Q227.8 504 250 486Z'/%3E\
+    %3Ccircle cx='250' cy='250' r='224' fill='%23ff6249' stroke='%231b303a' stroke-width='3'/%3E\
+    %3Ccircle cx='250' cy='250' r='196' fill='%23ffda59' stroke='%23fff4cc' stroke-width='7'/%3E\
+    %3Ccircle cx='250' cy='250' r='187' stroke='%23152e3b' fill='none' stroke-width='3'/%3E\
+    %3Ccircle cx='250' cy='250' r='178' stroke='%23ec8531' fill='none' stroke-dasharray='3 7' stroke-width='4'/%3E\
+    %3Cdefs%3E%3Cg id='pip' fill='%23fff4cf'%3E\
+    %3Cpath d='M250 29q2 8 11 10-9 3-11 11-2-9-11-11 9-2 11-10'/%3E\
+    %3Cpath d='M270 39q32 1 67 15-1 6-5 5-30-13-61-14z'/%3E\
+    %3C/g%3E%3C/defs%3E\
+    %3Cg transform='rotate(0 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(30 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(60 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(90 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(120 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(150 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(180 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(210 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(240 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(270 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(300 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cg transform='rotate(330 250 250)'%3E%3Cuse href='%23pip'/%3E%3C/g%3E\
+    %3Cpath d='M127 162q-20 23-26 56m27-29-12 30m261 125q24-28 25-53m-22 25 6-18' fill='none' stroke='%23fff2b0' stroke-linecap='round' stroke-width='6'/%3E\
+    %3C/svg%3E");
+  --aas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 235'%3E\
+    %3Cg stroke='%23122e39' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E\
+    %3Cg transform='translate(6 68) rotate(-23)'%3E\
+    %3Crect x='2' y='5' width='116' height='164' rx='12' fill='%23102d3a'/%3E\
+    %3Crect width='116' height='164' rx='12' fill='%23fff6d8'/%3E\
+    %3Cpath d='M14 39 22 14l9 25m-13-8h10' stroke-width='5.5' fill='none'/%3E\
+    %3Cpath stroke='none' fill='%23112d3a' d='M22 44Q5 60 14 63T21 60l-3 8h9l-3-9q5 9 10 2t-12-17'/%3E\
+    %3C/g%3E\
+    %3Cg transform='translate(71 25) rotate(-5)'%3E\
+    %3Crect x='2' y='5' width='120' height='170' rx='13' fill='%23122e39'/%3E\
+    %3Crect width='120' height='170' rx='13' fill='%23fff8d9'/%3E\
+    %3Cpath d='M15 37 23 13l9 25m-13-8h10' stroke='%23f44344' stroke-width='6' fill='none'/%3E\
+    %3Cpath fill='%23f44344' stroke='none' d='M23 49C14 37 5 50 23 63 42 49 32 37 23 49M60 75C43 48 10 81 60 115 110 81 79 48 60 75'/%3E\
+    %3C/g%3E%3C/g%3E\
+    %3C/svg%3E");
+  --limoen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 140'%3E\
+    %3Cg stroke='%23142d39' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'%3E\
+    %3Cpath fill='%2316b38d' d='M100 92Q103 15 162 12q-1 62-62 80'/%3E\
+    %3Cpath fill='none' d='m105 81 34-44m-11 14 1-13'/%3E\
+    %3Cpath fill='%23ffd435' d='M9 35Q-5 89 47 119c48 29 99-1 112-28L11 29Z'/%3E\
+    %3Cpath fill='%23fff2a1' d='M10 28q-6 55 42 81t107-18z'/%3E\
+    %3Cpath fill='%23ffb72c' stroke='none' d='m20 39 53 21-48 12q-8-13-5-33m9 40 47-13-18 34Q38 93 29 79m37 24 18-34 25 35q-22 7-43-1m50-3L92 70l50 21-26 9'/%3E\
+    %3Cpath fill='none' stroke='%23fff8ca' d='m40 56 6 1m1 27 3-3m35 11 1 3'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --zon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 167'%3E\
+    %3Cg stroke='%23ffdf4c' stroke-width='5.5' stroke-linecap='round' fill='none'%3E\
+    %3Cpath d='m33 18 10 15M67 6l4 15m30-13-5 14m37 1-13 12m34 14-17 8m25 24-19-1m13 34-18-8m-4 35-11-14m-19 31-4-16m-26 18 2-17m-34 8 9-15m-34-5 14-13m-25-14 16-6M6 69l14 3M13 40l14 8'/%3E\
+    %3C/g%3E\
+    %3Cg stroke='%23122d39' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='rotate(13 81 82)'%3E\
+    %3Cpath fill='%23ffda35' d='M76 30c32-5 57 16 59 48s-20 56-48 57C17 138 9 39 76 30Z'/%3E\
+    %3Cpath fill='%23102d3a' d='M25 67q24-4 49 1-3 22-21 22-17-1-20-22m50-1q17-3 44-1-6 27-24 23-13 0-17-22M74 71l11-1'/%3E\
+    %3Cpath fill='none' stroke='%23fffbd7' stroke-width='4' d='m53 72-7 8m16-7-6 7m50-9-6 8m16-7-6 7'/%3E\
+    %3Cpath fill='none' d='M60 104q22 22 44-2m-48 6 8-8m35-2 10 7'/%3E\
+    %3Cpath stroke='%23ff7053' d='m43 100 8-1m61-2h10'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --kras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 43'%3E\
+    %3Cpath fill='%23ff7751' d='M2 32Q191-5 416 6l11 6q-18 3-32 4Q225 8 9 40Z'/%3E%3Cpath fill='%23ff7751' d='M111 41Q239 11 389 19l10 5q-134 0-288 17Z'/%3E\
+    %3C/svg%3E");
+  --lijnen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 560'%3E\
+    %3Cg fill='none' stroke='%23fff0bd' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E\
+    %3Cpath d='m54 316-39 9m47 13-27 21m32-5-9 17M555 113l20-29m-3 47 40-20m-27 42 23-2M17 418q14 55 58 47c42-7 21-40-7-28-37 16 12 70 84 47m-25-10 26 9-12 21'/%3E\
+    %3Cpath d='M494 446q2 19 21 24-19 6-20 26-3-21-19-26 16-5 18-24M240 16l7 19m-32-3 12 12M93 223q2 16 13 18-12 4-14 17-2-14-13-18 11-2 14-17'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --kring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E\
+    %3Cg stroke='%23002d32' fill='none' stroke-linecap='round'%3E\
+    %3Cpath stroke-width='8' opacity='.27' d='M56 58C153-38 308 61 264 202 241 282 130 300 67 244M47 227q-41-61-8-140'/%3E\
+    %3Cpath stroke-width='3' opacity='.38' d='M220 39C146-11 34 31 16 127m0 53c24 111 164 141 240 48m18-35 3-10M87 49q46-25 98-10'/%3E\
+    %3Cpath stroke-width='3' opacity='.18' d='M252 78q50 86-24 152M46 190q10 44 66 64'/%3E\
+    %3Cpath stroke='%23bafbd5' opacity='.22' stroke-width='3' d='M16 114q19-88 132-99m-34 265q69 17 130-37'/%3E\
+    %3C/g%3E%3Cg fill='%23002d32' opacity='.25'%3E%3Ccircle r='13' cx='39' cy='254'/%3E%3Ccircle r='5' cx='18' cy='244'/%3E%3Ccircle r='5' cx='214' cy='275'/%3E%3Ccircle r='8' cx='267' cy='38'/%3E%3Ccircle r='3' cx='272' cy='53'/%3E%3C/g%3E\
+    %3C/svg%3E");
+  --ruit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 320'%3E\
+    %3Cdefs%3E%3Cpattern id='ruit' width='46' height='46' patternUnits='userSpaceOnUse' patternTransform='rotate(-23)'%3E\
+    %3Crect width='46' height='46' fill='%23fff3cd'/%3E%3Cg fill='%23f3413e' opacity='.95'%3E%3Cpath opacity='.6' d='M0 0h23v46H0z'/%3E%3Cpath opacity='.64' d='M0 0h46v23H0z'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E\
+    %3Cpath d='M-20 134 201 36q15-9 22 5l128 300H-20' fill='%23002432' opacity='.4'/%3E\
+    %3Cpath d='M-20 110 190 20q15-9 22 5l128 320H-20' fill='url(%23ruit)' stroke='%23142d39' stroke-width='4'/%3E\
+    %3Cpath d='M-6 114 199 28l123 300' fill='none' stroke='%23fff9e6' stroke-dasharray='6 5' stroke-width='3'/%3E\
+    %3C/svg%3E");
+  --palm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 380'%3E\
+    %3Cpath fill='%23002d31' fill-opacity='.26' d='M0 0h429C332 8 274 30 242 46q74-20 176-8-94 32-220 25l-26 13q97-17 223 39-132-8-248-26l-38 24q88-15 225 66-116-24-205-52 57 23 119 92-95-44-146-88l-30 27q95 42 129 116-89-74-140-103l-21 25q61 40 95 129-75-73-106-115L0 258v-40q23-29 34-36Q21 116 0 110v-45q47 40 45 100l21-23Q64 68 14 24 74 53 73 137l23-18Q93 51 59 14q48 31 49 95l29-21Q125 19 96 7q41 14 52 75l31-19q-4-36-26-55 27 9 37 50c30-18 92-42 130-49L0 14Z'/%3E\
+    %3C/svg%3E");
+  --turven:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 98'%3E\
+    %3Cpath fill='none' stroke='%23ffedbc' stroke-opacity='.77' stroke-linecap='round' stroke-width='6' d='M21 21q6 47 5 61M43 14l5 63m18-65-1 59M84 9l2 58M9 74l96-57'/%3E\
+    %3C/svg%3E");
+  --vezel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 155 132'%3E\
+    %3Cpath fill='none' stroke-width='1.5' stroke='%23022933' opacity='.26' d='M12 5h2m29 7 3 1m21 21 3 1m-2 17 1 1m16 47h4m-24 22h2M4 54l2 3m105 11h2m5-4v1M1 88h4m-1 26 6-1m52-43-1 2m26-16 2-1m18-34-1 3m23 74v2m-31-8h2m14 23 2-1m-77-5h1m-11-68h5m8 31h1m89-20h1m14 48h2m-9-67h3'/%3E\
+    %3Cpath fill='none' stroke='%23ffeabe' opacity='.35' d='M10 24h4m-2 30v2m40-4h3m8-47h2m10 78h5m54-63h4m-19 9 1 2m-31 6h2m13 34h6m-43 43 2 1m64 6h4m-34-33 1 1m36-11v1m-86 18h3m-32-37 1-2m-12 38h3m23-1h4m-15 26 3 1m49 4h3'/%3E\
+    %3C/svg%3E");
+  --liefde:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cpath d='M37 28C3-9-13 43 37 75 84 39 69-9 37 28Z' fill='%23ffb5a4' transform='translate(7 5) rotate(-17 42 46) scale(.86)'/%3E\
+    %3Cpath d='M76 58C94 5 177 18 143 80Q125 109 81 134C-1 94 32 9 76 58Z' fill='%23fa497e'/%3E\
+    %3Cpath stroke='%23fffcdd' d='M99 48q13-14 26-7M47 64l-1 5'/%3E\
+    %3Cpath d='m8 125 46-24m33-18 68-38m-27-4 30 3-10 26-5-17z' fill='%23ffe34e'/%3E\
+    %3Cpath d='m20 120-1-17 17-11v20l-1 16-20 11zM85 22l6-12m-18 9-5-8' fill='%23ffdc40'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --peper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cpath fill='%23fa3a44' d='M90 32q34-30 47 6c15 45-59 106-128 89 47-20 65-48 81-95Z'/%3E\
+    %3Cpath fill='%235bc764' d='M81 36q11-20 32-16l20-13 8 8-16 12q14 6 15 32l-18-15-1 14-14-20-19 10 5-11Z'/%3E\
+    %3Cpath stroke='%23fff1df' d='M96 62q-6 14-18 25m-12 12-5 3'/%3E\
+    %3Cpath d='m56 41-13-19m8 36-26-8m102 63 12 16m-3-31 16 6m-94-75 1-9'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --vuur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cpath fill='%23ff632d' d='M86 139Q14 137 40 56l16 20Q51 49 90 9q0 24 19 43t13 31l17-21c11 45-8 78-53 77Z'/%3E\
+    %3Cpath fill='%23ffdb31' d='M86 139Q50 135 68 93l10 12q0-20 18-31-1 14 9 27t-3 32Z'/%3E\
+    %3Cpath d='m25 40-12-9m116 7 11-18M39 21 32 8m114 34 9-4' /%3E\
+    %3Cpath d='m75 63 8-15' stroke='%23fff1b7'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --maan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cpath fill='%23ffe45b' d='M102 11c-94 3-99 126-8 126q41-3 54-41C79 116 62 34 102 11Z'/%3E\
+    %3Cpath d='M46 69q7 13 19 2m4 20q4 6 10-1M19 93l-7 11m14 4-6 16'/%3E\
+    %3Cpath fill='%2352b1fd' d='m121 28 7 18 18 2-14 13 4 19-17-10-19 8 7-20-12-12 19-1Z'/%3E\
+    %3Cpath d='M36 21q0 12 12 13-11 0-13 13 0-11-12-11 13-3 13-15Zm116 2-1 8m-4-4h10'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --slot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cg transform='rotate(-9 80 75)'%3E%3Cpath fill='%23e1edee' d='M48 72V49C37 10 101-3 106 40l-13 1C91 13 55 23 62 48v21Z'/%3E\
+    %3Cpath fill='%23be89fc' d='M36 60q47-4 98 0l-4 70q-46 6-94-1Z'/%3E\
+    %3Cpath fill='%23ffdd4f' d='M78 99c-20-28 33-34 15 0l4 14H73Z'/%3E\
+    %3Cpath stroke='%23fff8d8' d='m46 89 1-17h11'/%3E%3C/g%3E\
+    %3Cpath d='m122 30 7-18m3 25 17-9M25 92l-16 2m20 13-10 8'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --planeet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cg transform='rotate(-23 80 74)'%3E%3Ccircle cx='87' cy='73' r='52' fill='%2321c9b0'/%3E\
+    %3Cpath fill='%23ffcf44' d='M37 55C-55 67 48 110 147 88q40-13-10-32l2 11Q148 76 92 77 19 76 36 66Z'/%3E\
+    %3Cpath d='M96 34q21 6 24 23' stroke='%23ffffd5'/%3E\
+    %3Cpath d='M60 106q8 6 17 6'/%3E%3C/g%3E\
+    %3Cpath fill='%23ffdf4c' d='M26 18q3 14 15 13-13 4-15 17-3-14-17-15 16-6 17-15Zm117 71q2 14 16 18-15 2-16 18-3-15-16-16 15-6 16-20Z'/%3E\
+    %3Cpath d='M126 15v15m-7-8h14M21 112v12m-5-6h10'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --wie:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E\
+    %3Cpath d='m16 62 31-4 28-23q14-8 17 1l-6 20 57-10c25-3 20 20 3 21l-33 8q18 5 6 18 6 9-5 17 3 16-28 15l-42-9-24 6Z' fill='%23ffcd69'/%3E\
+    %3Cpath d='M113 75q-23-1-12 17l18 1m-15 0q-10 16 10 17m-11 1-1 11M59 83q20-6 23-19'/%3E\
+    %3Cpath d='M11 57h35l6 68-33 3Z' fill='%2396d855'/%3E\
+    %3Cpath d='m32 110 1 1m98-79-2-14m14 15 8-10m-9 58 16 7'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+  --pip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 88'%3E\
+    %3Cpath fill='%23152d3a' d='M10 36Q18 34 26 37C44 40 41 20 25 18 11 16 18 9 34 13L35 4C8-2 2 22 24 25 36 28 26 32 10 27Z'/%3E\
+    %3Cpath fill='%23f4534a' stroke='%23152d3a' stroke-width='3' d='M24 50C11 37-8 56 24 80 58 56 36 36 24 50Z'/%3E\
+    %3C/svg%3E");
+  --pipOm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 88'%3E\
+    %3Cg transform='rotate(180 24 44)'%3E%3Cpath fill='%23152d3a' d='M10 36Q18 34 26 37C44 40 41 20 25 18 11 16 18 9 34 13L35 4C8-2 2 22 24 25 36 28 26 32 10 27Z'/%3E\
+    %3Cpath fill='%23f4534a' stroke='%23152d3a' stroke-width='3' d='M24 50C11 37-8 56 24 80 58 56 36 36 24 50Z'/%3E%3C/g%3E\
+    %3C/svg%3E");
+  --waarheid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 148'%3E\
+    %3Cg stroke='%23142c38' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E\
+    %3Cpath fill='%23fa497e' d='M81 50C26-23-44 66 86 136 210 56 135-23 81 50Z'/%3E\
+    %3Cpath stroke='%23fff1df' fill='none' d='M31 51q1-12 14-14m-12 29 1 4'/%3E\
+    %3Cpath fill='%23ffda38' d='m88 11-27 67 22-4-10 45 42-65-25 7 15-49z'/%3E\
+    %3Cpath fill='none' d='M19 93 9 99m24 7-10 15m121-19 10 5m-22 8 7 14'/%3E\
+    %3C/g%3E\
+    %3C/svg%3E");
+}
+
+/* Slokzi op het terras. De tekeningen staan bij de stijlen, zodat ze ook
+   zonder verbinding en in de losse Pages-versie meteen beschikbaar zijn. */
+.spotlight {
+  --inkt:#112c39;
+  --room:#fff5d8;
+  --tafel:#09796c;
+  --boter:#ffdf53;
+  --comic:0 .065em var(--inkt);
+  --gold-edge:0 4px var(--inkt);
+  --gold:var(--boter);
+  --milk:var(--room);
+  --hand:3px 4px 0 var(--inkt);
+  --stempel:drop-shadow(0 4px 0 #0928319e);
+  --rand:2.5px solid var(--inkt);
+  --kaart-rand:14px 17px 13px 15px / 17px 13px 17px 12px;
+  --lak:var(--vezel) 0 0/155px 132px, repeating-linear-gradient(90deg,transparent 0 2px,#052e3407 2px 3px);
+  --hout:var(--lak),repeating-linear-gradient(94deg,transparent 0 calc(var(--plank) - 5px),#00383029 calc(var(--plank) - 4px) calc(var(--plank) - 2px),#ebffd411 calc(var(--plank) - 1px) var(--plank));
+  --plank:clamp(115px,16vw,258px);
+  --blad:clamp(190px,29vw,620px);
+  --vlek:clamp(105px,17vw,310px);
+  --doek:clamp(115px,16vw,350px);
+  background:var(--tafel);
+}
+.spotlight #splash-screen {
+  --beam:var(--tafel);
+  isolation:isolate; transition:none;
+  background:var(--ruit) left bottom/var(--doek) auto no-repeat,
+             var(--palm) left top/var(--blad) auto no-repeat,
+             var(--kring) right -3vw bottom 5%/var(--vlek) auto no-repeat,
+             var(--turven) 89% 19%/clamp(54px,5vw,97px) auto no-repeat,
+             var(--hout),linear-gradient(108deg,#118875,#057367 60%,#056560);
+}
+.spotlight #splash-screen::before,.spotlight #splash-screen::after {content:none}
+.spotlight #splash-screen .ready-art {
+  background:var(--vilt) center/81% 81% no-repeat;
+  isolation:isolate;filter:drop-shadow(3px 6px 0 #06293185)
+}
+.spotlight .ready-art::before {
+  content:""; position:absolute; inset:-3% -9%;
+  background:var(--lijnen) center/contain no-repeat;z-index:-1;
+}
+.spotlight .ready-art > * {animation:none;filter:none}
+.spotlight .ready-art>div {width:63%;left:18%;top:19%;transform:rotate(-11deg)}
+.spotlight .ready-art .slokzi-mark{filter:var(--stempel)}
+.spotlight .ready-art > i {aspect-ratio:1;background:center/contain no-repeat}
+.spotlight .ready-art > i .sp-art {display:none}
+.spotlight .ready-art i:nth-child(2) {width:32%;right:2%;bottom:3%;transform:rotate(3deg);background-image:var(--limoen)}
+.spotlight .ready-art i:nth-child(3) {width:42%;left:0;top:3%;bottom:auto;transform:rotate(-7deg);background-image:var(--aas);z-index:-2}
+.spotlight .ready-art i:nth-child(4) {width:26%;right:4%;top:0;transform:rotate(-4deg);background-image:var(--zon)}
+.spotlight .ready-title {
+  width:fit-content; position:relative; transform:rotate(-4deg) skew(-4deg);
+  filter:none;letter-spacing:-.031em;
+}
+.spotlight #splash-screen .ready-title strong {
+  color:#ffe363;font-weight:1000;
+  -webkit-text-stroke:.062em var(--inkt);paint-order:stroke fill;
+  text-shadow:0 .055em var(--inkt),.018em .068em var(--inkt)
+}
+.spotlight .ready-title::after {
+  content:"";position:absolute;left:1%;width:101%;height:29%;bottom:-22%;
+  background:var(--kras) center/100% 100% no-repeat;
+}
+.spotlight .ready-copy {color:var(--room);font-weight:900;text-shadow:none}
+.spotlight #splash-screen #ready-play,.spotlight #splash-screen #ready-join {
+  color:var(--inkt);border:var(--rand);border-radius:var(--kaart-rand);
+  box-shadow:var(--hand);background:var(--boter);font-weight:1000;
+}
+.spotlight #splash-screen #ready-join {background:var(--room)}
+.spotlight #splash-screen .sl-language {
+  background:var(--room);color:var(--inkt);border:2px solid var(--inkt);border-radius:12px;
+  box-shadow:2px 2px 0 var(--inkt);
+}
+.spotlight .ready-foot {color:var(--room)}
+.spotlight .ready-foot span {border-color:currentColor}
+.spotlight #splash-screen .ready-actions button:active {transform:translate(2px,3px);box-shadow:0 1px var(--inkt)}
+@media(max-width:850px) and (min-height:501px){
+  .spotlight .ready-title {margin-inline:auto}
+  .spotlight #splash-screen .ready-art {width:min(81vw,39dvh,410px)}
+  .spotlight #splash-screen .ready-intro {gap:1.75dvh}
+  .spotlight #splash-screen { --doek:min(28vw,170px); --blad:min(48vw,306px) }
+}
+@media(max-width:760px),(max-height:550px){
+  .spotlight #splash-screen {
+    --turven:none; --vlek:min(30vw,127px); --blad:min(36vw,166px); --doek:min(24vw,118px);
+  }
+  .spotlight #splash-screen .ready-title {margin-inline:auto}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .spotlight #splash-screen .ready-title {margin:0}
+  .spotlight #splash-screen .ready-art {width:min(42vw,69dvh)}
+  .spotlight #splash-screen .ready-intro {gap:5vw;padding-top:10px}
+  .spotlight #splash-screen .ready-actions button {width:min(41vw,278px)}
+}
+
+
+/* De kleur van het gekozen spel blijft zichtbaar op het tafelblad. */
+.spotlight :is(#hub-screen[data-menu=spotlight],#setup-screen,#game-screen) {
+  --grond:color-mix(in srgb,var(--beam) 59%,#051f2d);
+  background:var(--palm) left top/var(--blad) auto no-repeat,
+             var(--kring) right -5vw top 39%/var(--vlek) auto no-repeat,
+             var(--hout),linear-gradient(112deg,var(--grond),var(--einde,color-mix(in srgb,var(--beam) 34%,var(--inkt))) 88%);
+}
+.spotlight :is(#hub-screen[data-menu=spotlight],#setup-screen,#game-screen)::before,
+.spotlight :is(#hub-screen[data-menu=spotlight],#setup-screen,#game-screen)::after {content:none}
+.spotlight #hub-screen[data-menu=spotlight] {
+  --fg:var(--room);--bg:var(--inkt);--accent:var(--boter);--surface:#102937b8;--dim:#ffefd6;
+}
+.spotlight #hub-screen[data-menu=spotlight] .menu-head {background:none}
+.spotlight #hub-screen[data-menu=spotlight] .menu-logo strong {
+  font:1000 1.52em/.92 Nunito,sans-serif; text-shadow:2px 2px var(--inkt);
+}
+.spotlight #hub-screen[data-menu=spotlight] .star-art::before,
+.spotlight #setup-art::before,.spotlight .sp-side #sp-game-art::before {
+  inset:0; background:var(--vilt) center/contain no-repeat; filter:var(--stempel);
+}
+.spotlight #hub-screen[data-menu=spotlight] .star-art::after,
+.spotlight #setup-art::after,.spotlight .sp-side #sp-game-art::after {
+  content:"";position:absolute;inset:-9% -21%;z-index:-1;
+  background:var(--lijnen) center/contain no-repeat;pointer-events:none;
+}
+.spotlight #hub-screen[data-menu=spotlight] .star-art .sp-art,
+.spotlight #setup-art>.sp-art,.spotlight #sp-game-art>.sp-art {
+  width:78%;margin:auto;filter:drop-shadow(2px 4px 0 #132c3b66);transform:rotate(-6deg)
+}
+.spotlight :is(#setup-art,#sp-game-art){display:grid;place-items:center;filter:none;isolation:isolate}
+.spotlight #setup-screen #setup-art>.sp-art,.spotlight #sp-game-art>.sp-art {max-width:100%;height:auto}
+.spotlight #hub-screen[data-menu=spotlight] :is(.show-copy h1,.show-copy em),.spotlight #setup-title {
+  text-shadow:var(--comic);-webkit-text-stroke:.056em var(--inkt);paint-order:stroke fill;
+  letter-spacing:-.024em
+}
+.spotlight #hub-screen[data-menu=spotlight] :is(.show-copy p,.show-label,.pick-head),.spotlight :is(.sp-tag,#sp-game-tip,#setup-screen #setup-sub) {
+  text-shadow:0 1px 2px #09233066
+}
+.spotlight #hub-screen[data-menu=spotlight] :is(.show-label,.pick-head),.spotlight .sp-tag {font-weight:1000}
+.spotlight #hub-screen[data-menu=spotlight] .show-label,.spotlight :is(#setup-screen,#game-screen) .sp-tag {
+  width:fit-content;color:var(--inkt);letter-spacing:.065em;
+  background:var(--room);padding:.32em .85em;text-shadow:none;
+  clip-path:polygon(1% 0,100% 4%,98% 43%,100% 95%,2% 100%,0 70%,2% 42%,0 10%);
+}
+.spotlight #hub-screen[data-menu=spotlight] :is(.go,.game-actions .save),
+.spotlight #setup-screen #start-game-btn,.spotlight #game-screen #game-stage>.primary-btn:not([style*="background"]) {
+  background:var(--boter);color:var(--inkt);border:var(--rand);border-radius:var(--kaart-rand);
+  box-shadow:var(--hand);text-shadow:none
+}
+.spotlight #hub-screen[data-menu=spotlight] :is(.game-actions .save,#qr-status-btn,.step,.back) {
+  background:var(--room);color:var(--inkt);border:2px solid var(--inkt);box-shadow:2px 3px var(--inkt)
+}
+.spotlight #hub-screen[data-menu=spotlight] .save[aria-pressed=true] .mi {stroke:var(--inkt)}
+.spotlight #hub-screen[data-menu=spotlight] :is(.menu-buttons button:not(#qr-status-btn),#menu-options),
+.spotlight :is(.modal-card,.sp-settings,#sp-tools,#sp-confirm,.up-sheet),.spotlight #game-screen :is(.icon-pill,.circle-icon-btn),
+.spotlight #setup-screen>.top-bar button,.spotlight #game-stage :is(.turn-pill,.fp>header) {
+  background:#112d3a;box-shadow:2px 3px 0 #061e28;border:1.5px solid #fff0c480;
+  color:var(--room)
+}
+.spotlight #hub-screen[data-menu=spotlight] :is(.cover,.reel .cover) {
+  background:var(--lak),var(--tint);
+}
+.spotlight #hub-screen[data-menu=spotlight] .cover::before {
+  inset:5%;border:1.5px dashed var(--room);border-radius:13px;
+  opacity:.73;background:none
+}
+.spotlight #hub-screen[data-menu=spotlight] .reel button {
+  border-radius:17%;box-shadow:0 0 0 2px var(--inkt),2px 4px var(--inkt)
+}
+.spotlight #hub-screen[data-menu=spotlight] .reel button:nth-child(odd) {rotate:-2deg}
+.spotlight #hub-screen[data-menu=spotlight] .reel button:nth-child(even) {rotate:2.5deg}
+.spotlight #hub-screen[data-menu=spotlight] .reel button[aria-current] {rotate:0deg;outline-color:var(--boter)}
+.spotlight #hub-screen[data-menu=spotlight] .reel button:focus-visible {outline-color:white}
+.spotlight #hub-screen[data-menu=spotlight]:has(.catalog) {background:var(--hout),var(--tafel)}
+.spotlight #hub-screen[data-menu=spotlight] .results article {
+  color:var(--inkt);background:var(--room);border:var(--rand);box-shadow:var(--hand)
+}
+.spotlight #hub-screen[data-menu=spotlight] .filters button:not([aria-pressed=true]) {color:var(--room);background:#112d3a80}
+.spotlight #setup-screen .sp-settings {border-radius:20px;box-shadow:4px 5px #0a212b;border:2px solid var(--room)}
+.spotlight #setup-screen .section-box,.spotlight #sp-players {background:#081f2a;border-radius:12px}
+.spotlight #vraag-spellen button[aria-pressed=true] {color:var(--inkt);background:var(--boter)}
+.spotlight #vmr-cat-grid .vmr-cat-chip {
+  background:color-mix(in srgb,var(--vmr-color) 20%,#112433);
+  border-radius:10px;border-color:var(--vmr-color)
+}
+.spotlight #vmr-cat-grid .vmr-cat-chip.active {
+  background:color-mix(in srgb,var(--vmr-color) 68%,#fff5d8);
+  color:#0d202f;border-color:var(--room);
+}
+@media(max-width:680px) and (orientation:portrait) {
+  .spotlight #hub-screen[data-menu=spotlight] .show-label {margin-inline:auto}
+}
+
+
+/* Elk thema heeft een eigen stempel. De S staat zoals op een speelkaart
+   rechtop en ondersteboven in de hoeken. */
+.vmr-card[data-theme=grappigeVragen] {--tekening:var(--zon)}
+.vmr-card[data-theme=spicy] {--tekening:var(--peper)}
+.vmr-card[data-theme=extreem] {--tekening:var(--vuur)}
+.vmr-card[data-theme=diepeVragen] {--tekening:var(--maan)}
+.vmr-card[data-theme=opbiechten] {--tekening:var(--slot)}
+.vmr-card[data-theme=watAls] {--tekening:var(--planeet)}
+.vmr-card[data-theme=datesFlirts] {--tekening:var(--liefde)}
+.vmr-card[data-theme=wieZou] {--tekening:var(--wie)}
+.spotlight :is(#game-screen[data-game=vraagMaarRaak],#setup-screen.vmr-setup,#hub-screen:has([data-select=vraagMaarRaak][aria-current])) {
+  --grond:#107e70;--einde:#035f59;
+}
+.spotlight :is(#game-screen[data-game=krokodil],#setup-screen[data-game=krokodil],#hub-screen:has([data-select=krokodil][aria-current])) {
+  --grond:#d42539;--einde:#811d30;
+}
+.spotlight #game-screen:is([data-game=vraagMaarRaak],[data-game=truthOrDare]) #game-stage .prompt-card {
+  --tint:var(--vmr-color,var(--beam));
+  --pipmaat:clamp(16px,min(5.5vw,3.8dvh),31px);
+  --hoek:clamp(15px,2.1dvh,23px);
+  --papier:color-mix(in srgb,var(--tint) 7%,#fff9e5);
+  --studio:var(--pip) left var(--hoek) top var(--hoek)/var(--pipmaat) auto no-repeat,
+           var(--pipOm) right var(--hoek) bottom var(--hoek)/var(--pipmaat) auto no-repeat,
+           linear-gradient(color-mix(in srgb,var(--papier) 58%,transparent) 0 0),
+           var(--vezel) center/134px auto,var(--papier);
+  color:var(--inkt);border:3px solid var(--inkt)!important;
+  box-shadow:inset 0 0 0 6px var(--tint),inset 0 0 0 8px var(--papier),inset 0 0 0 10px var(--tint),0 4px var(--inkt);
+  border-radius:21px;
+}
+.spotlight #game-screen[data-game=vraagMaarRaak] #game-stage button.vmr-card::before {
+  content:"";display:block;width:min(42%,19dvh,190px);aspect-ratio:1.15;
+  background:var(--tekening,var(--zon)) center/contain no-repeat;flex:none;filter:none;
+}
+.spotlight #game-screen #game-stage .vmr-card .prompt-text,
+.spotlight #game-screen[data-game=truthOrDare] #game-stage .prompt-card .prompt-text {
+  font:1000 clamp(1.38rem,min(6.7vw,4.55dvh),2.54rem)/1.14 Nunito,sans-serif;
+  color:var(--inkt);letter-spacing:-.03em;text-shadow:none;
+  max-width:min(94%,26ch);text-wrap:balance;
+}
+.spotlight #game-screen:is([data-game=vraagMaarRaak],[data-game=truthOrDare]) #game-stage .prompt-card .prompt-category {
+  color:var(--inkt)!important;letter-spacing:.03em;max-width:88%;
+  padding:.42em .88em;border-radius:6px 9px 5px 8px;
+  background:color-mix(in srgb,var(--tint) 60%,#fff4d8);
+  text-shadow:none;border:2px solid var(--inkt);box-shadow:2px 2px var(--inkt);
+  transform:rotate(-2deg);margin:2px auto .35em;
+}
+.spotlight #game-screen #game-stage .vmr-card .vmr-hint,
+.spotlight #game-screen[data-game=truthOrDare] #game-stage .prompt-card p {
+  color:#344551!important;text-shadow:none;max-width:min(84%,48ch);text-wrap:balance;
+}
+.spotlight #game-stage .vmr-hint::before {
+  content:"";display:block;width:94px;height:10px;margin:0 auto 13px;
+  background:var(--tint);mask:var(--kras) center/100% 100% no-repeat
+}
+.spotlight #game-screen[data-game=truthOrDare] .prompt-card .sp-prompt-art {
+  background:var(--waarheid) center/contain no-repeat;aspect-ratio:1.2;
+  width:min(45%,19dvh,162px);filter:none
+}
+.spotlight #game-screen[data-game=truthOrDare] .prompt-card .sp-prompt-art .sp-art {visibility:hidden}
+.spotlight #game-screen[data-game=truthOrDare] .prompt-card .btn-row {
+  max-width:94%
+}
+.spotlight #game-screen[data-game=truthOrDare] #game-stage .btn-row button[onclick*="chooseTodType"] {
+  border:2px solid var(--inkt)!important;border-radius:var(--kaart-rand)!important;
+  color:var(--inkt)!important;box-shadow:2px 3px var(--inkt)!important;
+}
+.spotlight #game-screen #game-stage .vmr-card:focus-visible {outline:3px solid var(--room);outline-offset:-6px}
+@media (max-height:660px) {
+  .spotlight #game-screen[data-game=vraagMaarRaak] #game-stage button.vmr-card::before {width:13dvh}
+  .spotlight #game-stage .vmr-hint::before {display:none}
+  .spotlight #game-screen #game-stage .vmr-card .vmr-hint {margin-top:0;font-size:.82rem}
+  .spotlight #game-screen:is([data-game=vraagMaarRaak],[data-game=truthOrDare]) #game-stage .prompt-card .prompt-text {
+    font-size:clamp(1.13rem,min(5.7vw,4dvh),1.8rem)
+  }
+}
+@media (max-height:470px) {
+  .spotlight #game-screen[data-game=vraagMaarRaak] #game-stage button.vmr-card::before,
+  .spotlight #game-screen[data-game=truthOrDare] .prompt-card .sp-prompt-art {display:none}
+  .spotlight #game-screen:is([data-game=vraagMaarRaak],[data-game=truthOrDare]) #game-stage .prompt-card {
+    --pip:none;--pipOm:none;
+    box-shadow:inset 0 0 0 3px var(--tint),0 3px var(--inkt);
+  }
+  .spotlight #game-screen:is([data-game=vraagMaarRaak],[data-game=truthOrDare]) #game-stage .prompt-card .prompt-category {padding:.18em .55em}
+}
+
+
+/* Dezelfde kaartachterkant bij het uitdelen en tijdens de rit. */
+.spotlight #game-screen {
+  --rug:var(--zon) center/76% auto no-repeat,
+        repeating-linear-gradient(45deg,#fff1ce18 0 2px,transparent 2px 9px),
+        repeating-linear-gradient(-45deg,#fff1ce18 0 2px,transparent 2px 9px),#135180;
+}
+.spotlight #game-screen[data-game=bussen] :is(.ct-back,.mini-card.back),
+.spotlight #game-screen[data-game=kingsen] #game-stage .playing-card[style*="repeating-linear-gradient"] {
+  background:var(--rug)!important;color:transparent;text-shadow:none;
+  box-shadow:inset 0 0 0 2px var(--inkt),inset 0 0 0 3px #fff3cc,0 3px #ddc498,0 5px var(--inkt)
+}
+.spotlight #game-screen[data-game=bussen] .ct-back :is(i,b),
+.spotlight #game-screen[data-game=bussen] .ct-back::before,
+.spotlight #game-screen[data-game=kingsen] #game-stage .playing-card[style*="repeating-linear-gradient"]>span:only-child {
+  visibility:hidden
+}
+.spotlight #game-screen[data-game=vierkant] #game-stage .vk-tile.closed:not(.adjacent,.selected) {
+  background:var(--lak),#6947b8;border-color:#fff2cb;box-shadow:0 2px var(--inkt)
+}
+.spotlight #game-screen[data-game=vierkant] #game-stage .vk-tile.closed:not(.adjacent,.selected)::after {
+  content:"S"; font:1000 clamp(.85rem,2.4dvh,1.55rem)/1 Nunito,sans-serif;
+  color:#fff1df;transform:rotate(-9deg)
+}
+.spotlight #game-screen[data-game=vierkant] #game-stage .vk-tile.adjacent {
+  background:#eb2958;border-color:var(--boter)
+}
+/* Bij het doorgeven van de telefoon blijven de invoervelden en het
+   afgeschermde antwoord op een donkere ondergrond staan. */
+.spotlight #game-screen #game-stage .fp .fp-panel {
+  --accent-inkt:var(--vmr-color,var(--beam));
+  --viltkleur:#103947;
+  --studio:var(--kring) right -60px bottom -54px/192px auto no-repeat,var(--lak),var(--viltkleur);
+  background:var(--studio)!important;border:2px solid var(--room)!important;
+  box-shadow:inset 0 0 0 4px var(--viltkleur),inset 0 0 0 5px var(--accent-inkt),0 4px var(--inkt)
+}
+.spotlight #game-screen #game-stage .fp-panel :is(.fp-lock,.fp-sprint)>.sp-art {
+  filter:var(--stempel);transform:rotate(-6deg)
+}
+.spotlight #game-screen #game-stage .fp-panel>.fp-btn.main,
+.spotlight #game-screen #game-stage .fp-lock>.fp-btn.main {
+  background:var(--boter);box-shadow:var(--hand);border-radius:var(--kaart-rand);color:var(--inkt)
+}
+.spotlight #splash-screen .ready-actions button:focus-visible {outline-color:var(--room)}
+/* Laat ruimte voor de veegbalk en voor de streep onder het woordmerk. */
+@media(orientation:portrait) and (max-height:740px) {
+  .spotlight #splash-screen .ready-art {
+    width:min(81vw,calc(39dvh - (env(safe-area-inset-top) + env(safe-area-inset-bottom)) * .58));
+  }
+}
+@media(orientation:portrait) and (min-width:600px) and (max-width:850px) {
+  .spotlight #splash-screen .ready-copy {margin-top:2.5em;font-size:1.28rem}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .spotlight #splash-screen .ready-foot {padding-bottom:env(safe-area-inset-bottom)}
+  .spotlight #splash-screen .ready-art {width:min(42vw,calc(69dvh - env(safe-area-inset-bottom)))}
+}
