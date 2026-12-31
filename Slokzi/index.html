@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#09796c" />
+  <meta name="theme-color" content="#180c20" />
   <meta name="referrer" content="no-referrer" />
   <title>Slokzi – 13 partyspellen voor je groep</title>
   <meta name="description" content="Kies uit 13 partyspellen. Speel samen op één scherm of koppel je telefoons via QR. Voor volwassenen." />
@@ -16,6 +16,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="assets/nunito/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/spotlight/set-1.webp" as="image">
   <link rel="preload" href="assets/slokzi.svg" as="image">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="gokspellen.css" />
@@ -75,8 +76,9 @@
   </section>
   <script>
     const startScreen = document.getElementById('splash-screen');
-    showStartArtwork(startScreen.querySelector('.slokzi-mark'),
-      startScreen.querySelectorAll('.ready-art, .ready-art > i'));
+    showStartArtwork(startScreen.querySelector('.slokzi-mark'), [
+      startScreen.querySelector('.ready-art'), startScreen.querySelector('.sheet-1')
+    ]);
     SlokziLang.start();
     // Onthoud een vroege tik terwijl de spelkaarten nog binnenkomen.
     function earlyChoice(event) {

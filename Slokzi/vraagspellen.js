@@ -426,7 +426,7 @@ window.Festival=(()=>{
         <button type="button" class="prompt-card vmr-card" data-op="next" data-theme="${cat.id}" style="--vmr-color:${cat.color}">
           <span class="prompt-category">${cat.emoji} ${cat.name}</span>
           <span class="prompt-text">${esc(d.question)}</span>
-          <span class="vmr-hint">${can?slHtml("Tik voor de volgende kaart · Passen mag altijd").replace(' · ','<br>'):`${slText("Wacht op")} `+person(d.turn)}</span>
+          <span class="vmr-hint">${can?slText("Tik voor de volgende kaart · Passen mag altijd"):`${slText("Wacht op")} `+person(d.turn)}</span>
         </button>
         ${can?(vote?`<button class="primary-btn" data-op="poll">${slHtml("🗳️ Geheim stemmen")}</button>`:`<button class="primary-btn" data-op="sip">${slHtml("🍻 Deel 1 slok uit")}</button>`):''}`;
     },
